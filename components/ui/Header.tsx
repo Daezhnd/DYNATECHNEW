@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const navLinks = [
   { href: "#hero",        label: "Home" },
@@ -37,11 +38,13 @@ export default function Header() {
       >
         <div className="max-w-[1400px] mx-auto flex items-center h-20 px-6 lg:px-16 gap-8">
           {/* Logo */}
-          <a href="#hero" className="flex items-center gap-2.5 shrink-0 z-[110]">
-            <span className="font-serif text-3xl text-gold leading-none">D</span>
-            <span className="text-[.7rem] font-bold tracking-[.18em] text-cream uppercase leading-tight">
-              DYNATECH<br /><span className="font-normal text-gold tracking-[.25em]">SUR</span>
-            </span>
+          <a href="#hero" className="shrink-0 z-[110]">
+            <BrandLogo
+              compact
+              className="items-center"
+              iconClassName="w-[3rem]"
+              wordmarkClassName="translate-y-[2px]"
+            />
           </a>
 
           {/* Desktop Nav */}

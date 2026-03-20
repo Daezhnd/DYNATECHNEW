@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { heroStats } from "@/lib/siteContent";
 import MuxPlayer from "@/components/ui/MuxPlayer";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -214,6 +215,14 @@ export default function Hero() {
 
         {/* Content */}
         <div className="relative z-10 px-6 lg:px-[7vw] max-w-[820px]">
+          <div ref={addHeroEl} className="mb-7 opacity-0">
+            <BrandLogo
+              className="items-center"
+              iconClassName="w-[5.25rem] lg:w-[6rem]"
+              wordmarkClassName="translate-y-[2px]"
+            />
+          </div>
+
           {/* Eyebrow */}
           <p
             ref={addHeroEl}

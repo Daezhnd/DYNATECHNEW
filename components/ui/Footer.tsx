@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,11 +49,8 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-[clamp(32px,4vw,56px)] pb-14">
           {/* Brand */}
           <div>
-            <a href="#" className="flex items-center gap-2.5 mb-4">
-              <span className="font-serif text-3xl text-gold">D</span>
-              <span className="text-[.7rem] font-bold tracking-[.18em] text-cream uppercase leading-tight">
-                DYNATECH<br /><span className="font-normal text-gold tracking-[.25em]">SUR</span>
-              </span>
+            <a href="#" className="inline-flex mb-5">
+              <BrandLogo iconClassName="w-[4rem]" wordmarkClassName="translate-y-[1px]" />
             </a>
             <p className="text-xs text-gray-500 leading-relaxed max-w-[280px]">
               Industrial and logistics land in Hermosillo with operating
