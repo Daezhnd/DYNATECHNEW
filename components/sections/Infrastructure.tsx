@@ -3,17 +3,9 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { infrastructureItems } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const items = [
-  { title: "Electric Substation",  sub: "30 MVA — High & Medium Voltage" },
-  { title: "Natural Gas",          sub: "Industrial grade pipeline supply" },
-  { title: "Fiber Optic Telecom",  sub: "Enterprise-grade connectivity" },
-  { title: "Water & Sewer",        sub: "Full industrial capacity" },
-  { title: "Heavy-Duty Roads",     sub: "Internal industrial road network" },
-  { title: "Rail Spur Access",     sub: "Direct freight rail connectivity" },
-];
 
 export default function Infrastructure() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -110,7 +102,7 @@ export default function Infrastructure() {
         <div className="absolute inset-0 overflow-hidden">
           <img
             ref={bgRef}
-            src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=1600&q=80"
+            src="/reference-frames/industrial-spanish.jpg"
             alt="Infrastructure"
             className="w-full h-full object-cover opacity-30 will-change-transform"
           />
@@ -123,16 +115,17 @@ export default function Infrastructure() {
         <div className="relative z-10 max-w-[1400px] mx-auto w-full">
           <p className="eyebrow mb-4">Infrastructure</p>
           <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[600px] mb-16">
-            Everything you need, <em className="italic text-gold">already in place</em>
+            Infrastructure that supports{" "}
+            <em className="italic text-gold">industry and logistics</em>
           </h2>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-0">
-            {items.map((item, i) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-0">
+            {infrastructureItems.map((item, i) => (
               <div
                 key={i}
                 className={`infra-item p-8 border-b border-white/[.06] ${
-                  i % 3 !== 0 ? "border-l border-white/[.06]" : ""
-                } ${i >= 3 ? "border-b-0" : ""}`}
+                  i % 4 !== 0 ? "border-l border-white/[.06]" : ""
+                } ${i >= 4 ? "border-b-0" : ""}`}
               >
                 <strong className="block font-serif text-xl text-cream mb-1">{item.title}</strong>
                 <span className="text-sm text-gray-400">{item.sub}</span>

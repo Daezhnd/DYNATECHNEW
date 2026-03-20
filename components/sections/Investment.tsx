@@ -3,31 +3,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { investmentCards } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const cards = [
-  {
-    num: "01",
-    title: "Automotive Supply Chain",
-    text: "Seamless connection to major OEMs and tier-1 suppliers in Mexico's most dynamic manufacturing corridor.",
-  },
-  {
-    num: "02",
-    title: "Large Land Reserves",
-    text: "Over 467 hectares of developable industrial land across three strategic development phases.",
-  },
-  {
-    num: "03",
-    title: "Infrastructure Ready",
-    text: "Turnkey utilities and connectivity from day one. Electric, gas, water, fiber optic, and rail access.",
-  },
-  {
-    num: "04",
-    title: "Long-Term Expansion",
-    text: "Multi-phase development for scalable growth. Build today, expand tomorrow.",
-  },
-];
 
 export default function Investment() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -136,7 +114,7 @@ export default function Investment() {
       {/* ── Background image + gradient overlay ── */}
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
+          src="/reference-frames/industrial-english.jpg"
           alt="Industrial"
           className="invest-parallax-img w-full h-[120%] object-cover opacity-40 will-change-transform"
         />
@@ -159,17 +137,18 @@ export default function Investment() {
       <div className="relative z-10 px-6 lg:px-[7vw] py-[clamp(100px,12vw,180px)] max-w-[900px]">
         <p className="eyebrow text-gold-light">Investment</p>
         <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-white leading-[1.12] mb-5">
-          Invest in Northern Mexico&apos;s{" "}
-          <em className="italic text-gold">Industrial Growth</em>
+          Invest in Hermosillo&apos;s{" "}
+          <em className="italic text-gold">industrial and logistics reach</em>
         </h2>
         <p className="text-base text-gray-300 leading-relaxed mb-14 max-w-[560px]">
-          Dynatech Sur offers a strategic platform for manufacturing and
-          logistics companies seeking expansion in Mexico.
+          Dynatech Sur represents a strategic opportunity for companies seeking
+          industrial expansion through infrastructure, connectivity, ecosystem
+          depth and long-term growth capacity.
         </p>
 
         {/* ── Stacking cards ── */}
         <div className="flex flex-col gap-4">
-          {cards.map((card) => (
+          {investmentCards.map((card) => (
             <div
               key={card.num}
               className="stack-card sticky top-[20%] bg-dark-800/80 backdrop-blur-sm border border-white/[.06] rounded-md p-8 flex gap-6 items-start will-change-transform"

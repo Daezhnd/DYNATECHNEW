@@ -8,15 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 const parkLinks = [
   { href: "#about",    label: "About" },
+  { href: "#ecosystem", label: "Ecosystem" },
   { href: "#location", label: "Location" },
   { href: "#infra",    label: "Infrastructure" },
   { href: "#land",     label: "Available Land" },
 ];
 const compLinks = [
   { href: "#invest",  label: "Invest" },
-  { href: "#",        label: "Downloads" },
   { href: "#contact", label: "Contact" },
-  { href: "#",        label: "Privacy Policy" },
+  { href: "#masterplan", label: "Master Plan" },
 ];
 
 export default function Footer() {
@@ -55,7 +55,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="text-xs text-gray-500 leading-relaxed max-w-[280px]">
-              Strategic industrial development in Hermosillo, Sonora. World-class infrastructure for global manufacturing.
+              Industrial and logistics land in Hermosillo with operating
+              infrastructure, ecosystem depth and room for long-term expansion.
             </p>
           </div>
 
@@ -78,9 +79,9 @@ export default function Footer() {
           {/* Contact */}
           <div className="flex flex-col gap-2.5">
             <span className="text-[.65rem] uppercase tracking-[.2em] text-cream mb-2 font-medium">Contact</span>
-            <a href="mailto:info@dynatechsur.com" className="text-xs text-gray-500 hover:text-gold transition-colors">info@dynatechsur.com</a>
-            <a href="tel:+526621234567"            className="text-xs text-gray-500 hover:text-gold transition-colors">+52 (662) 123-4567</a>
             <span className="text-xs text-gray-500">Hermosillo, Sonora, MX</span>
+            <span className="text-xs text-gray-500">Industrial inquiries by appointment</span>
+            <span className="text-xs text-gray-500">General contact details pending approval</span>
           </div>
         </div>
 

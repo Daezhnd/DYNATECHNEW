@@ -3,39 +3,9 @@
 import { useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { availableLots } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const lots = [
-  {
-    tag: "Available",
-    area: "8,440 m\u00B2",
-    sub: "Utilities ready \u00B7 Road access \u00B7 Build-to-suit",
-    img: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=600&q=80",
-    featured: false,
-  },
-  {
-    tag: "Featured",
-    area: "25,000 m\u00B2",
-    sub: "Utilities ready \u00B7 Rail access \u00B7 Expandable",
-    img: "https://images.unsplash.com/photo-1590496793929-36417d3117de?w=600&q=80",
-    featured: true,
-  },
-  {
-    tag: "Available",
-    area: "34,850 m\u00B2",
-    sub: "Utilities ready \u00B7 Highway adjacent \u00B7 Large footprint",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80",
-    featured: false,
-  },
-  {
-    tag: "Premium",
-    area: "100,000 m\u00B2",
-    sub: "Full infrastructure \u00B7 Rail spur \u00B7 Multi-phase capable",
-    img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=80",
-    featured: false,
-  },
-];
 
 export default function AvailableLand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -159,11 +129,13 @@ export default function AvailableLand() {
           <div className="max-w-[560px]">
             <p className="eyebrow">Opportunities</p>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] text-cream leading-[1.1] mb-6">
-              Available <em className="italic text-gold">Land</em>
+              Available Industrial &amp;{" "}
+              <em className="italic text-gold">Logistics Land</em>
             </h2>
             <p className="text-base leading-relaxed text-gray-300 mb-10">
-              Premium industrial lots ready for development. Each with full
-              utility access and flexible build-to-suit options.
+              Available sites are positioned for manufacturing plants,
+              warehousing, distribution hubs and build-to-suit industrial
+              projects.
             </p>
             <div className="flex items-center gap-3 text-gray-400 text-sm tracking-wide">
               <span>Scroll to explore</span>
@@ -181,7 +153,7 @@ export default function AvailableLand() {
         </div>
 
         {/* Lot card panels */}
-        {lots.map((lot, i) => (
+        {availableLots.map((lot, i) => (
           <div
             key={i}
             className="w-[85vw] lg:w-[40vw] h-screen flex-shrink-0 flex items-center px-4"
@@ -228,16 +200,18 @@ export default function AvailableLand() {
         <div className="max-w-[560px] mb-16">
           <p className="eyebrow">Opportunities</p>
           <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] text-cream leading-[1.1] mb-6">
-            Available <em className="italic text-gold">Land</em>
+            Available Industrial &amp;{" "}
+            <em className="italic text-gold">Logistics Land</em>
           </h2>
           <p className="text-base leading-relaxed text-gray-300">
-            Premium industrial lots ready for development. Each with full
-            utility access and flexible build-to-suit options.
+            Available sites are positioned for manufacturing plants,
+            warehousing, distribution hubs and build-to-suit industrial
+            projects.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
-          {lots.map((lot, i) => (
+          {availableLots.map((lot, i) => (
             <div
               key={i}
               className="lot-card bg-dark-900 overflow-hidden group relative opacity-0"

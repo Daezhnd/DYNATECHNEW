@@ -4,15 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GlowSeparator from "@/components/ui/GlowSeparator";
+import { contactHighlights } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const CONTACT_INFO = [
-  { label: "Email", value: "info@dynatechsur.com", href: "mailto:info@dynatechsur.com" },
-  { label: "Phone", value: "+52 (662) 123-4567", href: "tel:+526621234567" },
-  { label: "Location", value: "Hermosillo, Sonora, Mexico" },
-  { label: "Office Hours", value: "Mon-Fri 9:00-18:00 (GMT-7)" },
-];
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -73,7 +67,7 @@ export default function Contact() {
       {/* Ambient background */}
       <div ref={bgLayerRef} className="absolute inset-0 pointer-events-none">
         <img
-          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&q=60"
+          src="/reference-frames/residential.jpg"
           alt=""
           className="w-full h-full object-cover opacity-[0.08]"
           loading="lazy"
@@ -107,24 +101,20 @@ export default function Contact() {
             <div className="relative z-10">
               <p className="eyebrow">Get Started</p>
               <h2 className="font-serif text-[clamp(2rem,4vw,3.4rem)] text-cream leading-[1.15] mb-5">
-                Schedule a <em className="italic text-gold">Visit</em>
+                Start an <em className="italic text-gold">Industrial Inquiry</em>
               </h2>
               <p className="text-sm leading-relaxed mb-10 max-w-[420px]">
-                Discover how Dynatech Sur can support your industrial expansion. Our team is ready to show you the future of manufacturing in Northern Mexico.
+                Share your project scope and intended operation. The commercial
+                package can be updated as soon as the remaining general
+                information receives final approval.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
-                {CONTACT_INFO.map((item) => (
+                {contactHighlights.map((item) => (
                   <div key={item.label} className="rounded-2xl border border-white/[.06] bg-white/[.02] p-4">
                     <span className="block text-[.6rem] uppercase tracking-[.18em] text-gray-500 mb-1">
                       {item.label}
                     </span>
-                    {item.href ? (
-                      <a href={item.href} className="text-sm text-cream hover:text-gold transition-colors">
-                        {item.value}
-                      </a>
-                    ) : (
-                      <span className="text-sm text-cream">{item.value}</span>
-                    )}
+                    <span className="text-sm text-cream">{item.value}</span>
                   </div>
                 ))}
               </div>
@@ -154,22 +144,29 @@ export default function Contact() {
             ) : (
               <div className="relative z-10 space-y-4">
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <input type="text" placeholder="Full Name" required className="form-input" />
-                  <input type="email" placeholder="Business Email" required className="form-input" />
+                  <input type="text" placeholder="Name" required className="form-input" />
+                  <input type="text" placeholder="Company" required className="form-input" />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <input type="text" placeholder="Company Name" className="form-input" />
-                  <input type="tel" placeholder="Phone" className="form-input" />
+                  <input type="text" placeholder="Industry" className="form-input" />
+                  <input type="text" placeholder="Operation Type" className="form-input" />
                 </div>
-                <select required className="form-input w-full text-gray-500">
-                  <option value="" disabled>
-                    I&apos;m interested in...
-                  </option>
-                  <option>Available Land</option>
-                  <option>Schedule a Visit</option>
-                  <option>Investment Opportunities</option>
-                  <option>General Information</option>
-                </select>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input type="text" placeholder="Lot Size Required" className="form-input" />
+                  <input type="email" placeholder="Email" required className="form-input" />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input type="tel" placeholder="Phone" className="form-input" />
+                  <select required className="form-input w-full text-gray-500">
+                    <option value="" disabled>
+                      Main Interest
+                    </option>
+                    <option>Manufacturing Site</option>
+                    <option>Logistics / Distribution</option>
+                    <option>Warehousing / Fulfillment</option>
+                    <option>Build-to-Suit Opportunity</option>
+                  </select>
+                </div>
                 <textarea placeholder="Tell us about your project" rows={4} className="form-input w-full resize-y" />
                 <button
                   type="submit"
@@ -178,7 +175,8 @@ export default function Contact() {
                   Send Request <span>&rarr;</span>
                 </button>
                 <p className="text-[.7rem] text-gray-500 text-center leading-relaxed">
-                  By sending this form you agree to be contacted by a Dynatech Sur representative.
+                  This experience is ready for final approved contact details and
+                  downloadable commercial material.
                 </p>
               </div>
             )}

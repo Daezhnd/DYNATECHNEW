@@ -117,7 +117,7 @@ export default function MasterPlan() {
         <div className="absolute inset-0 overflow-hidden">
           <img
             ref={bgRef}
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80"
+            src="/reference-frames/residential.jpg"
             alt="Master Plan"
             className="w-full h-full object-cover opacity-15 will-change-transform"
           />
@@ -129,11 +129,13 @@ export default function MasterPlan() {
             <div>
               <p className="eyebrow">Master Plan</p>
               <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12]">
-                A <em className="italic text-gold">large-scale</em> vision for growth
+                A broader <em className="italic text-gold">master-planned</em> vision
               </h2>
             </div>
             <p className="text-sm text-gray-400 max-w-[400px]">
-              Dynatech Sur spans over 467 hectares across three development phases, including an intermodal logistics zone.
+              Dynatech Sur is part of a larger development concept with
+              industrial phases, intermodal potential and future residential
+              and service reserves around the park.
             </p>
           </div>
 

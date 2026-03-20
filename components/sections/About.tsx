@@ -3,34 +3,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { aboutItems } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const items = [
-  {
-    num: "01",
-    title: "Strategic Location",
-    text: "Within the automotive corridor of Northern Mexico. Direct highway access and proximity to the US border. Adjacent to Ford\u2019s Hermosillo Stamping & Assembly Plant.",
-    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
-    alt: "Strategic Location",
-  },
-  {
-    num: "02",
-    title: "Industrial Cluster",
-    text: "Global automotive suppliers already operating here \u2014 Magna, Faurecia, Martinrea, Flex-N-Gate. A robust, proven manufacturing ecosystem you can plug into.",
-    img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
-    alt: "Industrial Cluster",
-  },
-  {
-    num: "03",
-    title: "Ready Infrastructure",
-    text: "Full industrial utilities \u2014 electric substation, natural gas, fiber optic, water, heavy-duty roads, and rail spur access. All ready for immediate operation from day one.",
-    img: "https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80",
-    alt: "Infrastructure",
-  },
-];
-
-const totalPanels = items.length;
+const totalPanels = aboutItems.length;
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -185,16 +161,16 @@ export default function About() {
         style={{ WebkitTextStroke: "1px rgba(255,255,255,.04)" }}
         aria-hidden="true"
       >
-        STRATEGIC
+        PLATFORM
       </span>
 
       {/* Heading with data-reveal */}
       <div ref={headRef} data-reveal className="max-w-[700px] mb-20 opacity-0">
-        <p className="eyebrow">Why Dynatech Sur</p>
+        <p className="eyebrow">About The Park</p>
         <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12]">
-          The{" "}
-          <em className="italic text-gold not-italic font-serif">strategic</em>{" "}
-          choice for your next industrial operation in Northern Mexico.
+          From automotive origin to a{" "}
+          <em className="italic text-gold not-italic font-serif">diversified</em>{" "}
+          industrial and logistics platform.
         </h2>
       </div>
 
@@ -203,7 +179,7 @@ export default function About() {
         <div className="grid lg:grid-cols-2 gap-[clamp(40px,5vw,80px)] items-start">
           {/* Left: text items */}
           <div>
-            {items.map((item, i) => (
+            {aboutItems.map((item, i) => (
               <div
                 key={i}
                 ref={(el) => {
@@ -225,7 +201,7 @@ export default function About() {
 
             {/* Progress dots */}
             <div className="flex gap-3 mt-10">
-              {items.map((_, i) => (
+              {aboutItems.map((_, i) => (
                 <div
                   key={i}
                   ref={(el) => {
@@ -239,7 +215,7 @@ export default function About() {
 
           {/* Right: images */}
           <div className="relative aspect-[4/5] overflow-hidden">
-            {items.map((item, i) => (
+            {aboutItems.map((item, i) => (
               <img
                 key={i}
                 ref={(el) => {
@@ -259,7 +235,7 @@ export default function About() {
 
       {/* Mobile fallback: show all points sequentially */}
       <div className="min-[769px]:hidden space-y-8">
-        {items.map((item) => (
+        {aboutItems.map((item) => (
           <article
             key={item.num}
             className="overflow-hidden border border-white/[.07] bg-dark-800/60 backdrop-blur-sm"

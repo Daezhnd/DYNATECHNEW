@@ -3,15 +3,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { heroStats } from "@/lib/siteContent";
+import MuxPlayer from "@/components/ui/MuxPlayer";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const stats = [
-  { value: 467, label: "ha Total" },
-  { value: 30, label: "MVA Capacity" },
-  { value: "15+", label: "Global Companies" },
-  { value: 3, label: "Dev. Phases" },
-];
 
 /** Split a string into individual <span class="char"> elements */
 function SplitText({ text }: { text: string }) {
@@ -39,7 +34,7 @@ export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null);
   const midLayerRef = useRef<HTMLDivElement>(null);
   const nearLayerRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const splitRefs = useRef<HTMLSpanElement[]>([]);
   const heroEls = useRef<HTMLElement[]>([]);
 
@@ -111,7 +106,7 @@ export default function Hero() {
       /* ------------------------------------------------
          3. Image slow zoom — scale 1.15 → 1 over 14s
          ------------------------------------------------ */
-      gsap.to(imgRef.current, {
+      gsap.to(mediaRef.current, {
         scale: 1,
         duration: 14,
         ease: "none",
@@ -195,12 +190,17 @@ export default function Hero() {
       >
         {/* Background — parallax wrapper */}
         <div ref={parallaxRef} className="absolute inset-0 hero-parallax">
-          <img
-            ref={imgRef}
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80"
-            alt="Industrial Park Aerial"
-            className="w-full h-[120%] object-cover scale-[1.15]"
-          />
+          <div ref={mediaRef} className="h-[120%] scale-[1.15]">
+            <MuxPlayer
+              playbackId="8qiGhLX3Sy3SGVYt00bU5lAV8Vr00j3JJ500lffPP8zbqA"
+              title="Dynatech Sur Hero"
+              videoId="dynatech-sur-hero"
+              autoplayMuted
+              loop
+              chromeless
+              className="hero-mux h-full w-full"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-dark-900/60" />
         </div>
         <div ref={midLayerRef} className="absolute inset-0 pointer-events-none">
@@ -234,7 +234,7 @@ export default function Hero() {
               ref={addSplitRef}
               className="block font-serif text-[clamp(2rem,5vw,4.5rem)] text-gold leading-[1.1] italic opacity-0"
             >
-              <SplitText text="Industrial Park" />
+              <SplitText text="Industrial & Logistics Hub" />
             </span>
           </h1>
 
@@ -243,8 +243,8 @@ export default function Hero() {
             ref={addHeroEl}
             className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-300 max-w-[540px] mb-8 leading-relaxed opacity-0"
           >
-            World-class infrastructure designed for global manufacturing,
-            automotive suppliers and logistics operations.
+            A strategic industrial platform designed for manufacturing,
+            logistics, distribution and regional connectivity in Hermosillo.
           </p>
 
           {/* CTA Buttons */}
@@ -256,26 +256,24 @@ export default function Hero() {
               View Available Land
             </a>
             <a
-              href="#"
+              href="#contact"
               className="inline-flex items-center gap-2 px-9 py-4 border border-white/20 text-white text-sm font-medium hover:border-gold hover:text-gold transition-all"
             >
-              Download Brochure{" "}
-              <i className="fa-solid fa-arrow-down text-xs ml-1" />
+              Contact Us
+              <i className="fa-solid fa-arrow-right text-xs ml-1" />
             </a>
           </div>
         </div>
 
         {/* Stats bar */}
         <div className="relative z-10 flex gap-[clamp(24px,5vw,72px)] px-6 lg:px-[7vw] py-7 mt-14 border-t border-white/10">
-          {stats.map((s, i) => (
+          {heroStats.map((s, i) => (
             <div key={i} ref={addHeroEl} className="opacity-0">
               <strong
                 className="block font-serif text-[clamp(1.6rem,3vw,2.6rem)] text-cream leading-none"
-                {...(typeof s.value === "number"
-                  ? { "data-count": s.value }
-                  : {})}
+                data-count={s.value}
               >
-                {typeof s.value === "number" ? "0" : s.value}
+                0
               </strong>
               <small className="text-[.7rem] text-gray-500 tracking-wide">
                 {s.label}

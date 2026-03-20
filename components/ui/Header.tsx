@@ -5,10 +5,11 @@ import { useEffect, useRef, useState } from "react";
 const navLinks = [
   { href: "#hero",      label: "Home" },
   { href: "#about",     label: "The Park" },
+  { href: "#ecosystem", label: "Ecosystem" },
   { href: "#location",  label: "Location" },
   { href: "#infra",     label: "Infrastructure" },
   { href: "#land",      label: "Available Land" },
-  { href: "#invest",    label: "Invest" },
+  { href: "#invest",    label: "Opportunity" },
 ];
 
 export default function Header() {
@@ -54,7 +55,7 @@ export default function Header() {
             href="#contact"
             className="hidden lg:inline-flex px-6 py-2.5 text-[.8rem] font-semibold text-dark-900 bg-gold hover:bg-gold-light transition-all tracking-wide shrink-0 group"
           >
-            Schedule a Visit <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
+            Contact Us <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
 
           {/* Hamburger */}
@@ -83,7 +84,7 @@ export default function Header() {
             </a>
           ))}
           <a href="#contact" onClick={closeNav} className="mt-4 px-10 py-4 bg-gold text-dark-900 font-bold text-sm tracking-wide">
-            Schedule a Visit
+            Contact Us
           </a>
         </nav>
       </div>

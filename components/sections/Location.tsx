@@ -382,11 +382,13 @@ export default function Location() {
           <p className="eyebrow">Location</p>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[680px]">
-              Positioned at the{" "}
-              <em className="italic text-gold">heart</em> of Mexico&apos;s automotive corridor
+              Hermosillo as a{" "}
+              <em className="italic text-gold">competitive industrial</em> and logistics destination
             </h2>
             <p className="text-sm text-gray-400 max-w-[360px] leading-relaxed">
-              Dynatech Sur sits at the heart of the Hermosillo industrial corridor — directly adjacent to Ford&apos;s assembly plant and connected to all major highways and logistics arteries.
+              Dynatech Sur sits within Hermosillo&apos;s industrial corridor with
+              access to highways, freight infrastructure, airport connections
+              and cross-border trade routes serving northern Mexico.
             </p>
           </div>
         </div>
@@ -431,7 +433,8 @@ export default function Location() {
           {/* Tagline overlay */}
           <div className="absolute bottom-6 right-6 max-w-[300px] text-right hidden lg:block">
             <p className="text-[.7rem] text-gray-500 leading-relaxed italic">
-              &ldquo;Strategically positioned within Hermosillo&apos;s industrial corridor, adjacent to Ford&apos;s Stamping &amp; Assembly Plant.&rdquo;
+              &ldquo;A Hermosillo address built for manufacturing, logistics,
+              distribution and future intermodal connectivity.&rdquo;
             </p>
           </div>
         </div>
@@ -439,10 +442,10 @@ export default function Location() {
         {/* Location callouts — INSIDE the pinned wrapper so they're visible during pin */}
         <div ref={calloutsRef} className="px-6 lg:px-[7vw] pt-4 pb-2 grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-white/[.04]">
           {[
-            { icon: "fa-industry", title: "Ford Plant",    sub: "Adjacent OEM anchor" },
-            { icon: "fa-road",     title: "Hwy 15 Access", sub: "To Nogales & US border" },
-            { icon: "fa-train",    title: "Rail Spur",     sub: "Direct freight access" },
-            { icon: "fa-ship",     title: "Port Guaymas",  sub: "~130 km logistics link" },
+            { icon: "fa-industry", title: "Industrial Corridor", sub: "Adjacent to major manufacturing users" },
+            { icon: "fa-road", title: "Federal Highway Access", sub: "Regional links to Nogales and the US border" },
+            { icon: "fa-train", title: "Intermodal Proximity", sub: "Approx. 1 km from freight transfer infrastructure" },
+            { icon: "fa-ship", title: "Port & Airport Reach", sub: "Regional logistics support for domestic and export flows" },
           ].map((item) => (
             <div key={item.title} className="loc-callout flex items-start gap-4 p-4 border-r border-b border-white/[.04] last:border-r-0">
               <i className={`fa-solid ${item.icon} text-gold text-lg mt-0.5`} />

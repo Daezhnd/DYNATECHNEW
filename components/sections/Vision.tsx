@@ -3,11 +3,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { visionText } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const TEXT =
-  "We are building the most advanced industrial ecosystem in Northern Mexico. A place where global manufacturers find world-class infrastructure, strategic connectivity, and a proven workforce — all ready from day one. This is not just land. This is the future of manufacturing.";
 
 export default function Vision() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -20,7 +18,7 @@ export default function Vision() {
     if (!sectionRef.current || !textRef.current) return;
 
     /* Split text into word spans */
-    const rawWords = TEXT.split(/\s+/);
+    const rawWords = visionText.split(/\s+/);
     textRef.current.innerHTML = rawWords
       .map((w) => `<span class="word-char">${w}</span>`)
       .join(" ");
@@ -89,7 +87,7 @@ export default function Vision() {
       {/* Subtle ambient background image */}
       <div ref={bgLayerRef} className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
-          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=60"
+          src="/reference-frames/industrial-english.jpg"
           alt=""
           className="w-full h-full object-cover opacity-[0.04]"
         />
@@ -107,7 +105,7 @@ export default function Vision() {
       <div className="vision-pin">
         <div className="flex min-h-screen items-center justify-center px-6 lg:px-[10vw] relative z-[3]">
           <div className="max-w-[900px] text-center">
-            <p className="eyebrow mb-8">Our Vision</p>
+            <p className="eyebrow mb-8">Logistics & Market Connectivity</p>
             <p
               ref={textRef}
               className="font-serif text-[clamp(1.6rem,3.8vw,3.2rem)] leading-[1.4] tracking-[-.01em]"

@@ -13,6 +13,7 @@ import ScrollDivider    from "@/components/sections/ScrollDivider";
 import LocationWrapper  from "@/components/sections/LocationWrapper";
 import Infrastructure   from "@/components/sections/Infrastructure";
 import MasterPlan       from "@/components/sections/MasterPlan";
+import ProjectFilms     from "@/components/sections/ProjectFilms";
 import AvailableLand    from "@/components/sections/AvailableLand";
 import Investment       from "@/components/sections/Investment";
 import Contact          from "@/components/sections/Contact";
@@ -40,6 +41,8 @@ export default function Home() {
         <SectionCurve flip />
         <MasterPlan />
         <SectionCurve />
+        <ProjectFilms />
+        <SectionCurve flip />
         <AvailableLand />
         <SectionCurve flip />
         <Investment />
