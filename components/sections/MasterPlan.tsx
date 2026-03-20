@@ -129,13 +129,13 @@ export default function MasterPlan() {
             <div>
               <p className="eyebrow">Master Plan</p>
               <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12]">
-                A broader <em className="italic text-gold">master-planned</em> vision
+                A broader <em className="italic text-gold">master-planned</em> development with order and vision
               </h2>
             </div>
             <p className="text-sm text-gray-400 max-w-[400px]">
-              Dynatech Sur is part of a larger development concept with
-              industrial phases, intermodal potential and future residential
-              and service reserves around the park.
+              Dynatech Sur is part of a broader master-planned development
+              with industrial, residential, service and future logistics
+              components designed for long-term growth.
             </p>
           </div>
 

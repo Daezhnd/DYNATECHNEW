@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
-  { href: "#hero",      label: "Home" },
-  { href: "#about",     label: "The Park" },
-  { href: "#ecosystem", label: "Ecosystem" },
-  { href: "#location",  label: "Location" },
-  { href: "#infra",     label: "Infrastructure" },
-  { href: "#land",      label: "Available Land" },
-  { href: "#invest",    label: "Opportunity" },
+  { href: "#hero",        label: "Home" },
+  { href: "#about",       label: "The Park" },
+  { href: "#why",         label: "Why Dynatech" },
+  { href: "#location",    label: "Location" },
+  { href: "#logistics",   label: "Logistics" },
+  { href: "#intermodal",  label: "Intermodal" },
+  { href: "#ecosystem",   label: "Ecosystem" },
+  { href: "#land",        label: "Available Land" },
+  { href: "#invest",      label: "Opportunity" },
 ];
 
 export default function Header() {

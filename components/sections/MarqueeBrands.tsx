@@ -42,12 +42,13 @@ export default function MarqueeBrands() {
         <div className="max-w-[520px]">
           <p className="eyebrow mb-3">Industrial Ecosystem</p>
           <h2 className="font-serif text-[clamp(1.8rem,3.8vw,3rem)] text-cream leading-[1.05]">
-            Companies already operating around Dynatech Sur
+            A diverse ecosystem of global and regional companies
           </h2>
         </div>
         <p className="max-w-[420px] text-sm leading-relaxed text-gray-500">
-          Automotive supply, logistics, interiors, pharma and industrial
-          services.
+          Manufacturing, automotive supply, logistics, distribution,
+          pharmaceutical and industrial services &mdash; demonstrating the
+          park&apos;s flexibility to support a broad range of users.
         </p>
       </div>
 

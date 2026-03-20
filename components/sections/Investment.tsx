@@ -135,15 +135,14 @@ export default function Investment() {
 
       {/* ── Content ── */}
       <div className="relative z-10 px-6 lg:px-[7vw] py-[clamp(100px,12vw,180px)] max-w-[900px]">
-        <p className="eyebrow text-gold-light">Investment</p>
+        <p className="eyebrow text-gold-light">Investment Opportunity</p>
         <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-white leading-[1.12] mb-5">
-          Invest in Hermosillo&apos;s{" "}
-          <em className="italic text-gold">industrial and logistics reach</em>
+          A strategic <em className="italic text-gold">industrial platform</em> in Northern Mexico
         </h2>
-        <p className="text-base text-gray-300 leading-relaxed mb-14 max-w-[560px]">
+        <p className="text-base text-gray-300 leading-relaxed mb-14 max-w-[580px]">
           Dynatech Sur represents a strategic opportunity for companies seeking
-          industrial expansion through infrastructure, connectivity, ecosystem
-          depth and long-term growth capacity.
+          industrial expansion in Northern Mexico through a location that combines
+          infrastructure, connectivity, industrial ecosystem and logistics potential.
         </p>
 
         {/* ── Stacking cards ── */}

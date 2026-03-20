@@ -8,15 +8,15 @@ export const heroStats = [
 export const aboutItems = [
   {
     num: "01",
-    title: "Born from Hermosillo's automotive growth",
+    title: "Born from Hermosillo's industrial growth",
     text:
-      "Dynatech Sur began in 2003 as part of the industrial expansion triggered by Ford's new vehicle program in Hermosillo, creating a location ready to receive suppliers and large-scale industrial users.",
+      "Dynatech Sur nació como parte del crecimiento industrial de Hermosillo, impulsado inicialmente por el sector automotriz y el desarrollo de proveedores para Ford. Hoy su vocación va más allá, consolidándose como una plataforma ideal para logística, distribución, manufactura y operaciones industriales diversas.",
     img: "/reference-frames/industrial-spanish.jpg",
     alt: "Dynatech Sur industrial buildings",
   },
   {
     num: "02",
-    title: "Backed by a broader master-planned district",
+    title: "Backed by a proven development group",
     text:
       "The FAMFE MAKY trust, backed by the Felix Escalante family, Grupo Mazon and Kyrco, assembled major land reserves in southeast Hermosillo to shape an integrated plan with industrial, residential and service components.",
     img: "/reference-frames/residential.jpg",
@@ -24,16 +24,71 @@ export const aboutItems = [
   },
   {
     num: "03",
-    title: "Now positioned for diversified operations",
+    title: "Evolving toward a diversified industrial profile",
     text:
       "What started as an automotive supplier base now supports manufacturing, logistics, warehousing, distribution and future intermodal-driven operations with infrastructure already in place and room to scale.",
     img: "/reference-frames/phase-2.jpg",
     alt: "Dynatech Sur phase expansion",
   },
+  {
+    num: "04",
+    title: "A vision for diversified growth",
+    text:
+      "Dynatech Sur is positioned for long-term diversified growth, welcoming not only automotive suppliers but logistics operators, distribution centers, e-commerce fulfillment and industrial services that strengthen the park's value for every user.",
+    img: "/reference-frames/industrial-english.jpg",
+    alt: "Dynatech Sur growth vision",
+  },
+] as const;
+
+export const whyDynatechCards = [
+  {
+    num: "01",
+    title: "Diversified Industrial Profile",
+    text:
+      "Dynatech Sur is not limited to automotive operations. It is designed to support multiple industries including logistics, distribution, light manufacturing, heavy industry and regional supply chain operations.",
+    icon: "fa-industry",
+  },
+  {
+    num: "02",
+    title: "Logistics Strength",
+    text:
+      "The presence of logistics-oriented companies, including Amazon, reinforces the park's value as a distribution and fulfillment location.",
+    icon: "fa-truck-fast",
+  },
+  {
+    num: "03",
+    title: "Strategic Connectivity",
+    text:
+      "The park benefits from road, rail and industrial infrastructure that enhances access to regional and international markets.",
+    icon: "fa-route",
+  },
+  {
+    num: "04",
+    title: "Expansion Capacity",
+    text:
+      "Large land reserves allow scalable development for future industrial and logistics projects.",
+    icon: "fa-expand",
+  },
 ] as const;
 
 export const visionText =
-  "Dynatech Sur has evolved into a diversified industrial and logistics platform where manufacturing, warehousing, distribution and future intermodal operations can scale inside a master planned district in Hermosillo.";
+  "Dynatech Sur offers strong logistics potential through its industrial location, road connectivity, rail proximity and access to regional distribution networks. This makes the park attractive not only for manufacturing suppliers, but also for warehousing, distribution centers, e-commerce and logistics-driven operations.";
+
+export const logisticsHighlights = [
+  { title: "Logistics & Distribution Ready", sub: "Infrastructure designed for warehousing, fulfillment and distribution operations" },
+  { title: "Amazon as Anchor Reference", sub: "Presence of Amazon reinforces confidence and logistics capability" },
+  { title: "E-Commerce & Fulfillment Potential", sub: "Positioned for last-mile, regional fulfillment and e-commerce hubs" },
+  { title: "Regional Connectivity", sub: "Access to domestic markets across northern Mexico and cross-border corridors" },
+  { title: "Intermodal Integration", sub: "Rail and freight infrastructure aligned with multimodal supply chain strategies" },
+] as const;
+
+export const intermodalFeatures = [
+  { title: "Proximity", sub: "Approximately 1 km from the intermodal station", icon: "fa-location-dot" },
+  { title: "Freight Operations", sub: "Strategic value for companies requiring multimodal freight movement", icon: "fa-train" },
+  { title: "Import / Export", sub: "Potential for cross-border trade and international cargo flows", icon: "fa-ship" },
+  { title: "Regional Distribution", sub: "Enhances reach for domestic and national distribution networks", icon: "fa-truck-moving" },
+  { title: "Logistics Profile", sub: "Complements the park's broader logistics and industrial positioning", icon: "fa-boxes-stacked" },
+] as const;
 
 export const ecosystemBrands = [
   {
@@ -92,41 +147,41 @@ export const ecosystemBrands = [
 ] as const;
 
 export const infrastructureItems = [
-  { title: "30 MVA Substation", sub: "Dedicated support for industrial users" },
+  { title: "30 MVA Substation", sub: "Dedicated electric support for industrial and logistics users" },
   { title: "Medium & High Voltage", sub: "Power readiness for demanding operations" },
   { title: "Natural Gas", sub: "Industrial-grade pipeline availability" },
   { title: "Water & Sewer", sub: "Utility networks at lot line" },
-  { title: "Fiber Optics", sub: "Connectivity for manufacturing and logistics" },
-  { title: "Heavy-Duty Roads", sub: "Internal circulation built for freight traffic" },
-  { title: "Rail-Related Access", sub: "Infrastructure aligned with multimodal freight" },
+  { title: "Fiber Optics", sub: "Connectivity for manufacturing, logistics and fulfillment" },
+  { title: "Heavy-Duty Roads", sub: "Internal circulation built for freight and distribution traffic" },
+  { title: "Rail-Related Access", sub: "Infrastructure aligned with multimodal freight movement" },
   { title: "Underground Utilities", sub: "Ordered industrial infrastructure deployment" },
 ] as const;
 
 export const availableLots = [
   {
     tag: "Available",
-    area: "8,440 m²",
+    area: "8,440 m\u00B2",
     sub: "Ideal for specialized suppliers or compact industrial users.",
     img: "/reference-frames/phase-2.jpg",
     featured: false,
   },
   {
     tag: "Featured",
-    area: "25,000 m²",
+    area: "25,000 m\u00B2",
     sub: "Fit for warehousing, assembly or regional distribution operations.",
     img: "/reference-frames/industrial-spanish.jpg",
     featured: true,
   },
   {
     tag: "Available",
-    area: "34,850 m²",
+    area: "34,850 m\u00B2",
     sub: "Suitable for logistics hubs, fulfillment and light manufacturing.",
     img: "/reference-frames/industrial-english.jpg",
     featured: false,
   },
   {
     tag: "Strategic",
-    area: "100,000 m²",
+    area: "100,000 m\u00B2",
     sub: "Large-format land for campus operations and phased expansion.",
     img: "/reference-frames/phase-2.jpg",
     featured: false,
@@ -136,27 +191,33 @@ export const availableLots = [
 export const investmentCards = [
   {
     num: "01",
-    title: "Diversified Industrial Profile",
+    title: "Manufacturing",
     text:
-      "Dynatech Sur supports automotive suppliers, advanced manufacturing, warehousing, fulfillment and broader industrial operations.",
+      "Infrastructure, workforce and supply chain proximity for production-oriented operations in northern Mexico.",
   },
   {
     num: "02",
-    title: "Logistics Platform",
+    title: "Logistics & Distribution",
     text:
-      "Road connectivity, rail-related infrastructure and proximity to an intermodal node expand the park's value beyond traditional factory users.",
+      "Road connectivity, rail-related infrastructure and proximity to an intermodal node position the park for warehousing, fulfillment and distribution.",
   },
   {
     num: "03",
-    title: "Scalable Land Reserves",
+    title: "Warehousing & Fulfillment",
     text:
-      "The broader master plan gives occupiers room to launch, grow and add future capacity without leaving the same industrial ecosystem.",
+      "Available land and infrastructure support large-format storage, e-commerce fulfillment and regional supply chain operations.",
   },
   {
     num: "04",
-    title: "Cross-Border Reach",
+    title: "Cross-Border Trade Support",
     text:
       "Hermosillo links northern Mexico manufacturing with US-bound trade flows, regional distribution and port-connected logistics strategies.",
+  },
+  {
+    num: "05",
+    title: "Long-Term Expansion",
+    text:
+      "The broader master plan gives occupiers room to launch, grow and add future capacity without leaving the same industrial ecosystem.",
   },
 ] as const;
 

@@ -114,10 +114,15 @@ export default function Infrastructure() {
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full">
           <p className="eyebrow mb-4">Infrastructure</p>
-          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[600px] mb-16">
-            Infrastructure that supports{" "}
-            <em className="italic text-gold">industry and logistics</em>
+          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[640px] mb-6">
+            Infrastructure ready to support{" "}
+            <em className="italic text-gold">manufacturing, warehousing, logistics</em> and industrial operations
           </h2>
+          <p className="text-base text-gray-400 leading-relaxed max-w-[560px] mb-16">
+            Dynatech Sur provides infrastructure that serves not only traditional
+            manufacturing but also warehousing, distribution and logistics-driven
+            operations.
+          </p>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-0">
             {infrastructureItems.map((item, i) => (

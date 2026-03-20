@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { aboutItems } from "@/lib/siteContent";
@@ -10,128 +11,141 @@ const totalPanels = aboutItems.length;
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headRef = useRef<HTMLDivElement>(null);
-  const outlineRef = useRef<HTMLSpanElement>(null);
-  const orbLayerRef = useRef<HTMLDivElement>(null);
-  const nearLayerRef = useRef<HTMLDivElement>(null);
-  const showcaseRef = useRef<HTMLDivElement>(null);
-  const textItemsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
-  const dotsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const introRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const desktopPanelsRef = useRef<(HTMLElement | null)[]>([]);
+  const mobilePanelsRef = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // --- Heading reveal animation ---
-      if (headRef.current) {
+      /* --- Intro heading reveal --- */
+      if (introRef.current) {
         gsap.fromTo(
-          headRef.current,
-          { y: 40, opacity: 0 },
+          introRef.current,
+          { y: 48, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             duration: 1,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: headRef.current,
+              trigger: introRef.current,
               start: "top 85%",
             },
           }
         );
       }
 
-      // --- Outline text parallax ---
-      if (outlineRef.current) {
-        gsap.to(outlineRef.current, {
-          y: -80,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-      if (orbLayerRef.current) {
-        gsap.to(orbLayerRef.current, {
-          y: -50,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-      if (nearLayerRef.current) {
-        gsap.to(nearLayerRef.current, {
-          y: -28,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-
-      // --- Helper: set active item by index ---
-      function setActiveItem(idx: number) {
-        textItemsRef.current.forEach((el, i) => {
-          if (!el) return;
-          if (i === idx) {
-            el.classList.add("active");
-          } else {
-            el.classList.remove("active");
-          }
-        });
-
-        imagesRef.current.forEach((el, i) => {
-          if (!el) return;
-          if (i === idx) {
-            el.classList.add("active");
-          } else {
-            el.classList.remove("active");
-          }
-        });
-
-        dotsRef.current.forEach((el, i) => {
-          if (!el) return;
-          if (i === idx) {
-            el.style.backgroundColor = "#C8A864";
-          } else {
-            el.style.backgroundColor = "rgba(255,255,255,0.15)";
-          }
-        });
-      }
-
-      // Set initial active state
-      setActiveItem(0);
-
-      // --- Pinned showcase ScrollTrigger (desktop only) ---
+      /* --- Horizontal scroll (desktop) --- */
       const mm = gsap.matchMedia();
+
       mm.add("(min-width: 769px)", () => {
-        ScrollTrigger.create({
-          trigger: showcaseRef.current,
-          start: "top 15%",
-          end: () => `+=${window.innerHeight * totalPanels}`,
-          pin: true,
-          pinSpacing: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            const idx = Math.min(
-              Math.floor(progress * totalPanels),
-              totalPanels - 1
-            );
-            setActiveItem(idx);
+        if (!pinRef.current) return;
+
+        const panels = desktopPanelsRef.current.filter(
+          (panel): panel is HTMLElement => panel !== null
+        );
+        if (!panels.length) return;
+
+        gsap.set(panels, { autoAlpha: 0, yPercent: 8, scale: 0.985 });
+        gsap.set(panels[0], { autoAlpha: 1, yPercent: 0, scale: 1 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: pinRef.current,
+            start: "top top",
+            end: () => `+=${Math.max(totalPanels - 1, 1) * window.innerHeight * 0.78}`,
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              if (progressBarRef.current) {
+                progressBarRef.current.style.width = `${self.progress * 100}%`;
+              }
+            },
           },
+        });
+
+        panels.forEach((panel, i) => {
+          if (i === panels.length - 1) return;
+          const nextPanel = panels[i + 1];
+          const currentContent = panel.querySelector("[data-panel-content]");
+          const nextContent = nextPanel.querySelector("[data-panel-content]");
+
+          tl.to(
+            panel,
+            {
+              autoAlpha: 0,
+              yPercent: -8,
+              scale: 0.97,
+              duration: 0.9,
+              ease: "power2.inOut",
+            },
+            i
+          )
+            .fromTo(
+              nextPanel,
+              { autoAlpha: 0, yPercent: 10, scale: 1.03 },
+              {
+                autoAlpha: 1,
+                yPercent: 0,
+                scale: 1,
+                duration: 0.9,
+                ease: "power2.out",
+              },
+              i + 0.08
+            );
+
+          if (currentContent) {
+            tl.to(
+              currentContent,
+              {
+                y: -24,
+                opacity: 0,
+                duration: 0.6,
+                ease: "power2.inOut",
+              },
+              i
+            );
+          }
+
+          if (nextContent) {
+            tl.fromTo(
+              nextContent,
+              { y: 30, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.65,
+                ease: "power3.out",
+              },
+              i + 0.18
+            );
+          }
         });
       });
+
+      /* --- Mobile: simple stagger reveal --- */
       mm.add("(max-width: 768px)", () => {
-        setActiveItem(0);
+        mobilePanelsRef.current.forEach((panel) => {
+          if (!panel) return;
+          gsap.fromTo(
+            panel,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: panel,
+                start: "top 85%",
+              },
+            }
+          );
+        });
       });
     }, sectionRef);
 
@@ -142,115 +156,144 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-dark-900 py-[clamp(100px,14vw,200px)] px-6 lg:px-[7vw] section-shell section-fade-bottom"
+      className="relative bg-dark-900 section-shell section-fade-bottom"
       style={{ "--fade-to": "#0e1219" } as React.CSSProperties}
     >
-      {/* Ambient orbs */}
-      <div ref={orbLayerRef} className="absolute inset-0 pointer-events-none">
-        <div className="orb orb-gold w-[500px] h-[500px] top-[10%] left-[-10%] opacity-60" />
-        <div className="orb orb-blue w-[400px] h-[400px] bottom-[5%] right-[-8%] opacity-50" />
-      </div>
-      <div ref={nearLayerRef} className="absolute inset-0 pointer-events-none">
-        <div className="light-sweep" style={{ animationDuration: "12.4s", animationDelay: ".7s" }} />
-      </div>
-
-      {/* Outline background text with parallax */}
-      <span
-        ref={outlineRef}
-        className="absolute top-[10%] right-[-5%] text-[clamp(6rem,15vw,16rem)] font-serif text-transparent leading-none pointer-events-none select-none"
-        style={{ WebkitTextStroke: "1px rgba(255,255,255,.04)" }}
-        aria-hidden="true"
+      {/* ── Intro block (scrolls away normally) ── */}
+      <div
+        ref={introRef}
+        className="relative z-10 max-w-[820px] mx-auto text-center pt-[clamp(100px,14vw,200px)] pb-[clamp(60px,8vw,120px)] px-6 lg:px-[7vw] opacity-0"
       >
-        PLATFORM
-      </span>
-
-      {/* Heading with data-reveal */}
-      <div ref={headRef} data-reveal className="max-w-[700px] mb-20 opacity-0">
         <p className="eyebrow">About The Park</p>
-        <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12]">
+        <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] mt-4">
           From automotive origin to a{" "}
           <em className="italic text-gold not-italic font-serif">diversified</em>{" "}
-          industrial and logistics platform.
+          industrial, logistics and distribution platform.
         </h2>
+        <p className="text-base text-gray-400 leading-relaxed mt-6 max-w-[620px] mx-auto">
+          Dynatech Sur nació como parte del crecimiento industrial de Hermosillo.
+          Hoy su vocación va más allá del sector automotriz, consolidándose como
+          plataforma ideal para logística, distribución, manufactura y operaciones
+          industriales diversas.
+        </p>
       </div>
 
-      {/* Desktop showcase wrap — this gets pinned */}
-      <div ref={showcaseRef} className="showcase-wrap hidden min-[769px]:block">
-        <div className="grid lg:grid-cols-2 gap-[clamp(40px,5vw,80px)] items-start">
-          {/* Left: text items */}
-          <div>
-            {aboutItems.map((item, i) => (
-              <div
-                key={i}
-                ref={(el) => {
-                  textItemsRef.current[i] = el;
-                }}
-                className={`showcase-text-item${i === 0 ? " active" : ""}`}
-              >
-                <span className="font-serif text-[clamp(4rem,8vw,7rem)] text-gold/10 leading-none block mb-2">
-                  {item.num}
-                </span>
-                <h3 className="font-serif text-[clamp(1.5rem,2.5vw,2.2rem)] text-cream mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-base leading-relaxed max-w-[420px] text-gray-400">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-
-            {/* Progress dots */}
-            <div className="flex gap-3 mt-10">
-              {aboutItems.map((_, i) => (
-                <div
-                  key={i}
-                  ref={(el) => {
-                    dotsRef.current[i] = el;
-                  }}
-                  className="showcase-dot h-1 w-8 transition-all duration-500 bg-white/15"
-                />
-              ))}
+      {/* ── Cinematic stage (desktop) ── */}
+      <div
+        ref={pinRef}
+        className="relative hidden min-[769px]:block overflow-hidden"
+        style={{ height: "100vh" }}
+      >
+        <div className="absolute inset-x-0 top-8 z-20 px-6 lg:px-[7vw]">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="flex items-center justify-between gap-8 border-t border-white/[.08] pt-4">
+              <p className="text-[0.68rem] uppercase tracking-[0.28em] text-gold/70">
+                Park Evolution
+              </p>
+              <p className="text-xs uppercase tracking-[0.22em] text-gray-500">
+                Four chapters
+              </p>
             </div>
           </div>
+        </div>
 
-          {/* Right: images */}
-          <div className="relative aspect-[4/5] overflow-hidden">
-            {aboutItems.map((item, i) => (
-              <img
-                key={i}
-                ref={(el) => {
-                  imagesRef.current[i] = el;
+        <div className="relative h-full">
+          {aboutItems.map((item, i) => (
+            <div
+              key={item.num}
+              ref={(el) => { desktopPanelsRef.current[i] = el; }}
+              className="absolute inset-0 overflow-hidden"
+              style={{ zIndex: totalPanels - i }}
+            >
+              <div className="absolute inset-0">
+                <Image
+                  src={item.img}
+                  alt={item.alt}
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                  priority={i === 0}
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-dark-900/96 via-dark-900/78 to-dark-900/38" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,168,76,0.18),transparent_36%)]" />
+              </div>
+
+              <span
+                className="absolute right-[8%] top-1/2 -translate-y-1/2 font-serif text-transparent leading-none pointer-events-none select-none"
+                style={{
+                  fontSize: "clamp(10rem, 18vw, 20rem)",
+                  WebkitTextStroke: "2px rgba(201,168,76,0.14)",
                 }}
-                src={item.img}
-                alt={item.alt}
-                className={`showcase-img absolute inset-0 w-full h-full object-cover${
-                  i === 0 ? " active" : ""
-                }`}
-              />
-            ))}
-            <div className="absolute -bottom-5 -right-5 w-1/2 h-2/5 border border-gold/30 pointer-events-none" />
-          </div>
+                aria-hidden="true"
+              >
+                {item.num}
+              </span>
+
+              <div
+                data-panel-content
+                className="relative z-10 flex h-full items-center px-6 lg:px-[7vw]"
+              >
+                <div className="mx-auto grid w-full max-w-[1200px] grid-cols-[120px_minmax(0,640px)] items-center gap-10">
+                  <div className="pt-3">
+                    <span className="block font-serif text-[clamp(3.4rem,5vw,5.4rem)] leading-none text-gold/85">
+                      {item.num}
+                    </span>
+                    <div className="mt-6 h-24 w-px bg-gradient-to-b from-gold/65 via-gold/20 to-transparent" />
+                  </div>
+
+                  <div className="max-w-[640px]">
+                    <p className="mb-3 text-[0.72rem] uppercase tracking-[0.28em] text-gold/65">
+                      About The Park
+                    </p>
+                    <h3 className="mb-6 font-serif text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.08] text-cream">
+                      {item.title}
+                    </h3>
+                    <p className="max-w-[560px] text-base leading-relaxed text-gray-300 lg:text-lg">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Progress bar at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/[.06] z-20">
+          <div
+            ref={progressBarRef}
+            className="h-full bg-gold/70 transition-none"
+            style={{ width: "0%" }}
+          />
         </div>
       </div>
 
-      {/* Mobile fallback: show all points sequentially */}
-      <div className="min-[769px]:hidden space-y-8">
-        {aboutItems.map((item) => (
+      {/* ── Mobile fallback ── */}
+      <div className="min-[769px]:hidden space-y-6 px-6 pb-[clamp(60px,10vw,120px)]">
+        {aboutItems.map((item, i) => (
           <article
             key={item.num}
-            className="overflow-hidden border border-white/[.07] bg-dark-800/60 backdrop-blur-sm"
+            ref={(el) => { mobilePanelsRef.current[i] = el; }}
+            className="relative overflow-hidden border border-white/[.07] bg-dark-800/60 backdrop-blur-sm"
           >
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <img
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
                 src={item.img}
                 alt={item.alt}
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
+                sizes="100vw"
               />
-            </div>
-            <div className="p-6">
-              <span className="font-serif text-[clamp(2.5rem,8vw,4rem)] text-gold/20 leading-none block mb-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent" />
+              <span
+                className="absolute bottom-3 right-4 font-serif text-gold/15 text-[clamp(3rem,12vw,5rem)] leading-none"
+                aria-hidden="true"
+              >
                 {item.num}
               </span>
+            </div>
+            <div className="p-6">
+              <div className="w-8 h-[2px] bg-gold mb-4" />
               <h3 className="font-serif text-[clamp(1.35rem,5.2vw,1.9rem)] text-cream mb-3">
                 {item.title}
               </h3>

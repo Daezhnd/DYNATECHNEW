@@ -226,25 +226,43 @@ export default function Hero() {
           <h1 className="mb-5">
             <span
               ref={addSplitRef}
-              className="block font-serif text-[clamp(3rem,7.5vw,6.5rem)] text-cream leading-[.95] opacity-0"
+              className="block font-serif text-[clamp(2.5rem,6.5vw,5.5rem)] text-cream leading-[.95] opacity-0"
             >
               <SplitText text="Dynatech Sur" />
             </span>
             <span
               ref={addSplitRef}
-              className="block font-serif text-[clamp(2rem,5vw,4.5rem)] text-gold leading-[1.1] italic opacity-0"
+              className="block font-serif text-[clamp(1.6rem,4vw,3.5rem)] text-gold leading-[1.1] italic opacity-0"
             >
-              <SplitText text="Industrial & Logistics Hub" />
+              <SplitText text="Industrial Park" />
             </span>
           </h1>
+
+          {/* Subtitle */}
+          <p
+            ref={addHeroEl}
+            className="text-[clamp(1rem,1.4vw,1.2rem)] text-cream/90 max-w-[600px] mb-4 leading-relaxed font-medium opacity-0"
+          >
+            Strategic Industrial &amp; Logistics Hub in Hermosillo, Sonora, Mexico
+          </p>
 
           {/* Description */}
           <p
             ref={addHeroEl}
-            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-300 max-w-[540px] mb-8 leading-relaxed opacity-0"
+            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-300 max-w-[580px] mb-4 leading-relaxed opacity-0"
           >
-            A strategic industrial platform designed for manufacturing,
-            logistics, distribution and regional connectivity in Hermosillo.
+            A world-class industrial park designed for manufacturing, logistics,
+            distribution and regional connectivity.
+          </p>
+
+          {/* Key message */}
+          <p
+            ref={addHeroEl}
+            className="text-[clamp(.8rem,1vw,.95rem)] text-gray-400 max-w-[580px] mb-8 leading-relaxed opacity-0"
+          >
+            Dynatech Sur is a strategic industrial platform with strong
+            infrastructure, multimodal connectivity and access to key domestic
+            and international markets.
           </p>
 
           {/* CTA Buttons */}
@@ -258,6 +276,13 @@ export default function Hero() {
             <a
               href="#contact"
               className="inline-flex items-center gap-2 px-9 py-4 border border-white/20 text-white text-sm font-medium hover:border-gold hover:text-gold transition-all"
+            >
+              Download Brochure
+              <i className="fa-solid fa-file-arrow-down text-xs ml-1" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-9 py-4 border border-white/10 text-white/70 text-sm font-medium hover:border-gold hover:text-gold transition-all"
             >
               Contact Us
               <i className="fa-solid fa-arrow-right text-xs ml-1" />

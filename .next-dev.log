@@ -8,3 +8,479 @@
 
 ✓ Starting...
 ✓ Ready in 1220ms
+ GET / 200 in 974ms (compile: 439ms, render: 535ms)
+✓ Compiled in 83ms
+✓ Compiled in 161ms
+✓ Compiled in 94ms
+✓ Compiled in 153ms
+✓ Compiled in 122ms
+✓ Compiled in 125ms
+✓ Compiled in 130ms
+✓ Compiled in 69ms
+✓ Compiled in 57ms
+✓ Compiled in 52ms
+✓ Compiled in 71ms
+✓ Compiled in 114ms
+✓ Compiled in 68ms
+✓ Compiled in 59ms
+ GET / 200 in 641ms (compile: 117ms, render: 524ms)
+ GET / 200 in 466ms (compile: 7ms, render: 459ms)
+✓ Compiled in 65ms
+ GET / 200 in 397ms (compile: 87ms, render: 310ms)
+Persisting failed: Unable to commit operations
+
+Caused by:
+    0: Unable to write meta file 00002009.meta
+    1: La operación solicitada no se puede realizar en un archivo con una sección asignada a usuario abierta. (os error 1224)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+
+thread 'tokio-runtime-worker' (40288) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\mod.rs:1354:30:
+Failed to lookup task id: Looking up task id for CachedTaskType { native_fn: NativeFunction { name: "ChunkableModuleReference::chunking_type", global_name: "turbopack-core@turbopack_core::chunk::ChunkableModuleReference::chunking_type", .. }, this: Some(RawVc::TaskCell(133320, "turbopack_css::references::url::UrlAssetReference#0")), arg: () } from database failed
+
+Caused by:
+    0: Unable to open static sorted file referenced from 00001759.meta
+    1: Unable to open static sorted file 00001753.sst
+    2: El sistema no puede encontrar el archivo especificado. (os error 2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tokio-runtime-worker' (37116) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for UrlAssetReference::get_referenced_asset (TaskId 133407))
+
+Caused by:
+    0: Looking up data for TaskId 133407 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (50540) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <EsmAssetReference as ModuleReference>::resolve_reference (TaskId 54544))
+
+Caused by:
+    0: Looking up data for TaskId 54544 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (29540) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for NextDynamicGraph::get_next_dynamic_imports_for_endpoint (TaskId 64215))
+
+Caused by:
+    0: Looking up data for TaskId 64215 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (13656) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for map_client_references (TaskId 64233))
+
+Caused by:
+    0: Looking up data for TaskId 64233 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (46276) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for OutputAssets::concatenate (TaskId 75171))
+
+Caused by:
+    0: Looking up data for TaskId 75171 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (57544) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for EcmascriptBrowserEvaluateChunk::ident_for_path (TaskId 78112))
+
+Caused by:
+    0: Looking up data for TaskId 78112 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (61960) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for OutputAssets::concatenate (TaskId 75171))
+
+Caused by:
+    0: Looking up data for TaskId 75171 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (26328) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for OptionAsyncModule::module_options (TaskId 75105))
+
+Caused by:
+    0: Looking up data for TaskId 75105 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (21392) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for value_to_string (TaskId 32821))
+
+Caused by:
+    0: Looking up data for TaskId 32821 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (40288) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for ChunkItemBatchWithAsyncModuleInfo::from_module_batch (TaskId 68434))
+
+Caused by:
+    0: Looking up data for TaskId 68434 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (68296) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info (TaskId 74928))
+
+Caused by:
+    0: Looking up data for TaskId 74928 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (50540) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for resolve (TaskId 50530))
+
+Caused by:
+    0: Looking up data for TaskId 50530 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (29540) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for NextDynamicGraph::get_next_dynamic_imports_for_endpoint (TaskId 64215))
+
+Caused by:
+    0: Looking up data for TaskId 64215 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (32680) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::get_async_module (TaskId 58240))
+
+Caused by:
+    0: Looking up data for TaskId 58240 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (58264) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <EcmascriptModuleAsset as ChunkableModule>::as_chunk_item (TaskId 75255))
+
+Caused by:
+    0: Looking up data for TaskId 75255 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (68296) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\mod.rs:1354:30:
+Failed to lookup task id: Looking up task id for CachedTaskType { native_fn: NativeFunction { name: "ChunkableModuleReference::chunking_type", global_name: "turbopack-core@turbopack_core::chunk::ChunkableModuleReference::chunking_type", .. }, this: Some(RawVc::TaskCell(133422, "turbopack_css::references::url::UrlAssetReference#0")), arg: () } from database failed
+
+Caused by:
+    0: Unable to open static sorted file referenced from 00001759.meta
+    1: Unable to open static sorted file 00001753.sst
+    2: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (19924) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for UrlAssetReference::get_referenced_asset (TaskId 133543))
+
+Caused by:
+    0: Looking up data for TaskId 133543 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (19924) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for UrlAssetReference::get_referenced_asset (TaskId 133543))
+
+Caused by:
+    0: Looking up data for TaskId 133543 from database failed
+    1: Unable to open static sorted file referenced from 00001992.meta
+    2: Unable to open static sorted file 00001989.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (35992) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for ChunkableModuleReference::chunking_type (TaskId 133598))
+
+Caused by:
+    0: Looking up data for TaskId 133598 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (35992) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for analyze_ecmascript_module (TaskId 53722))
+
+Caused by:
+    0: Looking up data for TaskId 53722 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+
+thread 'tokio-runtime-worker' (50792) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for <DiskFileSystem as FileSystem>::read (TaskId 133599))
+
+Caused by:
+    0: Looking up data for TaskId 133599 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (35992) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for <DiskFileSystem as FileSystem>::read (TaskId 133599))
+
+Caused by:
+    0: Looking up data for TaskId 133599 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (58264) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\mod.rs:1354:30:
+Failed to lookup task id: Looking up task id for CachedTaskType { native_fn: NativeFunction { name: "UrlAssetReference::new", global_name: "turbopack-css@turbopack_css::references::url::UrlAssetReference::new", .. }, this: None, arg: (Vc(RawVc::TaskCell(41825, "turbopack_css::asset::CssModuleAsset#0")), Vc(RawVc::TaskCell(48401, "turbopack_core::resolve::parse::Request#0")), IssueSource { source: ResolvedVc(RawVc::TaskCell(41822, "turbopack_node::transforms::postcss::PostCssTransformedAsset#0")), range: Some(LineColumn(SourcePos { line: 2607, column: 23 }, SourcePos { line: 2607, column: 23 })) }) } from database failed
+
+Caused by:
+    0: Unable to open static sorted file referenced from 00001759.meta
+    1: Unable to open static sorted file 00001753.sst
+    2: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (40288) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for BeforeResolvePluginCondition::matches (TaskId 133646))
+
+Caused by:
+    0: Looking up data for TaskId 133646 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (23548) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for BeforeResolvePluginCondition::matches (TaskId 133646))
+
+Caused by:
+    0: Looking up data for TaskId 133646 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (40288) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for BeforeResolvePluginCondition::matches (TaskId 133646))
+
+Caused by:
+    0: Looking up data for TaskId 133646 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (23548) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for BeforeResolvePluginCondition::matches (TaskId 133646))
+
+Caused by:
+    0: Looking up data for TaskId 133646 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+
+thread 'tokio-runtime-worker' (39680) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for ResolveOrigin::resolve_options (TaskId 52208))
+
+Caused by:
+    0: Looking up data for TaskId 52208 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (33852) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Data for ResolveOrigin::resolve_options (TaskId 52208))
+
+Caused by:
+    0: Looking up data for TaskId 52208 from database failed
+    1: Unable to open static sorted file referenced from 00001757.meta
+    2: Unable to open static sorted file 00001750.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (31900) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <ModuleAssetContext as AssetContext>::resolve_asset (TaskId 52267))
+
+Caused by:
+    0: Looking up data for TaskId 52267 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (21392) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <ModuleAssetContext as AssetContext>::resolve_asset (TaskId 52267))
+
+Caused by:
+    0: Looking up data for TaskId 52267 from database failed
+    1: Unable to open static sorted file referenced from 00001764.meta
+    2: Unable to open static sorted file 00001760.sst
+    3: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+thread 'tokio-runtime-worker' (50540) panicked at C:\actions-runner\_work\next.js\next.js\turbopack\crates\turbo-tasks-backend\src\backend\mod.rs:1354:30:
+Failed to lookup task id: Looking up task id for CachedTaskType { native_fn: NativeFunction { name: "AfterResolvePluginCondition::matches", global_name: "turbopack-core@turbopack_core::resolve::plugin::AfterResolvePluginCondition::matches", .. }, this: Some(RawVc::TaskCell(1187, "turbopack_core::resolve::plugin::AfterResolvePluginCondition#0")), arg: (FileSystemPath { fs: ResolvedVc(RawVc::TaskCell(8, "turbo_tasks_fs::DiskFileSystem#0")), path: "node_modules/next/image.js" },) } from database failed
+
+Caused by:
+    0: Unable to open static sorted file referenced from 00001759.meta
+    1: Unable to open static sorted file 00001753.sst
+    2: El sistema no puede encontrar el archivo especificado. (os error 2)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+
+thread 'tokio-runtime-worker' (29540) panicked at turbopack\crates\turbo-persistence\src\static_sorted_file.rs:387:51:
+range start index 18446744073709551390 out of range for slice of length 658
+
+thread 'tokio-runtime-worker' (64916) panicked at turbopack\crates\turbo-persistence\src\static_sorted_file.rs:387:51:
+range start index 18446744073709551390 out of range for slice of length 658
+
+thread 'tokio-runtime-worker' (19924) panicked at turbopack\crates\turbo-persistence\src\static_sorted_file.rs:387:51:
+range start index 18446744073709551390 out of range for slice of length 658
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+^C^C
