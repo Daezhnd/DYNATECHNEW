@@ -170,12 +170,6 @@ export default function About() {
           <em className="italic text-gold not-italic font-serif">diversified</em>{" "}
           industrial, logistics and distribution platform.
         </h2>
-        <p className="text-base text-gray-400 leading-relaxed mt-6 max-w-[620px] mx-auto">
-          Dynatech Sur nació como parte del crecimiento industrial de Hermosillo.
-          Hoy su vocación va más allá del sector automotriz, consolidándose como
-          plataforma ideal para logística, distribución, manufactura y operaciones
-          industriales diversas.
-        </p>
       </div>
 
       {/* ── Cinematic stage (desktop) ── */}

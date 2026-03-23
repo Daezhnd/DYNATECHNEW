@@ -36,13 +36,13 @@ export default function Header() {
           scrolled ? "bg-dark-900/90 backdrop-blur-md border-b border-white/[.04]" : ""
         }`}
       >
-        <div className="max-w-[1400px] mx-auto flex items-center h-20 px-6 lg:px-16 gap-8">
+        <div className="max-w-[1400px] mx-auto flex items-center h-16 px-4 sm:h-20 sm:px-6 lg:px-16 gap-8">
           {/* Logo */}
           <a href="#hero" className="shrink-0 z-[110]">
             <BrandLogo
               compact
               className="items-center"
-              iconClassName="w-[3rem]"
+              iconClassName="w-[2.4rem] sm:w-[3rem]"
               wordmarkClassName="translate-y-[2px]"
             />
           </a>

@@ -187,7 +187,7 @@ export default function Hero() {
       <section
         id="hero"
         ref={sectionRef}
-        className="relative h-screen min-h-[700px] flex flex-col justify-end overflow-hidden section-shell"
+        className="relative h-screen min-h-[700px] flex flex-col justify-end overflow-hidden section-shell pt-24 sm:pt-28 lg:pt-0"
       >
         {/* Background — parallax wrapper */}
         <div ref={parallaxRef} className="absolute inset-0 hero-parallax">
@@ -202,12 +202,12 @@ export default function Hero() {
               className="hero-mux h-full w-full"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-dark-900/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-dark-900/78 via-dark-900/24 to-dark-900/28" />
         </div>
         <div ref={midLayerRef} className="absolute inset-0 pointer-events-none">
-          <div className="orb orb-gold w-[560px] h-[560px] -top-[26%] left-[4%] opacity-45" />
-          <div className="orb orb-blue w-[460px] h-[460px] -bottom-[30%] right-[10%] opacity-35" />
-          <div className="absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_20%,rgba(255,255,255,.12),rgba(255,255,255,0)_72%)] opacity-25" />
+          <div className="orb orb-gold w-[560px] h-[560px] -top-[26%] left-[4%] opacity-55" />
+          <div className="orb orb-blue w-[460px] h-[460px] -bottom-[30%] right-[10%] opacity-42" />
+          <div className="absolute inset-0 bg-[radial-gradient(72%_52%_at_50%_20%,rgba(255,255,255,.16),rgba(255,255,255,0)_74%)] opacity-40" />
         </div>
         <div ref={nearLayerRef} className="absolute inset-0 pointer-events-none">
           <div className="light-sweep" style={{ animationDuration: "12s", animationDelay: "1.2s" }} />
@@ -215,10 +215,13 @@ export default function Hero() {
 
         {/* Content */}
         <div className="relative z-10 px-6 lg:px-[7vw] max-w-[820px]">
-          <div ref={addHeroEl} className="mb-7 opacity-0">
+          <div
+            ref={addHeroEl}
+            className="mb-8 hidden min-[430px]:block sm:mb-7 opacity-0"
+          >
             <BrandLogo
               className="items-center"
-              iconClassName="w-[5.25rem] lg:w-[6rem]"
+              iconClassName="w-[2.5rem] sm:w-[3.4rem] lg:w-[6rem]"
               wordmarkClassName="translate-y-[2px]"
             />
           </div>
@@ -258,7 +261,7 @@ export default function Hero() {
           {/* Description */}
           <p
             ref={addHeroEl}
-            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-300 max-w-[580px] mb-4 leading-relaxed opacity-0"
+            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-200 max-w-[580px] mb-4 leading-relaxed opacity-0"
           >
             A world-class industrial park designed for manufacturing, logistics,
             distribution and regional connectivity.
@@ -267,7 +270,7 @@ export default function Hero() {
           {/* Key message */}
           <p
             ref={addHeroEl}
-            className="text-[clamp(.8rem,1vw,.95rem)] text-gray-400 max-w-[580px] mb-8 leading-relaxed opacity-0"
+            className="text-[clamp(.8rem,1vw,.95rem)] text-gray-300 max-w-[580px] mb-8 leading-relaxed opacity-0"
           >
             Dynatech Sur is a strategic industrial platform with strong
             infrastructure, multimodal connectivity and access to key domestic
@@ -278,20 +281,20 @@ export default function Hero() {
           <div ref={addHeroEl} className="flex gap-3 flex-wrap mb-0 opacity-0">
             <a
               href="#land"
-              className="inline-flex items-center gap-2 px-9 py-4 bg-gold text-dark-900 font-bold text-sm tracking-wide hover:bg-gold-light transition-all"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 bg-gold text-dark-900 font-bold text-sm tracking-wide hover:bg-gold-light transition-all"
             >
               View Available Land
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-9 py-4 border border-white/20 text-white text-sm font-medium hover:border-gold hover:text-gold transition-all"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 border border-white/28 bg-white/[0.03] text-cream text-sm font-medium hover:border-gold hover:text-gold transition-all"
             >
               Download Brochure
               <i className="fa-solid fa-file-arrow-down text-xs ml-1" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-9 py-4 border border-white/10 text-white/70 text-sm font-medium hover:border-gold hover:text-gold transition-all"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 border border-white/18 bg-white/[0.02] text-white/85 text-sm font-medium hover:border-gold hover:text-gold transition-all"
             >
               Contact Us
               <i className="fa-solid fa-arrow-right text-xs ml-1" />
@@ -300,7 +303,7 @@ export default function Hero() {
         </div>
 
         {/* Stats bar */}
-        <div className="relative z-10 flex gap-[clamp(24px,5vw,72px)] px-6 lg:px-[7vw] py-7 mt-14 border-t border-white/10">
+        <div className="relative z-10 grid grid-cols-2 gap-x-8 gap-y-6 px-6 py-7 mt-14 border-t border-white/16 bg-gradient-to-t from-dark-900/28 to-transparent sm:flex sm:flex-wrap sm:gap-[clamp(24px,5vw,72px)] lg:px-[7vw]">
           {heroStats.map((s, i) => (
             <div key={i} ref={addHeroEl} className="opacity-0">
               <strong
@@ -309,7 +312,7 @@ export default function Hero() {
               >
                 0
               </strong>
-              <small className="text-[.7rem] text-gray-500 tracking-wide">
+              <small className="text-[.7rem] text-gray-300/85 tracking-wide">
                 {s.label}
               </small>
             </div>

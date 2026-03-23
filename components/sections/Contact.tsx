@@ -62,23 +62,23 @@ export default function Contact() {
       id="contact"
       ref={sectionRef}
       className="relative overflow-hidden section-shell section-fade-top section-fade-bottom vignette"
-      style={{ "--fade-from": "#0b121b", "--fade-to": "#080b10" } as CSSProperties}
+      style={{ "--fade-from": "#121b27", "--fade-to": "#0c1118" } as CSSProperties}
     >
       {/* Ambient background */}
       <div ref={bgLayerRef} className="absolute inset-0 pointer-events-none">
         <img
           src="/reference-frames/residential.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-[0.08]"
+          className="w-full h-full object-cover opacity-[0.12]"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-900/90 to-dark-900" />
+        <div className="absolute inset-0 bg-gradient-to-b from-dark-800/88 via-dark-800/70 to-dark-900/92" />
       </div>
 
       {/* Ambient orbs */}
       <div ref={orbLayerRef} className="absolute inset-0 pointer-events-none">
-        <div className="orb orb-gold w-[520px] h-[520px] top-[-12%] right-[7%] opacity-60" />
-        <div className="orb orb-blue w-[420px] h-[420px] bottom-[-8%] left-[10%] opacity-45" />
+        <div className="orb orb-gold w-[520px] h-[520px] top-[-12%] right-[7%] opacity-68" />
+        <div className="orb orb-blue w-[420px] h-[420px] bottom-[-8%] left-[10%] opacity-52" />
       </div>
       <div ref={nearLayerRef} className="absolute inset-0 pointer-events-none">
         <div className="light-sweep" style={{ animationDuration: "12.8s", animationDelay: "1.8s" }} />
@@ -95,9 +95,9 @@ export default function Contact() {
       <div className="relative z-10 py-[clamp(110px,16vw,220px)] px-6 lg:px-[7vw]">
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-[clamp(48px,6vw,96px)] max-w-[1200px] mx-auto">
           {/* Left */}
-          <div className="relative rounded-[24px] border border-white/[.04] bg-dark-900/70 p-[clamp(28px,4vw,48px)] backdrop-blur-lg overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-10" aria-hidden="true" />
-            <div className="absolute -right-16 top-1/2 -translate-y-1/2 w-[360px] h-[360px] border border-gold/30 rounded-full opacity-40 blur-3xl" aria-hidden="true" />
+          <div className="relative rounded-[24px] border border-white/[.08] bg-dark-800/56 p-[clamp(28px,4vw,48px)] backdrop-blur-lg overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.22)]">
+            <div className="absolute inset-0 bg-gradient-to-br from-white/14 via-white/[0.03] to-transparent opacity-60" aria-hidden="true" />
+            <div className="absolute -right-16 top-1/2 -translate-y-1/2 w-[360px] h-[360px] border border-gold/30 rounded-full opacity-50 blur-3xl" aria-hidden="true" />
             <div className="relative z-10">
               <p className="eyebrow">Get Started</p>
               <h2 className="font-serif text-[clamp(2rem,4vw,3.4rem)] text-cream leading-[1.15] mb-5">
@@ -110,7 +110,7 @@ export default function Contact() {
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {contactHighlights.map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-white/[.06] bg-white/[.02] p-4">
+                  <div key={item.label} className="rounded-2xl border border-white/[.08] bg-white/[.04] p-4">
                     <span className="block text-[.6rem] uppercase tracking-[.18em] text-gray-500 mb-1">
                       {item.label}
                     </span>
@@ -118,10 +118,10 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-              <div className="mt-8 flex items-center gap-4 text-[.65rem] tracking-[.3em] uppercase text-gray-500">
-                <span className="h-px flex-1 bg-white/15" />
+              <div className="mt-8 flex items-center gap-4 text-[.65rem] tracking-[.3em] uppercase text-gray-400">
+                <span className="h-px flex-1 bg-white/20" />
                 24h RESPONSE
-                <span className="h-px flex-1 bg-white/15" />
+                <span className="h-px flex-1 bg-white/20" />
               </div>
             </div>
           </div>
@@ -130,9 +130,9 @@ export default function Contact() {
           <form
             id="contactForm"
             onSubmit={handleSubmit}
-            className="relative rounded-[24px] border border-white/[.05] bg-dark-800/80 p-[clamp(28px,4vw,48px)] backdrop-blur-xl"
+            className="relative rounded-[24px] border border-white/[.08] bg-dark-800/62 p-[clamp(28px,4vw,48px)] backdrop-blur-xl shadow-[0_28px_80px_rgba(0,0,0,0.18)]"
           >
-            <div className="absolute inset-0 border border-white/[.03] rounded-[24px] pointer-events-none" aria-hidden="true" />
+            <div className="absolute inset-0 border border-white/[.04] rounded-[24px] pointer-events-none" aria-hidden="true" />
             <h3 className="font-serif text-xl text-cream mb-7 relative z-10">Request Information</h3>
 
             {sent ? (

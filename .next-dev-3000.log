@@ -1,0 +1,16 @@
+
+> dynatech-sur@0.1.0 dev
+> next dev --port 3000
+
+▲ Next.js 16.1.7 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.5.0.2:3000
+
+✓ Starting...
+✓ Ready in 1372ms
+ GET / 200 in 1951ms (compile: 1373ms, render: 577ms)
+✓ Compiled in 346ms
+ GET / 200 in 615ms (compile: 99ms, render: 516ms)
+✓ Compiled in 125ms
+ GET / 200 in 367ms (compile: 68ms, render: 299ms)
+ GET / 200 in 189ms (compile: 6ms, render: 183ms)

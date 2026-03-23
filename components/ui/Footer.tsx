@@ -44,7 +44,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-white/[.04] px-6 lg:px-[7vw] pt-20 bg-dark-900">
+    <footer className="border-t border-white/[.07] px-6 lg:px-[7vw] pt-20 bg-dark-800/90">
       <div ref={wrapRef}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-[clamp(32px,4vw,56px)] pb-14">
           {/* Brand */}
@@ -52,7 +52,7 @@ export default function Footer() {
             <a href="#" className="inline-flex mb-5">
               <BrandLogo iconClassName="w-[4rem]" wordmarkClassName="translate-y-[1px]" />
             </a>
-            <p className="text-xs text-gray-500 leading-relaxed max-w-[280px]">
+            <p className="text-xs text-gray-400 leading-relaxed max-w-[280px]">
               Industrial and logistics land in Hermosillo with operating
               infrastructure, ecosystem depth and room for long-term expansion.
             </p>
@@ -62,7 +62,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <span className="text-[.65rem] uppercase tracking-[.2em] text-cream mb-2 font-medium">The Park</span>
             {parkLinks.map((l) => (
-              <a key={l.href} href={l.href} className="text-xs text-gray-500 hover:text-gold transition-colors">{l.label}</a>
+              <a key={l.href} href={l.href} className="text-xs text-gray-400 hover:text-gold transition-colors">{l.label}</a>
             ))}
           </div>
 
@@ -70,26 +70,26 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <span className="text-[.65rem] uppercase tracking-[.2em] text-cream mb-2 font-medium">Company</span>
             {compLinks.map((l) => (
-              <a key={l.label} href={l.href} className="text-xs text-gray-500 hover:text-gold transition-colors">{l.label}</a>
+              <a key={l.label} href={l.href} className="text-xs text-gray-400 hover:text-gold transition-colors">{l.label}</a>
             ))}
           </div>
 
           {/* Contact */}
           <div className="flex flex-col gap-2.5">
             <span className="text-[.65rem] uppercase tracking-[.2em] text-cream mb-2 font-medium">Contact</span>
-            <span className="text-xs text-gray-500">Hermosillo, Sonora, MX</span>
-            <span className="text-xs text-gray-500">Industrial inquiries by appointment</span>
-            <span className="text-xs text-gray-500">General contact details pending approval</span>
+            <span className="text-xs text-gray-400">Hermosillo, Sonora, MX</span>
+            <span className="text-xs text-gray-400">Industrial inquiries by appointment</span>
+            <span className="text-xs text-gray-400">General contact details pending approval</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between py-6 border-t border-white/[.04]">
-          <small className="text-[.7rem] text-gray-600">&copy; 2026 Dynatech Sur Industrial Park</small>
+        <div className="flex items-center justify-between py-6 border-t border-white/[.06]">
+          <small className="text-[.7rem] text-gray-500">&copy; 2026 Dynatech Sur Industrial Park</small>
           <div className="flex gap-4">
-            <a href="#" className="text-gray-500 hover:text-gold transition-colors text-sm" aria-label="LinkedIn">
+            <a href="#" className="text-gray-400 hover:text-gold transition-colors text-sm" aria-label="LinkedIn">
               <i className="fa-brands fa-linkedin-in" />
             </a>
-            <a href="#" className="text-gray-500 hover:text-gold transition-colors text-sm" aria-label="Facebook">
+            <a href="#" className="text-gray-400 hover:text-gold transition-colors text-sm" aria-label="Facebook">
               <i className="fa-brands fa-facebook-f" />
             </a>
           </div>

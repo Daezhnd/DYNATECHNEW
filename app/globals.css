@@ -2,10 +2,10 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 @theme inline {
-  --color-dark-900: #080b10;
-  --color-dark-800: #0e1219;
-  --color-dark-700: #151a25;
-  --color-dark-600: #1c2233;
+  --color-dark-900: #0c1118;
+  --color-dark-800: #131b27;
+  --color-dark-700: #1b2432;
+  --color-dark-600: #243042;
   --color-gold:     #c9a84c;
   --color-gold-light: #dfc06e;
   --color-gold-dark:  #a6872e;
@@ -18,12 +18,12 @@
 html { scroll-behavior: auto; }
 
 body {
-  background-color: #080b10;
+  background-color: #0c1118;
   background-image:
-    radial-gradient(120% 70% at 12% -15%, rgba(201,168,76,.12) 0%, rgba(201,168,76,0) 60%),
-    radial-gradient(85% 55% at 88% 12%, rgba(56,120,200,.12) 0%, rgba(56,120,200,0) 66%),
-    linear-gradient(180deg, #05070c 0%, #0a1019 38%, #0a111b 62%, #06090f 100%);
-  color: #9ca3af;
+    radial-gradient(120% 78% at 12% -15%, rgba(201,168,76,.16) 0%, rgba(201,168,76,0) 62%),
+    radial-gradient(90% 58% at 88% 12%, rgba(77,122,180,.16) 0%, rgba(77,122,180,0) 68%),
+    linear-gradient(180deg, #0b1118 0%, #101926 36%, #121d2a 64%, #0c1118 100%);
+  color: #aeb6c2;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   font-family: "DM Sans", system-ui, sans-serif;
@@ -55,9 +55,9 @@ body {
   position: fixed;
   inset: -15vh -8vw;
   background:
-    radial-gradient(70% 45% at 22% 20%, rgba(201,168,76,.10), rgba(201,168,76,0) 72%),
-    radial-gradient(60% 40% at 78% 12%, rgba(77,122,180,.09), rgba(77,122,180,0) 72%),
-    linear-gradient(130deg, rgba(255,255,255,.02), rgba(255,255,255,0) 40%);
+    radial-gradient(72% 48% at 22% 20%, rgba(201,168,76,.14), rgba(201,168,76,0) 72%),
+    radial-gradient(64% 42% at 78% 12%, rgba(77,122,180,.12), rgba(77,122,180,0) 72%),
+    linear-gradient(130deg, rgba(255,255,255,.035), rgba(255,255,255,0) 42%);
   pointer-events: none;
   z-index: 0;
 }
@@ -66,10 +66,10 @@ body {
   position: fixed;
   inset: 0;
   background:
-    repeating-linear-gradient(115deg, rgba(255,255,255,.02) 0 1px, transparent 1px 72px),
-    radial-gradient(100% 90% at 50% -20%, rgba(255,255,255,.06), transparent 65%);
+    repeating-linear-gradient(115deg, rgba(255,255,255,.024) 0 1px, transparent 1px 72px),
+    radial-gradient(100% 90% at 50% -20%, rgba(255,255,255,.08), transparent 65%);
   mix-blend-mode: soft-light;
-  opacity: .25;
+  opacity: .32;
   pointer-events: none;
   z-index: 0;
 }
@@ -101,8 +101,8 @@ body {
 /* ── SECTION ATMOSPHERE ── */
 .section-shell {
   background-image:
-    radial-gradient(115% 130% at var(--shell-x, 18%) var(--shell-y, 0%), rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 58%),
-    linear-gradient(180deg, rgba(255,255,255,.01), rgba(0,0,0,0));
+    radial-gradient(120% 135% at var(--shell-x, 18%) var(--shell-y, 0%), rgba(255,255,255,.055) 0%, rgba(255,255,255,0) 58%),
+    linear-gradient(180deg, rgba(255,255,255,.018), rgba(0,0,0,0));
 }
 
 /* ── ORGANIC DIVIDER ── */
@@ -191,7 +191,7 @@ body {
   position: absolute;
   inset: -1px 15% 0 15%;
   height: 3px;
-  background: radial-gradient(ellipse at center, rgba(201,168,76,.25) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(201,168,76,.3) 0%, transparent 70%);
   filter: blur(2px);
 }
 
@@ -200,7 +200,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 50%, rgba(8,11,16,.6) 100%);
+  background: radial-gradient(ellipse at center, transparent 54%, rgba(12,17,24,.42) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -231,8 +231,8 @@ body {
 
 /* ── FORM INPUTS ── */
 .form-input {
-  background: rgba(255,255,255,.03);
-  border: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.1);
   color: #f4f0ea;
   padding: .75rem 1rem;
   font-size: .85rem;
@@ -241,7 +241,7 @@ body {
   width: 100%;
   font-family: inherit;
 }
-.form-input::placeholder { color: #6b7280; }
+.form-input::placeholder { color: #8a94a3; }
 .form-input:focus { border-color: #c9a84c; }
 .form-input option { background: #0e1219; }
 

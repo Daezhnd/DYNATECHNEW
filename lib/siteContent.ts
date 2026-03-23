@@ -10,7 +10,7 @@ export const aboutItems = [
     num: "01",
     title: "Born from Hermosillo's industrial growth",
     text:
-      "Dynatech Sur nació como parte del crecimiento industrial de Hermosillo, impulsado inicialmente por el sector automotriz y el desarrollo de proveedores para Ford. Hoy su vocación va más allá, consolidándose como una plataforma ideal para logística, distribución, manufactura y operaciones industriales diversas.",
+      "Dynatech Sur emerged from Hermosillo's industrial growth, initially driven by the automotive sector and Ford's supplier network. Today, its purpose extends well beyond that origin, positioning the park as an ideal platform for logistics, distribution, manufacturing and a wide range of industrial operations.",
     img: "/reference-frames/industrial-spanish.jpg",
     alt: "Dynatech Sur industrial buildings",
   },
