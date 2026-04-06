@@ -2,17 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { parkShortName } from "@/lib/brand";
 
 const navLinks = [
-  { href: "#hero",        label: "Home" },
   { href: "#about",       label: "The Park" },
-  { href: "#why",         label: "Why Dynatech" },
   { href: "#location",    label: "Location" },
-  { href: "#logistics",   label: "Logistics" },
-  { href: "#intermodal",  label: "Intermodal" },
-  { href: "#ecosystem",   label: "Ecosystem" },
+  { href: "#infra",       label: "Infrastructure" },
   { href: "#land",        label: "Available Land" },
-  { href: "#invest",      label: "Opportunity" },
+  { href: "#contact",     label: "Contact" },
 ];
 
 export default function Header() {
@@ -36,19 +33,31 @@ export default function Header() {
           scrolled ? "bg-dark-900/90 backdrop-blur-md border-b border-white/[.04]" : ""
         }`}
       >
-        <div className="max-w-[1400px] mx-auto flex items-center h-14 px-4 sm:h-20 sm:px-6 lg:px-16 gap-8">
-          {/* Logo */}
-          <a href="#hero" className="shrink-0 z-[110]">
+        <div className="max-w-[1400px] mx-auto flex items-center h-16 px-4 sm:h-20 sm:px-6 lg:px-16 gap-6">
+          <a
+            href="#hero"
+            className="shrink-0 z-[110] flex items-center gap-3 rounded-full border border-white/[.08] bg-dark-900/55 px-3 py-2 backdrop-blur-md shadow-[0_18px_42px_rgba(0,0,0,.22)]"
+          >
             <BrandLogo
               compact
-              className="items-center"
-              iconClassName="w-[1.7rem] sm:w-[2.35rem] lg:w-[3rem]"
-              wordmarkClassName="translate-y-[2px]"
+              className="items-center shrink-0"
+              iconClassName="w-[3rem] sm:w-[3.35rem]"
             />
+            <span className="hidden min-[380px]:flex min-w-0 flex-col leading-none">
+              <span className="text-[.58rem] uppercase tracking-[.28em] text-gold/75">
+                Hermosillo
+              </span>
+              <span className="font-serif text-[.95rem] text-cream sm:text-[1.05rem]">
+                {parkShortName}
+              </span>
+              <span className="text-[.58rem] uppercase tracking-[.24em] text-gray-400">
+                Industrial Park
+              </span>
+            </span>
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex gap-1 ml-auto">
+          <nav className="hidden xl:flex gap-1 ml-auto">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} className="nav-link px-3.5 py-2 text-[.82rem] font-medium text-gray-300 hover:text-white transition-colors">
                 {l.label}
@@ -58,15 +67,15 @@ export default function Header() {
 
           <a
             href="#contact"
-            className="hidden lg:inline-flex px-6 py-2.5 text-[.8rem] font-semibold text-dark-900 bg-gold hover:bg-gold-light transition-all tracking-wide shrink-0 group"
+            className="hidden xl:inline-flex px-6 py-2.5 text-[.8rem] font-semibold text-dark-900 bg-gold hover:bg-gold-light transition-all tracking-wide shrink-0 group"
           >
-            Contact Us <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
+            Schedule A Visit <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
 
           {/* Hamburger */}
           <button
             onClick={() => setMobileOpen((o) => !o)}
-            className={`lg:hidden ml-auto w-8 h-8 relative z-[110] ${mobileOpen ? "menu-open" : ""}`}
+            className={`xl:hidden ml-auto w-8 h-8 relative z-[110] ${mobileOpen ? "menu-open" : ""}`}
             aria-label="Menu"
           >
             <span className="menu-line" style={{ top: 11 }} />
@@ -89,7 +98,7 @@ export default function Header() {
             </a>
           ))}
           <a href="#contact" onClick={closeNav} className="mt-4 px-10 py-4 bg-gold text-dark-900 font-bold text-sm tracking-wide">
-            Contact Us
+            Schedule A Visit
           </a>
         </nav>
       </div>

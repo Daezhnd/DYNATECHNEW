@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { parkName, parkShortName } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,7 @@ const REFERENCE_POINTS = [
 
 /* ─── Legend ─── */
 const LEGEND = [
-  { color: "#c9a84c", label: "Dynatech Sur",         shape: "pin" },
+  { color: "#c9a84c", label: parkShortName,          shape: "pin" },
   { color: "#ffffff", label: "Ford Hermosillo Plant", shape: "pin" },
   { color: "rgba(201,168,76,0.25)", label: "Industrial Zone", shape: "area" },
   { color: "#64748b", label: "Reference Points",      shape: "dot" },
@@ -55,7 +56,7 @@ const LOCATION_CALLOUTS = [
     num: "02",
     title: "Corredores carreteros",
     heading: "Highway Corridor Connectivity",
-    text: "Direct access to Federal Highway 15 and Blvd. Periférico connects Dynatech Sur to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.",
+    text: `Direct access to Federal Highway 15 and Blvd. Periférico connects ${parkShortName} to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.`,
     metric: "4 Routes",
     metricLabel: "Major corridor links",
     chips: ["Nogales", "Guaymas", "Federal 15"],
@@ -338,7 +339,7 @@ export default function Location() {
           type: "geojson",
           data: {
             type: "Feature",
-            properties: { name: "Dynatech Sur Industrial Park" },
+            properties: { name: parkName },
             geometry: {
               type: "Polygon",
               coordinates: [[
@@ -416,7 +417,7 @@ export default function Location() {
             new ml.default.Popup({ offset: 30, closeOnClick: false }).setHTML(`
               <div>
                 <div style="font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#c9a84c; margin-bottom:4px;">Industrial Park</div>
-                <div style="font-size:1rem; font-family:'DM Serif Display',serif; color:#f4f0ea; margin-bottom:8px;">Dynatech Sur</div>
+                <div style="font-size:1rem; font-family:'DM Serif Display',serif; color:#f4f0ea; margin-bottom:8px;">${parkShortName}</div>
                 <div style="font-size:.75rem; color:#9ca3af; line-height:1.5;">467+ ha &bull; Hermosillo, Sonora<br/>Adjacent to Ford Hermosillo Plant</div>
               </div>
             `)
@@ -724,7 +725,7 @@ export default function Location() {
               <em className="italic text-gold">competitive destination</em> for industry and logistics
             </h2>
             <p className="text-sm text-gray-400 max-w-[360px] leading-relaxed">
-              Dynatech Sur is strategically located in Hermosillo, Sonora &mdash;
+              {parkShortName} is strategically located in Hermosillo, Sonora &mdash;
               a growing industrial city with strong manufacturing capabilities,
               logistics potential and connectivity to major trade corridors.
             </p>
@@ -771,9 +772,7 @@ export default function Location() {
           {/* Tagline overlay */}
           <div className="absolute bottom-6 right-6 max-w-[300px] text-right hidden lg:block">
             <p className="text-[.7rem] text-gray-500 leading-relaxed italic">
-              &ldquo;Not just where Dynatech Sur is located &mdash; but why
-              Hermosillo is a competitive point for industrial and logistics
-              development.&rdquo;
+              {`“Not just where ${parkShortName} is located — but why Hermosillo is a competitive point for industrial and logistics development.”`}
             </p>
           </div>
         </div>

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { heroStats } from "@/lib/siteContent";
-import MuxPlayer from "@/components/ui/MuxPlayer";
+import { parkName, parkShortName } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -190,15 +191,14 @@ export default function Hero() {
       >
         {/* Background — parallax wrapper */}
         <div ref={parallaxRef} className="absolute inset-0 hero-parallax">
-          <div ref={mediaRef} className="h-[120%] scale-[1.15]">
-            <MuxPlayer
-              playbackId="8qiGhLX3Sy3SGVYt00bU5lAV8Vr00j3JJ500lffPP8zbqA"
-              title="Dynatech Sur Hero"
-              videoId="dynatech-sur-hero"
-              autoplayMuted
-              loop
-              chromeless
-              className="hero-mux h-full w-full"
+          <div ref={mediaRef} className="relative h-[120%] scale-[1.08]">
+            <Image
+              src="/reference-frames/phase-2.jpg"
+              alt={`${parkName} aerial view`}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-dark-900/78 via-dark-900/24 to-dark-900/28" />
@@ -213,26 +213,24 @@ export default function Hero() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 px-6 lg:px-[7vw] max-w-[820px]">
-          {/* Eyebrow */}
+        <div className="relative z-10 px-6 lg:px-[7vw] max-w-[860px]">
           <p
             ref={addHeroEl}
             className="text-xs font-medium tracking-[.2em] uppercase text-gold mb-5 opacity-0"
           >
-            Hermosillo, Sonora &mdash; Mexico
+            Industrial Land &amp; Logistics Readiness
           </p>
 
-          {/* Title with split text */}
           <h1 className="mb-5">
             <span
               ref={addSplitRef}
-              className="block font-serif text-[clamp(2.5rem,6.5vw,5.5rem)] text-cream leading-[.95] opacity-0"
+              className="block whitespace-nowrap font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] text-cream leading-[.95] opacity-0"
             >
-              <SplitText text="Dynatech Sur" />
+              <SplitText text={parkShortName} />
             </span>
             <span
               ref={addSplitRef}
-              className="block font-serif text-[clamp(1.6rem,4vw,3.5rem)] text-gold leading-[1.1] italic opacity-0"
+              className="block font-serif text-[clamp(1.55rem,3.5vw,3.1rem)] text-gold leading-[1.1] italic opacity-0"
             >
               <SplitText text="Industrial Park" />
             </span>
@@ -243,29 +241,19 @@ export default function Hero() {
             ref={addHeroEl}
             className="text-[clamp(1rem,1.4vw,1.2rem)] text-cream/90 max-w-[600px] mb-4 leading-relaxed font-medium opacity-0"
           >
-            Strategic Industrial &amp; Logistics Hub in Hermosillo, Sonora, Mexico
+            A clear, master-planned industrial platform in Hermosillo for manufacturing,
+            warehousing and regional distribution.
           </p>
 
-          {/* Description */}
           <p
             ref={addHeroEl}
-            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-200 max-w-[580px] mb-4 leading-relaxed opacity-0"
+            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-200 max-w-[580px] mb-8 leading-relaxed opacity-0"
           >
-            A world-class industrial park designed for manufacturing, logistics,
-            distribution and regional connectivity.
+            Infrastructure is already in place, the location connects efficiently to
+            Hermosillo&rsquo;s industrial corridor, and the site retains the scale needed for
+            phased growth.
           </p>
 
-          {/* Key message */}
-          <p
-            ref={addHeroEl}
-            className="text-[clamp(.8rem,1vw,.95rem)] text-gray-300 max-w-[580px] mb-8 leading-relaxed opacity-0"
-          >
-            Dynatech Sur is a strategic industrial platform with strong
-            infrastructure, multimodal connectivity and access to key domestic
-            and international markets.
-          </p>
-
-          {/* CTA Buttons */}
           <div ref={addHeroEl} className="flex gap-3 flex-wrap mb-0 opacity-0">
             <a
               href="#land"
@@ -277,14 +265,7 @@ export default function Hero() {
               href="#contact"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 border border-white/28 bg-white/[0.03] text-cream text-sm font-medium hover:border-gold hover:text-gold transition-all"
             >
-              Download Brochure
-              <i className="fa-solid fa-file-arrow-down text-xs ml-1" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 border border-white/18 bg-white/[0.02] text-white/85 text-sm font-medium hover:border-gold hover:text-gold transition-all"
-            >
-              Contact Us
+              Schedule a Visit
               <i className="fa-solid fa-arrow-right text-xs ml-1" />
             </a>
           </div>

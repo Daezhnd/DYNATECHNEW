@@ -1,3 +1,5 @@
+import { parkShortName } from "@/lib/brand";
+
 export const heroStats = [
   { value: 467, label: "ha Master Planned" },
   { value: 168, label: "ha Operating Today" },
@@ -10,9 +12,9 @@ export const aboutItems = [
     num: "01",
     title: "Born from Hermosillo's industrial growth",
     text:
-      "Dynatech Sur emerged from Hermosillo's industrial growth, initially driven by the automotive sector and Ford's supplier network. Today, its purpose extends well beyond that origin, positioning the park as an ideal platform for logistics, distribution, manufacturing and a wide range of industrial operations.",
+      `${parkShortName} emerged from Hermosillo's industrial growth, initially driven by the automotive sector and Ford's supplier network. Today, its purpose extends well beyond that origin, positioning the park as an ideal platform for logistics, distribution, manufacturing and a wide range of industrial operations.`,
     img: "/reference-frames/industrial-spanish.jpg",
-    alt: "Dynatech Sur industrial buildings",
+    alt: `${parkShortName} industrial buildings`,
   },
   {
     num: "02",
@@ -28,15 +30,15 @@ export const aboutItems = [
     text:
       "What started as an automotive supplier base now supports manufacturing, logistics, warehousing, distribution and future intermodal-driven operations with infrastructure already in place and room to scale.",
     img: "/reference-frames/phase-2.jpg",
-    alt: "Dynatech Sur phase expansion",
+    alt: `${parkShortName} phase expansion`,
   },
   {
     num: "04",
     title: "A vision for diversified growth",
     text:
-      "Dynatech Sur is positioned for long-term diversified growth, welcoming not only automotive suppliers but logistics operators, distribution centers, e-commerce fulfillment and industrial services that strengthen the park's value for every user.",
+      `${parkShortName} is positioned for long-term diversified growth, welcoming not only automotive suppliers but logistics operators, distribution centers, e-commerce fulfillment and industrial services that strengthen the park's value for every user.`,
     img: "/reference-frames/industrial-english.jpg",
-    alt: "Dynatech Sur growth vision",
+    alt: `${parkShortName} growth vision`,
   },
 ] as const;
 
@@ -45,7 +47,7 @@ export const whyDynatechCards = [
     num: "01",
     title: "Diversified Industrial Profile",
     text:
-      "Dynatech Sur is not limited to automotive operations. It is designed to support multiple industries including logistics, distribution, light manufacturing, heavy industry and regional supply chain operations.",
+      `${parkShortName} is not limited to automotive operations. It is designed to support multiple industries including logistics, distribution, light manufacturing, heavy industry and regional supply chain operations.`,
     icon: "fa-industry",
   },
   {
@@ -72,7 +74,7 @@ export const whyDynatechCards = [
 ] as const;
 
 export const visionText =
-  "Dynatech Sur offers strong logistics potential through its industrial location, road connectivity, rail proximity and access to regional distribution networks. This makes the park attractive not only for manufacturing suppliers, but also for warehousing, distribution centers, e-commerce and logistics-driven operations.";
+  `${parkShortName} offers strong logistics potential through its industrial location, road connectivity, rail proximity and access to regional distribution networks. This makes the park attractive not only for manufacturing suppliers, but also for warehousing, distribution centers, e-commerce and logistics-driven operations.`;
 
 export const logisticsHighlights = [
   { title: "Logistics & Distribution Ready", sub: "Infrastructure designed for warehousing, fulfillment and distribution operations" },

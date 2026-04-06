@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { parkShortName } from "@/lib/brand";
 
 export default function Preloader() {
   const wrapRef  = useRef<HTMLDivElement>(null);
@@ -39,10 +40,17 @@ export default function Preloader() {
       className="fixed inset-0 z-[9999] bg-dark-900 flex flex-col items-center justify-center"
     >
       <BrandLogo
-        className="mb-8 scale-[1.08]"
-        iconClassName="w-[4.2rem]"
-        wordmarkClassName="translate-y-[2px]"
+        className="mb-4 scale-[1.08]"
+        iconClassName="w-[5.4rem] sm:w-[6rem]"
       />
+      <div className="mb-8 text-center">
+        <p className="font-serif text-[1.65rem] sm:text-[2rem] text-cream">
+          {parkShortName}
+        </p>
+        <p className="mt-1 text-[.72rem] tracking-[.32em] text-gold/70 uppercase">
+          Industrial Park
+        </p>
+      </div>
       <div className="relative mb-8">
         <span ref={countRef} className="font-serif text-6xl text-cream tabular-nums">0</span>
         <span className="font-serif text-xl text-gold ml-1">%</span>

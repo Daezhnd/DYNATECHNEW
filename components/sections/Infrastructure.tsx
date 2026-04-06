@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { infrastructureItems } from "@/lib/siteContent";
+import { parkShortName } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -119,7 +120,7 @@ export default function Infrastructure() {
             <em className="italic text-gold">manufacturing, warehousing, logistics</em> and industrial operations
           </h2>
           <p className="text-base text-gray-400 leading-relaxed max-w-[560px] mb-16">
-            Dynatech Sur provides infrastructure that serves not only traditional
+            {parkShortName} provides infrastructure that serves not only traditional
             manufacturing but also warehousing, distribution and logistics-driven
             operations.
           </p>

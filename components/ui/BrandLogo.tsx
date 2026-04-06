@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { parkName } from "@/lib/brand";
 
 type BrandLogoProps = {
   className?: string;
@@ -19,12 +20,12 @@ export default function BrandLogo({
     <span className={`inline-flex ${className}`}>
       <Image
         src="/logos/sinfondo.png"
-        alt="Dynatech Industrial Parks"
+        alt={parkName}
         width={540}
         height={535}
         priority={compact}
-        sizes={compact ? "90px" : "130px"}
-        className={`h-auto ${compact ? "w-[4.5rem]" : "w-[6.25rem]"} ${iconClassName} ${wordmarkClassName}`}
+        sizes={compact ? "112px" : "160px"}
+        className={`h-auto ${compact ? "w-[5.25rem]" : "w-[7rem]"} ${iconClassName} ${wordmarkClassName}`}
       />
     </span>
   );

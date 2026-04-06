@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { parkShortName } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,7 +134,7 @@ export default function MasterPlan() {
               </h2>
             </div>
             <p className="text-sm text-gray-400 max-w-[400px]">
-              Dynatech Sur is part of a broader master-planned development
+              {parkShortName} is part of a broader master-planned development
               with industrial, residential, service and future logistics
               components designed for long-term growth.
             </p>

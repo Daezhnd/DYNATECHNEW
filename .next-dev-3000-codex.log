@@ -1,0 +1,21 @@
+
+> dynatech-sur@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.7 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.5.0.2:3000
+
+✓ Starting...
+✓ Ready in 579ms
+ GET / 200 in 344ms (compile: 172ms, render: 172ms)
+Persisting failed: Unable to commit operations
+
+Caused by:
+    0: Unable to write meta file 00009254.meta
+    1: La operación solicitada no se puede realizar en un archivo con una sección asignada a usuario abierta. (os error 1224)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+ GET / 200 in 115ms (compile: 7ms, render: 108ms)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)

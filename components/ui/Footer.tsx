@@ -4,20 +4,21 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { parkName, parkShortName } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const parkLinks = [
-  { href: "#about",    label: "About" },
-  { href: "#ecosystem", label: "Ecosystem" },
+  { href: "#about",    label: "The Park" },
   { href: "#location", label: "Location" },
   { href: "#infra",    label: "Infrastructure" },
+  { href: "#masterplan", label: "Master Plan" },
   { href: "#land",     label: "Available Land" },
 ];
 const compLinks = [
-  { href: "#invest",  label: "Invest" },
+  { href: "#hero",  label: "Overview" },
   { href: "#contact", label: "Contact" },
-  { href: "#masterplan", label: "Master Plan" },
+  { href: "#land", label: "Availability" },
 ];
 
 export default function Footer() {
@@ -49,12 +50,17 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-[clamp(32px,4vw,56px)] pb-14">
           {/* Brand */}
           <div>
-            <a href="#" className="inline-flex mb-5">
-              <BrandLogo iconClassName="w-[4rem]" wordmarkClassName="translate-y-[1px]" />
+            <a href="#hero" className="inline-flex items-center gap-3 mb-5">
+              <BrandLogo iconClassName="w-[4.4rem]" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[.62rem] uppercase tracking-[.26em] text-gold/70">Hermosillo</span>
+                <span className="font-serif text-[1.15rem] text-cream">{parkShortName}</span>
+                <span className="text-[.62rem] uppercase tracking-[.22em] text-gray-400">Industrial Park</span>
+              </span>
             </a>
             <p className="text-xs text-gray-400 leading-relaxed max-w-[280px]">
               Industrial and logistics land in Hermosillo with operating
-              infrastructure, ecosystem depth and room for long-term expansion.
+              infrastructure, a clear master plan and room for long-term expansion.
             </p>
           </div>
 
@@ -84,7 +90,7 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center justify-between py-6 border-t border-white/[.06]">
-          <small className="text-[.7rem] text-gray-500">&copy; 2026 Dynatech Sur Industrial Park</small>
+          <small className="text-[.7rem] text-gray-500">&copy; 2026 {parkName}</small>
           <div className="flex gap-4">
             <a href="#" className="text-gray-400 hover:text-gold transition-colors text-sm" aria-label="LinkedIn">
               <i className="fa-brands fa-linkedin-in" />
