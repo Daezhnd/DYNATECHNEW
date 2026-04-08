@@ -3,37 +3,74 @@
 import { useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { availableLots } from "@/lib/siteContent";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getAvailableLots } from "@/lib/siteContent";
+import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const copyByLanguage = {
+  en: {
+    eyebrow: "Opportunities",
+    titleLead: "Available Industrial &",
+    titleAccent: "Logistics Land",
+    body:
+      "Available sites are positioned for manufacturing plants, warehousing, distribution hubs and build-to-suit industrial projects.",
+    scrollHint: "Scroll to explore",
+    featuredRibbon: "Featured",
+    requestInfo: "Request Info",
+  },
+  es: {
+    eyebrow: "Oportunidades",
+    titleLead: "Tierra Disponible para Industria y",
+    titleAccent: "Logística",
+    body:
+      "Los terrenos disponibles están pensados para plantas de manufactura, almacenamiento, centros de distribución y proyectos build-to-suit.",
+    scrollHint: "Desplaza para explorar",
+    featuredRibbon: "Destacado",
+    requestInfo: "Solicitar información",
+  },
+} as const satisfies Record<
+  Language,
+  {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    body: string;
+    scrollHint: string;
+    featuredRibbon: string;
+    requestInfo: string;
+  }
+>;
 
 export default function AvailableLand() {
   const sectionRef = useRef<HTMLElement>(null);
   const horizontalRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const { language } = useLanguage();
+  const availableLots = getAvailableLots(language);
+  const copy = copyByLanguage[language];
 
-  const setCardRef = useCallback((el: HTMLDivElement | null, i: number) => {
-    cardsRef.current[i] = el;
+  const setCardRef = useCallback((element: HTMLDivElement | null, index: number) => {
+    cardsRef.current[index] = element;
   }, []);
 
-  /* ── Horizontal scroll (desktop) + fade-in (mobile) ── */
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+      const media = gsap.matchMedia();
 
-      /* Desktop: horizontal scroll pinned section */
-      mm.add("(min-width: 1025px)", () => {
+      media.add("(min-width: 1025px)", () => {
         const landSection = sectionRef.current;
-        const landH = horizontalRef.current;
-        if (!landSection || !landH) return;
+        const landHorizontal = horizontalRef.current;
+        if (!landSection || !landHorizontal) return;
 
-        gsap.to(landH, {
-          x: () => -(landH.scrollWidth - window.innerWidth),
+        gsap.to(landHorizontal, {
+          x: () => -(landHorizontal.scrollWidth - window.innerWidth),
           ease: "none",
           scrollTrigger: {
             trigger: landSection,
             start: "top top",
-            end: () => "+=" + (landH.scrollWidth - window.innerWidth),
+            end: () => `+=${landHorizontal.scrollWidth - window.innerWidth}`,
             scrub: 1,
             pin: true,
             pinSpacing: true,
@@ -43,8 +80,7 @@ export default function AvailableLand() {
         });
       });
 
-      /* Mobile: simple staggered fade-in */
-      mm.add("(max-width: 1024px)", () => {
+      media.add("(max-width: 1024px)", () => {
         gsap.fromTo(
           ".lot-card",
           { y: 50, opacity: 0 },
@@ -64,21 +100,19 @@ export default function AvailableLand() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [language]);
 
-  /* ── 3D tilt on lot cards (desktop only) ── */
   useEffect(() => {
     if (typeof window === "undefined" || window.innerWidth <= 1024) return;
 
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-
-    const handlers: { card: HTMLDivElement; move: (e: MouseEvent) => void; leave: () => void }[] = [];
+    const handlers: { card: HTMLDivElement; move: (event: MouseEvent) => void; leave: () => void }[] = [];
 
     cards.forEach((card) => {
-      const move = (e: MouseEvent) => {
+      const move = (event: MouseEvent) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
         const rotateX = ((y - centerY) / centerY) * -8;
@@ -112,35 +146,30 @@ export default function AvailableLand() {
         card.removeEventListener("mouseleave", leave);
       });
     };
-  }, []);
+  }, [language]);
 
   return (
-    <section id="land" ref={sectionRef} className="relative bg-dark-800 overflow-hidden section-shell section-fade-top section-fade-bottom" style={{ "--fade-from": "#0e1219", "--fade-to": "#0e1219" } as React.CSSProperties}>
-      {/* Ambient orbs */}
-      <div className="orb orb-gold w-[500px] h-[500px] top-[30%] left-[-8%] opacity-30" />
-      <div className="orb orb-blue w-[400px] h-[400px] top-[20%] right-[-5%] opacity-25" />
-      {/* ── Desktop: horizontal scroll layout ── */}
-      <div
-        ref={horizontalRef}
-        className="land-horizontal hidden lg:flex flex-row flex-nowrap"
-      >
-        {/* First panel: header */}
-        <div className="w-screen h-screen flex-shrink-0 flex items-center px-6 lg:px-[7vw]">
+    <section
+      id="land"
+      ref={sectionRef}
+      className="section-shell section-fade-top section-fade-bottom relative overflow-hidden bg-dark-800"
+      style={{ "--fade-from": "#0e1219", "--fade-to": "#0e1219" } as React.CSSProperties}
+    >
+      <div className="orb orb-gold left-[-8%] top-[30%] h-[500px] w-[500px] opacity-30" />
+      <div className="orb orb-blue right-[-5%] top-[20%] h-[400px] w-[400px] opacity-25" />
+
+      <div ref={horizontalRef} className="land-horizontal hidden flex-row flex-nowrap lg:flex">
+        <div className="flex h-screen w-screen flex-shrink-0 items-center px-6 lg:px-[7vw]">
           <div className="max-w-[560px]">
-            <p className="eyebrow">Opportunities</p>
-            <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] text-cream leading-[1.1] mb-6">
-              Available Industrial &amp;{" "}
-              <em className="italic text-gold">Logistics Land</em>
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h2 className="mb-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] text-cream">
+              {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>
             </h2>
-            <p className="text-base leading-relaxed text-gray-300 mb-10">
-              Available sites are positioned for manufacturing plants,
-              warehousing, distribution hubs and build-to-suit industrial
-              projects.
-            </p>
-            <div className="flex items-center gap-3 text-gray-400 text-sm tracking-wide">
-              <span>Scroll to explore</span>
+            <p className="mb-10 text-base leading-relaxed text-gray-300">{copy.body}</p>
+            <div className="flex items-center gap-3 text-sm tracking-wide text-gray-400">
+              <span>{copy.scrollHint}</span>
               <svg
-                className="w-5 h-5 animate-pulse"
+                className="h-5 w-5 animate-pulse"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
@@ -152,42 +181,39 @@ export default function AvailableLand() {
           </div>
         </div>
 
-        {/* Lot card panels */}
-        {availableLots.map((lot, i) => (
+        {availableLots.map((lot, index) => (
           <div
-            key={i}
-            className="w-[85vw] lg:w-[40vw] h-screen flex-shrink-0 flex items-center px-4"
+            key={`${lot.area}-${index}`}
+            className="flex h-screen w-[85vw] flex-shrink-0 items-center px-4 lg:w-[40vw]"
           >
             <div
-              ref={(el) => setCardRef(el, i)}
-              className="lot-card bg-dark-900 overflow-hidden group relative w-full"
+              ref={(element) => setCardRef(element, index)}
+              className="lot-card group relative w-full overflow-hidden bg-dark-900"
               style={{ willChange: "transform" }}
             >
               {lot.featured && (
-                <div className="absolute top-4 right-[-32px] px-10 py-1 bg-gold text-dark-900 text-[.65rem] font-bold uppercase tracking-wider rotate-45 z-10">
-                  Featured
+                <div className="absolute top-4 right-[-32px] z-10 rotate-45 bg-gold px-10 py-1 text-[.65rem] font-bold uppercase tracking-wider text-dark-900">
+                  {copy.featuredRibbon}
                 </div>
               )}
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={lot.img}
                   alt={lot.area}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">
                 <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">
                   {lot.tag}
                 </span>
-                <h3 className="font-serif text-3xl text-cream my-2">{lot.area}</h3>
-                <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                  {lot.sub}
-                </p>
+                <h3 className="my-2 font-serif text-3xl text-cream">{lot.area}</h3>
+                <p className="mb-5 text-sm leading-relaxed text-gray-500">{lot.sub}</p>
                 <a
                   href="#contact"
-                  className="text-sm font-semibold text-gold hover:text-gold-light transition-colors tracking-wide"
+                  className="text-sm font-semibold tracking-wide text-gold transition-colors hover:text-gold-light"
                 >
-                  Request Info &rarr;
+                  {copy.requestInfo} &rarr;
                 </a>
               </div>
             </div>
@@ -195,52 +221,44 @@ export default function AvailableLand() {
         ))}
       </div>
 
-      {/* ── Mobile: vertical grid fallback ── */}
-      <div className="lg:hidden py-[clamp(100px,14vw,180px)] px-6">
-        <div className="max-w-[560px] mb-16">
-          <p className="eyebrow">Opportunities</p>
-          <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] text-cream leading-[1.1] mb-6">
-            Available Industrial &amp;{" "}
-            <em className="italic text-gold">Logistics Land</em>
+      <div className="px-6 py-[clamp(100px,14vw,180px)] lg:hidden">
+        <div className="mb-16 max-w-[560px]">
+          <p className="eyebrow">{copy.eyebrow}</p>
+          <h2 className="mb-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] text-cream">
+            {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>
           </h2>
-          <p className="text-base leading-relaxed text-gray-300">
-            Available sites are positioned for manufacturing plants,
-            warehousing, distribution hubs and build-to-suit industrial
-            projects.
-          </p>
+          <p className="text-base leading-relaxed text-gray-300">{copy.body}</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
-          {availableLots.map((lot, i) => (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {availableLots.map((lot, index) => (
             <div
-              key={i}
-              className="lot-card bg-dark-900 overflow-hidden group relative opacity-0"
+              key={`${lot.area}-mobile-${index}`}
+              className="lot-card group relative overflow-hidden bg-dark-900 opacity-0"
             >
               {lot.featured && (
-                <div className="absolute top-4 right-[-32px] px-10 py-1 bg-gold text-dark-900 text-[.65rem] font-bold uppercase tracking-wider rotate-45 z-10">
-                  Featured
+                <div className="absolute top-4 right-[-32px] z-10 rotate-45 bg-gold px-10 py-1 text-[.65rem] font-bold uppercase tracking-wider text-dark-900">
+                  {copy.featuredRibbon}
                 </div>
               )}
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={lot.img}
                   alt={lot.area}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">
                 <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">
                   {lot.tag}
                 </span>
-                <h3 className="font-serif text-3xl text-cream my-2">{lot.area}</h3>
-                <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                  {lot.sub}
-                </p>
+                <h3 className="my-2 font-serif text-3xl text-cream">{lot.area}</h3>
+                <p className="mb-5 text-sm leading-relaxed text-gray-500">{lot.sub}</p>
                 <a
                   href="#contact"
-                  className="text-sm font-semibold text-gold hover:text-gold-light transition-colors tracking-wide"
+                  className="text-sm font-semibold tracking-wide text-gold transition-colors hover:text-gold-light"
                 >
-                  Request Info &rarr;
+                  {copy.requestInfo} &rarr;
                 </a>
               </div>
             </div>

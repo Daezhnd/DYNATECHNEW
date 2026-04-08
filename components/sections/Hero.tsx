@@ -4,25 +4,56 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { heroStats } from "@/lib/siteContent";
-import { parkName, parkShortName } from "@/lib/brand";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getBrand } from "@/lib/brand";
+import { getHeroStats } from "@/lib/siteContent";
+import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Split a string into individual <span class="char"> elements */
+const copyByLanguage = {
+  en: {
+    eyebrow: "Industrial Land & Logistics Readiness",
+    bodyPrimary:
+      "A clear, master-planned industrial platform in Hermosillo for manufacturing, warehousing and regional distribution.",
+    bodySecondary:
+      "Infrastructure is already in place, the location connects efficiently to Hermosillo's industrial corridor, and the site retains the scale needed for phased growth.",
+    primaryAction: "View Available Land",
+    secondaryAction: "Schedule a Visit",
+  },
+  es: {
+    eyebrow: "Tierra Industrial y Preparación Logística",
+    bodyPrimary:
+      "Una plataforma industrial clara y planeada en Hermosillo para manufactura, almacenamiento y distribución regional.",
+    bodySecondary:
+      "La infraestructura ya está instalada, la ubicación conecta con eficiencia al corredor industrial de Hermosillo y el sitio conserva la escala necesaria para crecer por etapas.",
+    primaryAction: "Ver disponibilidad",
+    secondaryAction: "Agendar visita",
+  },
+} as const satisfies Record<
+  Language,
+  {
+    eyebrow: string;
+    bodyPrimary: string;
+    bodySecondary: string;
+    primaryAction: string;
+    secondaryAction: string;
+  }
+>;
+
 function SplitText({ text }: { text: string }) {
   return (
     <>
-      {text.split("").map((ch, i) => (
+      {text.split("").map((character, index) => (
         <span
-          key={i}
+          key={index}
           className="char inline-block opacity-0"
           style={{
             transform: "translateY(80px) rotateX(-40deg)",
             transformOrigin: "center bottom",
           }}
         >
-          {ch === " " ? "\u00A0" : ch}
+          {character === " " ? "\u00A0" : character}
         </span>
       ))}
     </>
@@ -38,20 +69,21 @@ export default function Hero() {
   const mediaRef = useRef<HTMLDivElement>(null);
   const splitRefs = useRef<HTMLSpanElement[]>([]);
   const heroEls = useRef<HTMLElement[]>([]);
+  const { language } = useLanguage();
+  const brand = getBrand(language);
+  const heroStats = getHeroStats(language);
+  const copy = copyByLanguage[language];
 
-  const addHeroEl = (el: HTMLElement | null) => {
-    if (el && !heroEls.current.includes(el)) heroEls.current.push(el);
+  const addHeroEl = (element: HTMLElement | null) => {
+    if (element && !heroEls.current.includes(element)) heroEls.current.push(element);
   };
 
-  const addSplitRef = (el: HTMLSpanElement | null) => {
-    if (el && !splitRefs.current.includes(el)) splitRefs.current.push(el);
+  const addSplitRef = (element: HTMLSpanElement | null) => {
+    if (element && !splitRefs.current.includes(element)) splitRefs.current.push(element);
   };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      /* ------------------------------------------------
-         1. Hero wrap — scale down + borderRadius on scroll
-         ------------------------------------------------ */
       gsap.to(wrapRef.current, {
         scale: 0.92,
         borderRadius: "24px",
@@ -64,16 +96,12 @@ export default function Hero() {
         },
       });
 
-      /* ------------------------------------------------
-         2. Hero entrance — fires after 2.2s preloader delay
-         ------------------------------------------------ */
-      const tl = gsap.timeline({
+      const timeline = gsap.timeline({
         delay: 2.2,
         defaults: { ease: "power3.out" },
       });
 
-      // Animate non-split hero elements (eyebrow, paragraph, buttons, stats)
-      tl.fromTo(
+      timeline.fromTo(
         heroEls.current,
         { y: 40, opacity: 0 },
         {
@@ -84,13 +112,11 @@ export default function Hero() {
         }
       );
 
-      // Animate split-text characters per line
-      splitRefs.current.forEach((spanEl) => {
-        // Make the parent span visible, chars animate individually
-        gsap.set(spanEl, { opacity: 1 });
+      splitRefs.current.forEach((spanElement) => {
+        gsap.set(spanElement, { opacity: 1 });
 
-        const chars = spanEl.querySelectorAll(".char");
-        tl.to(
+        const chars = spanElement.querySelectorAll(".char");
+        timeline.to(
           chars,
           {
             opacity: 1,
@@ -104,9 +130,6 @@ export default function Hero() {
         );
       });
 
-      /* ------------------------------------------------
-         3. Image slow zoom — scale 1.15 → 1 over 14s
-         ------------------------------------------------ */
       gsap.to(mediaRef.current, {
         scale: 1,
         duration: 14,
@@ -114,9 +137,6 @@ export default function Hero() {
         delay: 2.2,
       });
 
-      /* ------------------------------------------------
-         4. Hero parallax — background image div moves up
-         ------------------------------------------------ */
       gsap.to(parallaxRef.current, {
         y: -140,
         ease: "none",
@@ -127,6 +147,7 @@ export default function Hero() {
           scrub: true,
         },
       });
+
       gsap.to(midLayerRef.current, {
         y: -80,
         ease: "none",
@@ -137,6 +158,7 @@ export default function Hero() {
           scrub: true,
         },
       });
+
       gsap.to(nearLayerRef.current, {
         y: -42,
         ease: "none",
@@ -148,53 +170,47 @@ export default function Hero() {
         },
       });
 
-      /* ------------------------------------------------
-         5. Counter count-up — triggered when scrolled into view
-         ------------------------------------------------ */
-      document
-        .querySelectorAll<HTMLElement>("[data-count]")
-        .forEach((el) => {
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top 90%",
-            once: true,
-            onEnter: () => {
-              const target = parseInt(el.dataset.count!, 10);
-              const obj = { val: 0 };
-              gsap.to(obj, {
-                val: target,
-                duration: 2.2,
-                ease: "power2.out",
-                onUpdate() {
-                  el.textContent = Math.round(obj.val).toLocaleString();
-                },
-              });
-            },
-          });
+      document.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
+        ScrollTrigger.create({
+          trigger: element,
+          start: "top 90%",
+          once: true,
+          onEnter: () => {
+            const target = parseInt(element.dataset.count ?? "0", 10);
+            const value = { current: 0 };
+            gsap.to(value, {
+              current: target,
+              duration: 2.2,
+              ease: "power2.out",
+              onUpdate() {
+                element.textContent = Math.round(value.current).toLocaleString();
+              },
+            });
+          },
         });
+      });
     }, wrapRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [language]);
 
   return (
     <div
       id="heroWrap"
       ref={wrapRef}
-      className="relative will-change-transform overflow-hidden"
+      className="relative overflow-hidden will-change-transform"
       style={{ borderRadius: 0 }}
     >
       <section
         id="hero"
         ref={sectionRef}
-        className="relative h-screen min-h-[700px] flex flex-col justify-end overflow-hidden section-shell pt-24 sm:pt-28 lg:pt-0"
+        className="section-shell relative flex h-screen min-h-[700px] flex-col justify-end overflow-hidden pt-24 sm:pt-28 lg:pt-0"
       >
-        {/* Background — parallax wrapper */}
-        <div ref={parallaxRef} className="absolute inset-0 hero-parallax">
+        <div ref={parallaxRef} className="hero-parallax absolute inset-0">
           <div ref={mediaRef} className="relative h-[120%] scale-[1.08]">
             <Image
               src="/reference-frames/phase-2.jpg"
-              alt={`${parkName} aerial view`}
+              alt={`${brand.fullName} aerial view`}
               fill
               priority
               sizes="100vw"
@@ -203,87 +219,81 @@ export default function Hero() {
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-dark-900/78 via-dark-900/24 to-dark-900/28" />
         </div>
+
         <div ref={midLayerRef} className="absolute inset-0 pointer-events-none">
-          <div className="orb orb-gold w-[560px] h-[560px] -top-[26%] left-[4%] opacity-55" />
-          <div className="orb orb-blue w-[460px] h-[460px] -bottom-[30%] right-[10%] opacity-42" />
+          <div className="orb orb-gold left-[4%] -top-[26%] h-[560px] w-[560px] opacity-55" />
+          <div className="orb orb-blue bottom-[-30%] right-[10%] h-[460px] w-[460px] opacity-42" />
           <div className="absolute inset-0 bg-[radial-gradient(72%_52%_at_50%_20%,rgba(255,255,255,.16),rgba(255,255,255,0)_74%)] opacity-40" />
         </div>
+
         <div ref={nearLayerRef} className="absolute inset-0 pointer-events-none">
-          <div className="light-sweep" style={{ animationDuration: "12s", animationDelay: "1.2s" }} />
+          <div className="light-sweep" style={{ animationDelay: "1.2s", animationDuration: "12s" }} />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 px-6 lg:px-[7vw] max-w-[860px]">
+        <div className="relative z-10 max-w-[860px] px-6 lg:px-[7vw]">
           <p
             ref={addHeroEl}
-            className="text-xs font-medium tracking-[.2em] uppercase text-gold mb-5 opacity-0"
+            className="mb-5 text-xs font-medium uppercase tracking-[.2em] text-gold opacity-0"
           >
-            Industrial Land &amp; Logistics Readiness
+            {copy.eyebrow}
           </p>
 
           <h1 className="mb-5">
             <span
               ref={addSplitRef}
-              className="block whitespace-nowrap font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] text-cream leading-[.95] opacity-0"
+              className="block whitespace-nowrap font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] leading-[.95] text-cream opacity-0"
             >
-              <SplitText text={parkShortName} />
+              <SplitText text={brand.shortName} />
             </span>
             <span
               ref={addSplitRef}
-              className="block font-serif text-[clamp(1.55rem,3.5vw,3.1rem)] text-gold leading-[1.1] italic opacity-0"
+              className="block font-serif text-[clamp(1.55rem,3.5vw,3.1rem)] italic leading-[1.1] text-gold opacity-0"
             >
-              <SplitText text="Industrial Park" />
+              <SplitText text={brand.descriptor} />
             </span>
           </h1>
 
-          {/* Subtitle */}
           <p
             ref={addHeroEl}
-            className="text-[clamp(1rem,1.4vw,1.2rem)] text-cream/90 max-w-[600px] mb-4 leading-relaxed font-medium opacity-0"
+            className="mb-4 max-w-[600px] text-[clamp(1rem,1.4vw,1.2rem)] font-medium leading-relaxed text-cream/90 opacity-0"
           >
-            A clear, master-planned industrial platform in Hermosillo for manufacturing,
-            warehousing and regional distribution.
+            {copy.bodyPrimary}
           </p>
 
           <p
             ref={addHeroEl}
-            className="text-[clamp(.9rem,1.2vw,1.05rem)] text-gray-200 max-w-[580px] mb-8 leading-relaxed opacity-0"
+            className="mb-8 max-w-[580px] text-[clamp(.9rem,1.2vw,1.05rem)] leading-relaxed text-gray-200 opacity-0"
           >
-            Infrastructure is already in place, the location connects efficiently to
-            Hermosillo&rsquo;s industrial corridor, and the site retains the scale needed for
-            phased growth.
+            {copy.bodySecondary}
           </p>
 
-          <div ref={addHeroEl} className="flex gap-3 flex-wrap mb-0 opacity-0">
+          <div ref={addHeroEl} className="mb-0 flex flex-wrap gap-3 opacity-0">
             <a
               href="#land"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 bg-gold text-dark-900 font-bold text-sm tracking-wide hover:bg-gold-light transition-all"
+              className="inline-flex w-full items-center justify-center gap-2 bg-gold px-9 py-4 text-sm font-bold tracking-wide text-dark-900 transition-all hover:bg-gold-light sm:w-auto"
             >
-              View Available Land
+              {copy.primaryAction}
             </a>
             <a
               href="#contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-9 py-4 border border-white/28 bg-white/[0.03] text-cream text-sm font-medium hover:border-gold hover:text-gold transition-all"
+              className="inline-flex w-full items-center justify-center gap-2 border border-white/28 bg-white/[0.03] px-9 py-4 text-sm font-medium text-cream transition-all hover:border-gold hover:text-gold sm:w-auto"
             >
-              Schedule a Visit
-              <i className="fa-solid fa-arrow-right text-xs ml-1" />
+              {copy.secondaryAction}
+              <i className="fa-solid fa-arrow-right ml-1 text-xs" />
             </a>
           </div>
         </div>
 
-        {/* Stats bar */}
-        <div className="relative z-10 grid grid-cols-2 gap-x-8 gap-y-6 px-6 py-7 mt-14 border-t border-white/16 bg-gradient-to-t from-dark-900/28 to-transparent sm:flex sm:flex-wrap sm:gap-[clamp(24px,5vw,72px)] lg:px-[7vw]">
-          {heroStats.map((s, i) => (
-            <div key={i} ref={addHeroEl} className="opacity-0">
+        <div className="relative z-10 mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/16 bg-gradient-to-t from-dark-900/28 to-transparent px-6 py-7 sm:flex sm:flex-wrap sm:gap-[clamp(24px,5vw,72px)] lg:px-[7vw]">
+          {heroStats.map((stat, index) => (
+            <div key={`${stat.label}-${index}`} ref={addHeroEl} className="opacity-0">
               <strong
-                className="block font-serif text-[clamp(1.6rem,3vw,2.6rem)] text-cream leading-none"
-                data-count={s.value}
+                className="block font-serif text-[clamp(1.6rem,3vw,2.6rem)] leading-none text-cream"
+                data-count={stat.value}
               >
                 0
               </strong>
-              <small className="text-[.7rem] text-gray-300/85 tracking-wide">
-                {s.label}
-              </small>
+              <small className="text-[.7rem] tracking-wide text-gray-300/85">{stat.label}</small>
             </div>
           ))}
         </div>

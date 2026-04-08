@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { parkName } from "@/lib/brand";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getBrand } from "@/lib/brand";
 
 type BrandLogoProps = {
   className?: string;
@@ -16,16 +17,19 @@ export default function BrandLogo({
   wordmarkClassName = "",
   compact = false,
 }: BrandLogoProps) {
+  const { language } = useLanguage();
+  const brand = getBrand(language);
+
   return (
     <span className={`inline-flex ${className}`}>
       <Image
         src="/logos/sinfondo.png"
-        alt={parkName}
+        alt={brand.fullName}
         width={540}
         height={535}
         priority={compact}
-        sizes={compact ? "112px" : "160px"}
-        className={`h-auto ${compact ? "w-[5.25rem]" : "w-[7rem]"} ${iconClassName} ${wordmarkClassName}`}
+        sizes={compact ? "144px" : "176px"}
+        className={`h-auto ${compact ? "w-[6rem]" : "w-[7.5rem]"} ${iconClassName} ${wordmarkClassName}`}
       />
     </span>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { parkName } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-dark-900 text-gray-400 font-sans antialiased overflow-x-hidden">
         <div className="noise" aria-hidden="true" />
-        <LenisProvider>{children}</LenisProvider>
+        <LanguageProvider>
+          <LenisProvider>{children}</LenisProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

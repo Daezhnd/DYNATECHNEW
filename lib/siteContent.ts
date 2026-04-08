@@ -1,4 +1,5 @@
-import { parkShortName } from "@/lib/brand";
+import { getBrand, parkShortName } from "@/lib/brand";
+import type { Language } from "@/lib/i18n";
 
 export const heroStats = [
   { value: 467, label: "ha Master Planned" },
@@ -229,3 +230,116 @@ export const contactHighlights = [
   { label: "Site Visits", value: "Available by appointment" },
   { label: "Status", value: "General information pending final approval" },
 ] as const;
+
+export function getHeroStats(language: Language) {
+  return language === "es"
+    ? [
+        { value: 467, label: "ha plan maestro" },
+        { value: 168, label: "ha en operación" },
+        { value: 30, label: "MVA de capacidad" },
+        { value: 1, label: "km al intermodal" },
+      ]
+    : [...heroStats];
+}
+
+export function getAboutItems(language: Language) {
+  if (language === "en") return [...aboutItems];
+
+  const brand = getBrand(language);
+
+  return [
+    {
+      num: "01",
+      title: "Nace del crecimiento industrial de Hermosillo",
+      text:
+        `${brand.shortName} surge del crecimiento industrial de Hermosillo, primero impulsado por el sector automotriz y la red de proveedores de Ford. Hoy su alcance va mucho más allá de ese origen y posiciona al parque como una plataforma ideal para logística, distribución, manufactura y una amplia variedad de operaciones industriales.`,
+      img: "/reference-frames/industrial-spanish.jpg",
+      alt: `${brand.shortName} naves industriales`,
+    },
+    {
+      num: "02",
+      title: "Respaldado por un grupo desarrollador con trayectoria",
+      text:
+        "El fideicomiso FAMFE MAKY, respaldado por la familia Félix Escalante, Grupo Mazón y Kyrco, integró grandes reservas territoriales al sureste de Hermosillo para estructurar un plan integral con componentes industriales, residenciales y de servicios.",
+      img: "/reference-frames/residential.jpg",
+      alt: "Contexto urbano de Hermosillo",
+    },
+    {
+      num: "03",
+      title: "Evoluciona hacia un perfil industrial diversificado",
+      text:
+        "Lo que comenzó como una base de proveedores automotrices hoy también responde a manufactura, logística, almacenamiento, distribución y futuras operaciones ligadas al intermodal, con infraestructura ya instalada y espacio para crecer.",
+      img: "/reference-frames/phase-2.jpg",
+      alt: `Expansión de ${brand.shortName}`,
+    },
+    {
+      num: "04",
+      title: "Una visión de crecimiento diversificado",
+      text:
+        `${brand.shortName} está preparado para crecer a largo plazo y recibir no solo proveedores automotrices, sino también operadores logísticos, centros de distribución, cumplimiento de e-commerce y servicios industriales que eleven el valor del parque para cada usuario.`,
+      img: "/reference-frames/industrial-english.jpg",
+      alt: `Visión de crecimiento de ${brand.shortName}`,
+    },
+  ];
+}
+
+export function getInfrastructureItems(language: Language) {
+  return language === "es"
+    ? [
+        { title: "Subestación de 30 MVA", sub: "Soporte eléctrico dedicado para usuarios industriales y logísticos" },
+        { title: "Media y Alta Tensión", sub: "Capacidad energética para operaciones exigentes" },
+        { title: "Gas Natural", sub: "Disponibilidad de red industrial" },
+        { title: "Agua y Drenaje", sub: "Redes a pie de lote" },
+        { title: "Fibra Óptica", sub: "Conectividad para manufactura, logística y fulfillment" },
+        { title: "Vialidades Pesadas", sub: "Circulación interna preparada para tráfico de carga y distribución" },
+        { title: "Acceso Ferroviario", sub: "Infraestructura alineada con operaciones multimodales" },
+        { title: "Instalaciones Subterráneas", sub: "Despliegue ordenado de servicios industriales" },
+      ]
+    : [...infrastructureItems];
+}
+
+export function getAvailableLots(language: Language) {
+  return language === "es"
+    ? [
+        {
+          tag: "Disponible",
+          area: "8,440 m\u00B2",
+          sub: "Ideal para proveedores especializados o usuarios industriales compactos.",
+          img: "/reference-frames/phase-2.jpg",
+          featured: false,
+        },
+        {
+          tag: "Destacado",
+          area: "25,000 m\u00B2",
+          sub: "Adecuado para almacenamiento, ensamble u operaciones de distribución regional.",
+          img: "/reference-frames/industrial-spanish.jpg",
+          featured: true,
+        },
+        {
+          tag: "Disponible",
+          area: "34,850 m\u00B2",
+          sub: "Conveniente para hubs logísticos, fulfillment y manufactura ligera.",
+          img: "/reference-frames/industrial-english.jpg",
+          featured: false,
+        },
+        {
+          tag: "Estratégico",
+          area: "100,000 m\u00B2",
+          sub: "Superficie de gran formato para operaciones campus y expansión por etapas.",
+          img: "/reference-frames/phase-2.jpg",
+          featured: false,
+        },
+      ]
+    : [...availableLots];
+}
+
+export function getContactHighlights(language: Language) {
+  return language === "es"
+    ? [
+        { label: "Ubicación", value: "Hermosillo, Sonora, México" },
+        { label: "Enfoque", value: "Manufactura, logística y distribución" },
+        { label: "Visitas", value: "Disponibles con cita previa" },
+        { label: "Estatus", value: "Información general pendiente de aprobación final" },
+      ]
+    : [...contactHighlights];
+}
