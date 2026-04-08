@@ -3,17 +3,15 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  intermodalFeatureDroneFrames,
+  sectionDroneFrames,
+} from "@/lib/droneFrames";
 import { intermodalFeatures } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const featureImages = [
-  "/reference-frames/industrial-english.jpg",
-  "/reference-frames/phase-2.jpg",
-  "/reference-frames/residential.jpg",
-  "/reference-frames/industrial-spanish.jpg",
-  "/reference-frames/phase-2.jpg",
-] as const;
+const featureImages = intermodalFeatureDroneFrames;
 
 export default function IntermodalAdvantage() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -179,7 +177,7 @@ export default function IntermodalAdvantage() {
         <div className="absolute inset-0 overflow-hidden">
           <img
             ref={bgRef}
-            src="/reference-frames/industrial-english.jpg"
+            src={sectionDroneFrames.intermodal}
             alt="Intermodal logistics"
             className="w-full h-[120%] object-cover opacity-20 will-change-transform"
           />

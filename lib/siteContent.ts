@@ -1,4 +1,5 @@
 import { getBrand, parkShortName } from "@/lib/brand";
+import { aboutDroneFrames, availableLotDroneFrames } from "@/lib/droneFrames";
 import type { Language } from "@/lib/i18n";
 
 export const heroStats = [
@@ -14,7 +15,7 @@ export const aboutItems = [
     title: "Born from Hermosillo's industrial growth",
     text:
       `${parkShortName} emerged from Hermosillo's industrial growth, initially driven by the automotive sector and Ford's supplier network. Today, its purpose extends well beyond that origin, positioning the park as an ideal platform for logistics, distribution, manufacturing and a wide range of industrial operations.`,
-    img: "/reference-frames/industrial-spanish.jpg",
+    img: aboutDroneFrames[0],
     alt: `${parkShortName} industrial buildings`,
   },
   {
@@ -22,7 +23,7 @@ export const aboutItems = [
     title: "Backed by a proven development group",
     text:
       "The FAMFE MAKY trust, backed by the Felix Escalante family, Grupo Mazon and Kyrco, assembled major land reserves in southeast Hermosillo to shape an integrated plan with industrial, residential and service components.",
-    img: "/reference-frames/residential.jpg",
+    img: aboutDroneFrames[1],
     alt: "Hermosillo urban context",
   },
   {
@@ -30,7 +31,7 @@ export const aboutItems = [
     title: "Evolving toward a diversified industrial profile",
     text:
       "What started as an automotive supplier base now supports manufacturing, logistics, warehousing, distribution and future intermodal-driven operations with infrastructure already in place and room to scale.",
-    img: "/reference-frames/phase-2.jpg",
+    img: aboutDroneFrames[2],
     alt: `${parkShortName} phase expansion`,
   },
   {
@@ -38,7 +39,7 @@ export const aboutItems = [
     title: "A vision for diversified growth",
     text:
       `${parkShortName} is positioned for long-term diversified growth, welcoming not only automotive suppliers but logistics operators, distribution centers, e-commerce fulfillment and industrial services that strengthen the park's value for every user.`,
-    img: "/reference-frames/industrial-english.jpg",
+    img: aboutDroneFrames[3],
     alt: `${parkShortName} growth vision`,
   },
 ] as const;
@@ -165,28 +166,28 @@ export const availableLots = [
     tag: "Available",
     area: "8,440 m\u00B2",
     sub: "Ideal for specialized suppliers or compact industrial users.",
-    img: "/reference-frames/phase-2.jpg",
+    img: availableLotDroneFrames[0],
     featured: false,
   },
   {
     tag: "Featured",
     area: "25,000 m\u00B2",
     sub: "Fit for warehousing, assembly or regional distribution operations.",
-    img: "/reference-frames/industrial-spanish.jpg",
+    img: availableLotDroneFrames[1],
     featured: true,
   },
   {
     tag: "Available",
     area: "34,850 m\u00B2",
     sub: "Suitable for logistics hubs, fulfillment and light manufacturing.",
-    img: "/reference-frames/industrial-english.jpg",
+    img: availableLotDroneFrames[2],
     featured: false,
   },
   {
     tag: "Strategic",
     area: "100,000 m\u00B2",
     sub: "Large-format land for campus operations and phased expansion.",
-    img: "/reference-frames/phase-2.jpg",
+    img: availableLotDroneFrames[3],
     featured: false,
   },
 ] as const;
@@ -253,7 +254,7 @@ export function getAboutItems(language: Language) {
       title: "Nace del crecimiento industrial de Hermosillo",
       text:
         `${brand.shortName} surge del crecimiento industrial de Hermosillo, primero impulsado por el sector automotriz y la red de proveedores de Ford. Hoy su alcance va mucho más allá de ese origen y posiciona al parque como una plataforma ideal para logística, distribución, manufactura y una amplia variedad de operaciones industriales.`,
-      img: "/reference-frames/industrial-spanish.jpg",
+      img: aboutDroneFrames[0],
       alt: `${brand.shortName} naves industriales`,
     },
     {
@@ -261,7 +262,7 @@ export function getAboutItems(language: Language) {
       title: "Respaldado por un grupo desarrollador con trayectoria",
       text:
         "El fideicomiso FAMFE MAKY, respaldado por la familia Félix Escalante, Grupo Mazón y Kyrco, integró grandes reservas territoriales al sureste de Hermosillo para estructurar un plan integral con componentes industriales, residenciales y de servicios.",
-      img: "/reference-frames/residential.jpg",
+      img: aboutDroneFrames[1],
       alt: "Contexto urbano de Hermosillo",
     },
     {
@@ -269,7 +270,7 @@ export function getAboutItems(language: Language) {
       title: "Evoluciona hacia un perfil industrial diversificado",
       text:
         "Lo que comenzó como una base de proveedores automotrices hoy también responde a manufactura, logística, almacenamiento, distribución y futuras operaciones ligadas al intermodal, con infraestructura ya instalada y espacio para crecer.",
-      img: "/reference-frames/phase-2.jpg",
+      img: aboutDroneFrames[2],
       alt: `Expansión de ${brand.shortName}`,
     },
     {
@@ -277,7 +278,7 @@ export function getAboutItems(language: Language) {
       title: "Una visión de crecimiento diversificado",
       text:
         `${brand.shortName} está preparado para crecer a largo plazo y recibir no solo proveedores automotrices, sino también operadores logísticos, centros de distribución, cumplimiento de e-commerce y servicios industriales que eleven el valor del parque para cada usuario.`,
-      img: "/reference-frames/industrial-english.jpg",
+      img: aboutDroneFrames[3],
       alt: `Visión de crecimiento de ${brand.shortName}`,
     },
   ];
@@ -305,28 +306,28 @@ export function getAvailableLots(language: Language) {
           tag: "Disponible",
           area: "8,440 m\u00B2",
           sub: "Ideal para proveedores especializados o usuarios industriales compactos.",
-          img: "/reference-frames/phase-2.jpg",
+          img: availableLotDroneFrames[0],
           featured: false,
         },
         {
           tag: "Destacado",
           area: "25,000 m\u00B2",
           sub: "Adecuado para almacenamiento, ensamble u operaciones de distribución regional.",
-          img: "/reference-frames/industrial-spanish.jpg",
+          img: availableLotDroneFrames[1],
           featured: true,
         },
         {
           tag: "Disponible",
           area: "34,850 m\u00B2",
           sub: "Conveniente para hubs logísticos, fulfillment y manufactura ligera.",
-          img: "/reference-frames/industrial-english.jpg",
+          img: availableLotDroneFrames[2],
           featured: false,
         },
         {
           tag: "Estratégico",
           area: "100,000 m\u00B2",
           sub: "Superficie de gran formato para operaciones campus y expansión por etapas.",
-          img: "/reference-frames/phase-2.jpg",
+          img: availableLotDroneFrames[3],
           featured: false,
         },
       ]

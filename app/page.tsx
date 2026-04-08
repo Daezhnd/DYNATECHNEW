@@ -10,6 +10,7 @@ import About                   from "@/components/sections/About";
 import LocationWrapper         from "@/components/sections/LocationWrapper";
 import Infrastructure          from "@/components/sections/Infrastructure";
 import MasterPlan              from "@/components/sections/MasterPlan";
+import ProjectFilms            from "@/components/sections/ProjectFilms";
 import AvailableLand           from "@/components/sections/AvailableLand";
 import Contact                 from "@/components/sections/Contact";
 
@@ -41,11 +42,15 @@ export default function Home() {
         <MasterPlan />
         <SectionCurve />
 
-        {/* 6. Available Land */}
+        {/* 6. Project Films */}
+        <ProjectFilms />
+        <SectionCurve flip />
+
+        {/* 7. Available Land */}
         <AvailableLand />
         <SectionCurve flip />
 
-        {/* 7. Contact */}
+        {/* 8. Contact */}
         <Contact />
       </main>
       <Footer />

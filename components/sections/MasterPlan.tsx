@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { sectionDroneFrames } from "@/lib/droneFrames";
 import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -154,7 +155,7 @@ export default function MasterPlan() {
         <div className="absolute inset-0 overflow-hidden">
           <img
             ref={bgRef}
-            src="/reference-frames/residential.jpg"
+            src={sectionDroneFrames.masterPlan}
             alt={copy.eyebrow}
             className="h-full w-full object-cover opacity-15 will-change-transform"
           />

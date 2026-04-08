@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import GlowSeparator from "@/components/ui/GlowSeparator";
+import { sectionDroneFrames } from "@/lib/droneFrames";
 import { getContactHighlights } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -164,7 +165,7 @@ export default function Contact() {
     >
       <div ref={bgLayerRef} className="absolute inset-0 pointer-events-none">
         <img
-          src="/reference-frames/residential.jpg"
+          src={sectionDroneFrames.contact}
           alt=""
           className="h-full w-full object-cover opacity-[0.12]"
           loading="lazy"

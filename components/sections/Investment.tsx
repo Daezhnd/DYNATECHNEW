@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sectionDroneFrames } from "@/lib/droneFrames";
 import { investmentCards } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -114,7 +115,7 @@ export default function Investment() {
       {/* ── Background image + gradient overlay ── */}
       <div className="absolute inset-0">
         <img
-          src="/reference-frames/industrial-english.jpg"
+          src={sectionDroneFrames.investment}
           alt="Industrial"
           className="invest-parallax-img w-full h-[120%] object-cover opacity-40 will-change-transform"
         />

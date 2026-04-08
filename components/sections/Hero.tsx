@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getBrand } from "@/lib/brand";
+import { sectionDroneFrames } from "@/lib/droneFrames";
 import { getHeroStats } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -67,22 +68,20 @@ export default function Hero() {
   const midLayerRef = useRef<HTMLDivElement>(null);
   const nearLayerRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const splitRefs = useRef<HTMLSpanElement[]>([]);
-  const heroEls = useRef<HTMLElement[]>([]);
+  const hasPlayedIntroRef = useRef(false);
   const { language } = useLanguage();
   const brand = getBrand(language);
   const heroStats = getHeroStats(language);
   const copy = copyByLanguage[language];
 
-  const addHeroEl = (element: HTMLElement | null) => {
-    if (element && !heroEls.current.includes(element)) heroEls.current.push(element);
-  };
+  useLayoutEffect(() => {
+    if (!wrapRef.current) return;
 
-  const addSplitRef = (element: HTMLSpanElement | null) => {
-    if (element && !splitRefs.current.includes(element)) splitRefs.current.push(element);
-  };
+    const revealElements = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]", wrapRef.current);
+    const splitElements = gsap.utils.toArray<HTMLElement>("[data-hero-split]", wrapRef.current);
+    const statElements = gsap.utils.toArray<HTMLElement>("[data-count]", wrapRef.current);
+    const shouldAnimateIntro = !hasPlayedIntroRef.current;
 
-  useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.to(wrapRef.current, {
         scale: 0.92,
@@ -96,45 +95,57 @@ export default function Hero() {
         },
       });
 
-      const timeline = gsap.timeline({
-        delay: 2.2,
-        defaults: { ease: "power3.out" },
-      });
+      if (shouldAnimateIntro) {
+        const timeline = gsap.timeline({
+          delay: 2.2,
+          defaults: { ease: "power3.out" },
+        });
 
-      timeline.fromTo(
-        heroEls.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.1,
-          stagger: 0.1,
-        }
-      );
-
-      splitRefs.current.forEach((spanElement) => {
-        gsap.set(spanElement, { opacity: 1 });
-
-        const chars = spanElement.querySelectorAll(".char");
-        timeline.to(
-          chars,
+        timeline.fromTo(
+          revealElements,
+          { y: 40, opacity: 0 },
           {
+            y: 0,
+            opacity: 1,
+            duration: 1.1,
+            stagger: 0.1,
+          }
+        );
+
+        splitElements.forEach((spanElement) => {
+          gsap.set(spanElement, { opacity: 1 });
+
+          const chars = spanElement.querySelectorAll(".char");
+          timeline.to(
+            chars,
+            {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              duration: 0.8,
+              stagger: 0.03,
+              ease: "power4.out",
+            },
+            "-=0.8"
+          );
+        });
+      } else {
+        gsap.set(revealElements, { opacity: 1, y: 0 });
+        gsap.set(splitElements, { opacity: 1 });
+        splitElements.forEach((spanElement) => {
+          gsap.set(spanElement.querySelectorAll(".char"), {
             opacity: 1,
             y: 0,
             rotateX: 0,
-            duration: 0.8,
-            stagger: 0.03,
-            ease: "power4.out",
-          },
-          "-=0.8"
-        );
-      });
+          });
+        });
+      }
 
       gsap.to(mediaRef.current, {
         scale: 1,
         duration: 14,
         ease: "none",
-        delay: 2.2,
+        delay: shouldAnimateIntro ? 2.2 : 0,
       });
 
       gsap.to(parallaxRef.current, {
@@ -170,26 +181,35 @@ export default function Hero() {
         },
       });
 
-      document.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
-        ScrollTrigger.create({
-          trigger: element,
-          start: "top 90%",
-          once: true,
-          onEnter: () => {
-            const target = parseInt(element.dataset.count ?? "0", 10);
-            const value = { current: 0 };
-            gsap.to(value, {
-              current: target,
-              duration: 2.2,
-              ease: "power2.out",
-              onUpdate() {
-                element.textContent = Math.round(value.current).toLocaleString();
-              },
-            });
-          },
+      if (shouldAnimateIntro) {
+        statElements.forEach((element) => {
+          ScrollTrigger.create({
+            trigger: element,
+            start: "top 90%",
+            once: true,
+            onEnter: () => {
+              const target = parseInt(element.dataset.count ?? "0", 10);
+              const value = { current: 0 };
+              gsap.to(value, {
+                current: target,
+                duration: 2.2,
+                ease: "power2.out",
+                onUpdate() {
+                  element.textContent = Math.round(value.current).toLocaleString();
+                },
+              });
+            },
+          });
         });
-      });
+      } else {
+        statElements.forEach((element) => {
+          const target = parseInt(element.dataset.count ?? "0", 10);
+          element.textContent = target.toLocaleString();
+        });
+      }
     }, wrapRef);
+
+    hasPlayedIntroRef.current = true;
 
     return () => ctx.revert();
   }, [language]);
@@ -209,7 +229,7 @@ export default function Hero() {
         <div ref={parallaxRef} className="hero-parallax absolute inset-0">
           <div ref={mediaRef} className="relative h-[120%] scale-[1.08]">
             <Image
-              src="/reference-frames/phase-2.jpg"
+              src={sectionDroneFrames.hero}
               alt={`${brand.fullName} aerial view`}
               fill
               priority
@@ -232,7 +252,7 @@ export default function Hero() {
 
         <div className="relative z-10 max-w-[860px] px-6 lg:px-[7vw]">
           <p
-            ref={addHeroEl}
+            data-hero-reveal
             className="mb-5 text-xs font-medium uppercase tracking-[.2em] text-gold opacity-0"
           >
             {copy.eyebrow}
@@ -240,13 +260,13 @@ export default function Hero() {
 
           <h1 className="mb-5">
             <span
-              ref={addSplitRef}
+              data-hero-split
               className="block whitespace-nowrap font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] leading-[.95] text-cream opacity-0"
             >
               <SplitText text={brand.shortName} />
             </span>
             <span
-              ref={addSplitRef}
+              data-hero-split
               className="block font-serif text-[clamp(1.55rem,3.5vw,3.1rem)] italic leading-[1.1] text-gold opacity-0"
             >
               <SplitText text={brand.descriptor} />
@@ -254,20 +274,20 @@ export default function Hero() {
           </h1>
 
           <p
-            ref={addHeroEl}
+            data-hero-reveal
             className="mb-4 max-w-[600px] text-[clamp(1rem,1.4vw,1.2rem)] font-medium leading-relaxed text-cream/90 opacity-0"
           >
             {copy.bodyPrimary}
           </p>
 
           <p
-            ref={addHeroEl}
+            data-hero-reveal
             className="mb-8 max-w-[580px] text-[clamp(.9rem,1.2vw,1.05rem)] leading-relaxed text-gray-200 opacity-0"
           >
             {copy.bodySecondary}
           </p>
 
-          <div ref={addHeroEl} className="mb-0 flex flex-wrap gap-3 opacity-0">
+          <div data-hero-reveal className="mb-0 flex flex-wrap gap-3 opacity-0">
             <a
               href="#land"
               className="inline-flex w-full items-center justify-center gap-2 bg-gold px-9 py-4 text-sm font-bold tracking-wide text-dark-900 transition-all hover:bg-gold-light sm:w-auto"
@@ -286,7 +306,7 @@ export default function Hero() {
 
         <div className="relative z-10 mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/16 bg-gradient-to-t from-dark-900/28 to-transparent px-6 py-7 sm:flex sm:flex-wrap sm:gap-[clamp(24px,5vw,72px)] lg:px-[7vw]">
           {heroStats.map((stat, index) => (
-            <div key={`${stat.label}-${index}`} ref={addHeroEl} className="opacity-0">
+            <div key={`${stat.label}-${index}`} data-hero-reveal className="opacity-0">
               <strong
                 className="block font-serif text-[clamp(1.6rem,3vw,2.6rem)] leading-none text-cream"
                 data-count={stat.value}

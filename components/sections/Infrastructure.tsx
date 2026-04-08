@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { sectionDroneFrames } from "@/lib/droneFrames";
 import { getInfrastructureItems } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -141,7 +142,7 @@ export default function Infrastructure() {
         <div className="absolute inset-0 overflow-hidden">
           <img
             ref={bgRef}
-            src="/reference-frames/industrial-spanish.jpg"
+            src={sectionDroneFrames.infrastructure}
             alt={copy.imageAlt}
             className="h-full w-full object-cover opacity-30 will-change-transform"
           />

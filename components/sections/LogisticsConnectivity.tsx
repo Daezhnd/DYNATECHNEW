@@ -3,6 +3,11 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  logisticsHighlightDroneFrames,
+  logisticsStatDroneFrames,
+  sectionDroneFrames,
+} from "@/lib/droneFrames";
 import { visionText, logisticsHighlights } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,38 +20,33 @@ const logisticsStats = [
   { value: null, suffix: "", label: "E-commerce &\nWarehousing Ready", isText: true },
 ] as const;
 
-const statImages = [
-  "/reference-frames/industrial-spanish.jpg",
-  "/reference-frames/industrial-english.jpg",
-  "/reference-frames/phase-2.jpg",
-  "/reference-frames/residential.jpg",
-] as const;
+const statImages = logisticsStatDroneFrames;
 
 const highlightVisuals = [
   {
     metric: "Warehousing",
     detail: "Built for distribution throughput",
-    image: "/reference-frames/industrial-english.jpg",
+    image: logisticsHighlightDroneFrames[0],
   },
   {
     metric: "Anchor signal",
     detail: "Confidence from existing operators",
-    image: "/reference-frames/phase-2.jpg",
+    image: logisticsHighlightDroneFrames[1],
   },
   {
     metric: "Fulfillment",
     detail: "Regional delivery potential",
-    image: "/reference-frames/residential.jpg",
+    image: logisticsHighlightDroneFrames[2],
   },
   {
     metric: "Border reach",
     detail: "Northern Mexico and US corridors",
-    image: "/reference-frames/industrial-spanish.jpg",
+    image: logisticsHighlightDroneFrames[3],
   },
   {
     metric: "Rail aligned",
     detail: "Multimodal freight strategy",
-    image: "/reference-frames/phase-2.jpg",
+    image: logisticsHighlightDroneFrames[4],
   },
 ] as const;
 
@@ -280,7 +280,7 @@ export default function LogisticsConnectivity() {
       {/* ── Ambient background image overlay ── */}
       <div ref={bgLayerRef} className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
-          src="/reference-frames/industrial-english.jpg"
+          src={sectionDroneFrames.logisticsAmbient}
           alt=""
           className="w-full h-full object-cover opacity-[0.035]"
         />

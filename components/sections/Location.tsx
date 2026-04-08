@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getBrand } from "@/lib/brand";
+import { locationPanelDroneFrames } from "@/lib/droneFrames";
 import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -321,13 +322,7 @@ const locationCopyByLanguage = {
 >;
 
 /* ─── Per-panel background images ─── */
-const PANEL_BG_IMAGES = [
-  "/reference-frames/residential.jpg",
-  "/reference-frames/industrial-spanish.jpg",
-  "/reference-frames/phase-2.jpg",
-  "/reference-frames/industrial-english.jpg",
-  "/reference-frames/residential.jpg",
-];
+const PANEL_BG_IMAGES = locationPanelDroneFrames;
 
 /* ─── Corner bracket marks component ─── */
 function CornerBrackets() {

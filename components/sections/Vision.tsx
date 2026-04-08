@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sectionDroneFrames, visionCardDroneFrames } from "@/lib/droneFrames";
 import { whyDynatechCards } from "@/lib/siteContent";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -74,12 +75,7 @@ const cardPatterns: Record<string, React.ReactNode> = {
   ),
 };
 
-const cardImages: Record<string, string> = {
-  "01": "/reference-frames/industrial-spanish.jpg",
-  "02": "/reference-frames/industrial-english.jpg",
-  "03": "/reference-frames/phase-2.jpg",
-  "04": "/reference-frames/residential.jpg",
-};
+const cardImages: Record<string, string> = { ...visionCardDroneFrames };
 
 /* ── Per-card inline SVG icons ── */
 const cardIcons: Record<string, React.ReactNode> = {
@@ -334,7 +330,7 @@ export default function Vision() {
       {/* ── Background image + gradient ── */}
       <div className="absolute inset-0">
         <img
-          src="/reference-frames/phase-2.jpg"
+          src={sectionDroneFrames.vision}
           alt=""
           className="why-parallax-img w-full h-[130%] object-cover opacity-[0.08] will-change-transform"
         />
