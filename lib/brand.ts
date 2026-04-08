@@ -2,8 +2,8 @@ import type { Language } from "@/lib/i18n";
 
 const brandByLanguage = {
   en: {
-    shortName: "Dynatech South",
-    fullName: "Dynatech South Industrial Park",
+    shortName: "Dynatech Sur",
+    fullName: "Dynatech Sur Industrial Park",
     descriptor: "Industrial Park",
   },
   es: {

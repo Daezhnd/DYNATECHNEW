@@ -11,21 +11,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 const copyByLanguage = {
   en: {
-    eyebrow: "Opportunities",
+    eyebrow: "Available Land",
     titleLead: "Available Industrial &",
     titleAccent: "Logistics Land",
     body:
-      "Available sites are positioned for manufacturing plants, warehousing, distribution hubs and build-to-suit industrial projects.",
+      "Available sites are suitable for manufacturing plants, logistics centers, warehousing, distribution hubs and build-to-suit industrial projects.",
     scrollHint: "Scroll to explore",
     featuredRibbon: "Featured",
     requestInfo: "Request Info",
   },
   es: {
-    eyebrow: "Oportunidades",
-    titleLead: "Tierra Disponible para Industria y",
-    titleAccent: "Logística",
+    eyebrow: "Tierra Disponible",
+    titleLead: "Tierra Disponible para Usos",
+    titleAccent: "Industriales y Logísticos",
     body:
-      "Los terrenos disponibles están pensados para plantas de manufactura, almacenamiento, centros de distribución y proyectos build-to-suit.",
+      "Los terrenos disponibles son aptos para plantas de manufactura, centros logísticos, almacenamiento, hubs de distribución y proyectos industriales build-to-suit.",
     scrollHint: "Desplaza para explorar",
     featuredRibbon: "Destacado",
     requestInfo: "Solicitar información",

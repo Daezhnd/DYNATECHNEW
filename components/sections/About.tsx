@@ -13,26 +13,26 @@ gsap.registerPlugin(ScrollTrigger);
 const copyByLanguage = {
   en: {
     eyebrow: "About The Park",
-    title:
-      "From automotive origin to a diversified industrial, logistics and distribution platform.",
-    titleEmphasis: "diversified",
-    evolutionLabel: "Park Evolution",
-    chaptersLabel: "Four chapters",
+    title: "Who We Are",
+    body:
+      "Dynatech Sur was born as part of Hermosillo's industrial growth, initially driven by the automotive sector and the development of suppliers for Ford. Today, its vocation goes far beyond that origin, consolidating itself as an ideal platform for logistics, distribution, manufacturing and diverse industrial operations.",
+    evolutionLabel: "Subtopics",
+    chaptersLabel: "Five topics",
   },
   es: {
     eyebrow: "Sobre el Parque",
-    title:
-      "De un origen automotriz a una plataforma diversificada para industria, logística y distribución.",
-    titleEmphasis: "diversificada",
-    evolutionLabel: "Evolución del parque",
-    chaptersLabel: "Cuatro capítulos",
+    title: "Quiénes somos",
+    body:
+      "Dynatech Sur nació como parte del crecimiento industrial de Hermosillo, impulsado inicialmente por el sector automotriz y el desarrollo de proveedores para Ford. Sin embargo, hoy su vocación va más allá, consolidándose también como una plataforma ideal para logística, distribución, manufactura y operaciones industriales diversas.",
+    evolutionLabel: "Subtemas",
+    chaptersLabel: "Cinco temas",
   },
 } as const satisfies Record<
   Language,
   {
     eyebrow: string;
     title: string;
-    titleEmphasis: string;
+    body: string;
     evolutionLabel: string;
     chaptersLabel: string;
   }
@@ -197,20 +197,11 @@ export default function About() {
       >
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.12] text-cream">
-          {language === "en" ? (
-            <>
-              From automotive origin to a{" "}
-              <em className="font-serif italic text-gold not-italic">{copy.titleEmphasis}</em>{" "}
-              industrial, logistics and distribution platform.
-            </>
-          ) : (
-            <>
-              De un origen automotriz a una plataforma{" "}
-              <em className="font-serif italic text-gold not-italic">{copy.titleEmphasis}</em>{" "}
-              para industria, logística y distribución.
-            </>
-          )}
+          {copy.title}
         </h2>
+        <p className="mx-auto mt-6 max-w-[760px] text-sm leading-relaxed text-gray-300 lg:text-base">
+          {copy.body}
+        </p>
       </div>
 
       <div

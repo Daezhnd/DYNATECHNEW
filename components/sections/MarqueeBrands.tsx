@@ -1,6 +1,35 @@
 "use client";
 
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ecosystemBrands } from "@/lib/siteContent";
+import type { Language } from "@/lib/i18n";
+
+const copyByLanguage = {
+  en: {
+    eyebrow: "Industrial Ecosystem",
+    title: "A diverse ecosystem of global and regional companies",
+    body:
+      "Dynatech Sur hosts a diverse ecosystem of global and regional companies in manufacturing, automotive supply, logistics, distribution and industrial services.",
+    message:
+      "This ecosystem demonstrates the park's flexibility and ability to support a broad range of industrial and logistics users.",
+  },
+  es: {
+    eyebrow: "Ecosistema empresarial",
+    title: "Un ecosistema diverso de empresas globales y regionales",
+    body:
+      "Dynatech Sur alberga un ecosistema diverso de empresas globales y regionales en manufactura, proveeduría automotriz, logística, distribución y servicios industriales.",
+    message:
+      "Este ecosistema demuestra la flexibilidad del parque y su capacidad para soportar una amplia gama de usuarios industriales y logísticos.",
+  },
+} as const satisfies Record<
+  Language,
+  {
+    eyebrow: string;
+    title: string;
+    body: string;
+    message: string;
+  }
+>;
 
 function BrandMark({
   brand,
@@ -25,8 +54,11 @@ function BrandMark({
 }
 
 export default function MarqueeBrands() {
-  const firstRow = ecosystemBrands.slice(0, 5);
-  const secondRow = ecosystemBrands.slice(5);
+  const { language } = useLanguage();
+  const copy = copyByLanguage[language];
+  const midpoint = Math.ceil(ecosystemBrands.length / 2);
+  const firstRow = ecosystemBrands.slice(0, midpoint);
+  const secondRow = ecosystemBrands.slice(midpoint);
   const rowOne = [...firstRow, ...firstRow];
   const rowTwo = [...secondRow, ...secondRow];
 
@@ -40,15 +72,19 @@ export default function MarqueeBrands() {
 
       <div className="px-6 lg:px-[7vw] mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[520px]">
-          <p className="eyebrow mb-3">Industrial Ecosystem</p>
+          <p className="eyebrow mb-3">{copy.eyebrow}</p>
           <h2 className="font-serif text-[clamp(1.8rem,3.8vw,3rem)] text-cream leading-[1.05]">
-            A diverse ecosystem of global and regional companies
+            {copy.title}
           </h2>
         </div>
         <p className="max-w-[420px] text-sm leading-relaxed text-gray-500">
-          Manufacturing, automotive supply, logistics, distribution,
-          pharmaceutical and industrial services &mdash; demonstrating the
-          park&apos;s flexibility to support a broad range of users.
+          {copy.body}
+        </p>
+      </div>
+
+      <div className="px-6 lg:px-[7vw] mb-8">
+        <p className="max-w-[720px] text-sm leading-relaxed text-gray-400">
+          {copy.message}
         </p>
       </div>
 

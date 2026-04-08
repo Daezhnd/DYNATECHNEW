@@ -29,7 +29,7 @@ const locationCopyByLanguage = {
       { coords: [-110.950, 29.100] as [number, number], label: "Downtown Hermosillo", icon: "city" },
     ],
     legend: [
-      { color: "#c9a84c", label: "Dynatech South", shape: "pin" },
+      { color: "#c9a84c", label: "Dynatech Sur", shape: "pin" },
       { color: "#ffffff", label: "Ford Hermosillo Plant", shape: "pin" },
       { color: "rgba(201,168,76,0.25)", label: "Industrial Zone", shape: "area" },
       { color: "#64748b", label: "Reference Points", shape: "dot" },
@@ -51,14 +51,22 @@ const locationCopyByLanguage = {
       },
       {
         num: "02",
+        title: "Ferromex intermodal access",
+        heading: "Ferromex Intermodal 1 km Away",
+        text: "Dynatech Sur sits approximately 1 km from the Ferromex intermodal platform, which includes a 30-hectare intermodal area. This proximity supports multimodal freight movement and future logistics expansion.",
+        metric: "1 km",
+        metricLabel: "30 ha intermodal",
+      },
+      {
+        num: "03",
         title: "Highway corridors",
         heading: "Highway Corridor Connectivity",
-        text: "Direct access to Federal Highway 15 and Blvd. Periférico connects Dynatech South to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.",
+        text: "Direct access to Federal Highway 15 and Blvd. Periférico connects Dynatech Sur to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.",
         metric: "4 Routes",
         metricLabel: "Major corridor links",
       },
       {
-        num: "03",
+        num: "04",
         title: "Northern Mexico markets",
         heading: "Access to Northern Mexico Markets",
         text: "Hermosillo sits at the center of Mexico's northwest manufacturing belt. From here, operators can reach Monterrey, Ciudad Juárez, Tijuana and the broader northern Mexico industrial ecosystem through established freight and distribution routes.",
@@ -66,7 +74,7 @@ const locationCopyByLanguage = {
         metricLabel: "Industrial market reach",
       },
       {
-        num: "04",
+        num: "05",
         title: "International projection",
         heading: "International Market Projection",
         text: "280 km from the Nogales border crossing, one of the most active commercial ports between Mexico and the US. Pacific port access via Guaymas enables international cargo flows and cross-border trade route integration.",
@@ -74,7 +82,7 @@ const locationCopyByLanguage = {
         metricLabel: "To Nogales crossing",
       },
       {
-        num: "05",
+        num: "06",
         title: "Hermosillo as an industrial destination",
         heading: "Hermosillo as an Industrial Destination",
         text: "A growing city with competitive labor costs, established automotive and manufacturing sectors, expanding logistics capacity and a business-friendly environment. Hermosillo combines the operational advantages of northern Mexico with lower costs than border cities.",
@@ -91,15 +99,15 @@ const locationCopyByLanguage = {
         "Strategically positioned in northwest Mexico, Hermosillo connects manufacturing operations with US markets, Pacific ports and northern Mexico's most dynamic industrial corridors.",
     },
     map: {
-      eyebrow: "Interactive Map",
+      eyebrow: "Strategic Location",
       headingLead: "Why Hermosillo is a",
       headingAccent: "competitive destination",
       headingTrail: "for industry and logistics",
       body:
-        "Dynatech South is strategically located in Hermosillo, Sonora, a growing industrial city with strong manufacturing capabilities, logistics potential and connectivity to major trade corridors.",
+        "Dynatech Sur is strategically located in Hermosillo, Sonora, a growing industrial city with strong manufacturing capabilities, logistics potential and connectivity to major trade corridors.",
       legendTitle: "Map Legend",
       quote:
-        "Not just where Dynatech South is located, but why Hermosillo is a competitive point for industrial and logistics development.",
+        "Not just where Dynatech Sur is located, but why Hermosillo is a competitive point for industrial and logistics development.",
     },
     summaryCards: [
       {
@@ -108,24 +116,29 @@ const locationCopyByLanguage = {
         sub: "Within the city's expanding southeast industrial corridor",
       },
       {
+        icon: "fa-train",
+        title: "Ferromex Intermodal",
+        sub: "Approximately 1 km away with a 30-hectare intermodal platform",
+      },
+      {
         icon: "fa-road",
         title: "Highway Corridors",
         sub: "Connected to federal routes toward Nogales, Guaymas and northern Mexico",
+      },
+      {
+        icon: "fa-route",
+        title: "Northern Mexico Markets",
+        sub: "Reach into the northwest manufacturing belt and regional industrial cities",
       },
       {
         icon: "fa-globe-americas",
         title: "International Projection",
         sub: "Access to US markets, Pacific ports and cross-border trade routes",
       },
-      {
-        icon: "fa-city",
-        title: "Hermosillo as Industrial Hub",
-        sub: "Growing manufacturing city with talent, services and competitive costs",
-      },
     ],
     advantages: {
-      eyebrow: "Location Advantages",
-      headingLead: "Five reasons",
+      eyebrow: "Location & Connectivity",
+      headingLead: "Six reasons",
       headingAccent: "Hermosillo",
       headingTrail: "stands out",
     },
@@ -171,6 +184,14 @@ const locationCopyByLanguage = {
       },
       {
         num: "02",
+        title: "Intermodal de Ferromex",
+        heading: "Intermodal de Ferromex a 1 km",
+        text: "Dynatech Sur se ubica aproximadamente a 1 km de la plataforma intermodal de Ferromex, la cual contempla un área intermodal de 30 hectáreas. Esta cercanía favorece el movimiento multimodal de carga y futuras operaciones logísticas.",
+        metric: "1 km",
+        metricLabel: "30 ha intermodal",
+      },
+      {
+        num: "03",
         title: "Corredores carreteros",
         heading: "Conectividad por corredores carreteros",
         text: "El acceso directo a la Carretera Federal 15 y al Blvd. Periférico conecta a Dynatech Sur con Nogales, Guaymas y las principales ciudades industriales del norte de México. La región cuenta con cuatro corredores carreteros de alta relevancia.",
@@ -178,7 +199,7 @@ const locationCopyByLanguage = {
         metricLabel: "Enlaces carreteros",
       },
       {
-        num: "03",
+        num: "04",
         title: "Mercados del norte de México",
         heading: "Acceso a mercados del norte de México",
         text: "Hermosillo se ubica en el centro del cinturón manufacturero del noroeste del país. Desde aquí es posible atender Monterrey, Ciudad Juárez, Tijuana y el ecosistema industrial del norte mediante rutas consolidadas de carga y distribución.",
@@ -186,7 +207,7 @@ const locationCopyByLanguage = {
         metricLabel: "Alcance industrial",
       },
       {
-        num: "04",
+        num: "05",
         title: "Proyección internacional",
         heading: "Proyección a mercados internacionales",
         text: "A 280 km del cruce fronterizo de Nogales, uno de los puntos comerciales más activos entre México y Estados Unidos. El acceso al Pacífico vía Guaymas habilita flujos internacionales de carga e integración con rutas de comercio exterior.",
@@ -194,7 +215,7 @@ const locationCopyByLanguage = {
         metricLabel: "A Nogales",
       },
       {
-        num: "05",
+        num: "06",
         title: "Hermosillo como destino industrial",
         heading: "Hermosillo como destino industrial",
         text: "Una ciudad en crecimiento con costos laborales competitivos, sectores automotriz y manufacturero consolidados, capacidad logística en expansión y un entorno favorable para hacer negocios. Hermosillo combina las ventajas operativas del norte con costos menores a los de ciudades fronterizas.",
@@ -211,7 +232,7 @@ const locationCopyByLanguage = {
         "Ubicado estratégicamente en el noroeste de México, Hermosillo conecta operaciones manufactureras con mercados de Estados Unidos, puertos del Pacífico y los corredores industriales más dinámicos del norte del país.",
     },
     map: {
-      eyebrow: "Mapa Interactivo",
+      eyebrow: "Ubicación estratégica",
       headingLead: "Por qué Hermosillo es un",
       headingAccent: "destino competitivo",
       headingTrail: "para industria y logística",
@@ -228,24 +249,29 @@ const locationCopyByLanguage = {
         sub: "Dentro del corredor industrial en expansión al sureste de la ciudad",
       },
       {
+        icon: "fa-train",
+        title: "Intermodal Ferromex",
+        sub: "Aproximadamente a 1 km con una plataforma intermodal de 30 hectáreas",
+      },
+      {
         icon: "fa-road",
         title: "Corredores carreteros",
         sub: "Conectado a rutas federales hacia Nogales, Guaymas y el norte de México",
+      },
+      {
+        icon: "fa-route",
+        title: "Mercados del norte de México",
+        sub: "Alcance hacia el cinturón manufacturero del noroeste y otras ciudades industriales",
       },
       {
         icon: "fa-globe-americas",
         title: "Proyección internacional",
         sub: "Acceso a mercados de EUA, puertos del Pacífico y rutas de comercio exterior",
       },
-      {
-        icon: "fa-city",
-        title: "Hermosillo como hub industrial",
-        sub: "Ciudad manufacturera en crecimiento con talento, servicios y costos competitivos",
-      },
     ],
     advantages: {
-      eyebrow: "Ventajas de ubicación",
-      headingLead: "Cinco razones por las que",
+      eyebrow: "Ubicación y conectividad",
+      headingLead: "Seis razones por las que",
       headingAccent: "Hermosillo",
       headingTrail: "destaca",
     },
@@ -987,7 +1013,7 @@ export default function Location() {
         </div>
 
         {/* Location callouts — INSIDE the pinned wrapper so they're visible during pin */}
-        <div ref={calloutsRef} className="px-6 lg:px-[7vw] pt-4 pb-2 grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-white/[.04]">
+        <div ref={calloutsRef} className="px-6 lg:px-[7vw] pt-4 pb-2 grid sm:grid-cols-2 lg:grid-cols-5 gap-0 border-t border-white/[.04]">
           {copy.summaryCards.map((item) => (
             <div key={item.title} className="loc-callout flex items-start gap-4 p-4 border-r border-b border-white/[.04] last:border-r-0">
               <i className={`fa-solid ${item.icon} text-gold text-lg mt-0.5`} />

@@ -13,28 +13,29 @@ gsap.registerPlugin(ScrollTrigger);
 const copyByLanguage = {
   en: {
     eyebrow: "Infrastructure",
-    title:
-      "Infrastructure ready to support manufacturing, warehousing, logistics and industrial operations",
-    emphasis: "manufacturing, warehousing, logistics",
+    titleLead: "Infrastructure ready to support",
+    titleAccent: "manufacturing, warehousing, logistics",
+    titleTrail: "and industrial operations",
     body:
-      "Dynatech South provides infrastructure that serves not only traditional manufacturing but also warehousing, distribution and logistics-driven operations.",
+      "Dynatech Sur provides infrastructure ready to support manufacturing, warehousing, logistics and industrial operations.",
     imageAlt: "Infrastructure",
   },
   es: {
     eyebrow: "Infraestructura",
-    title:
-      "Infraestructura lista para respaldar manufactura, almacenamiento, logística y operación industrial",
-    emphasis: "manufactura, almacenamiento, logística",
+    titleLead: "Infraestructura lista para respaldar",
+    titleAccent: "manufactura, almacenamiento, logística",
+    titleTrail: "y operación industrial",
     body:
-      "Dynatech Sur cuenta con infraestructura para atender no solo manufactura tradicional, sino también almacenamiento, distribución y operaciones impulsadas por logística.",
+      "Dynatech Sur cuenta con infraestructura lista para respaldar manufactura, almacenamiento, logística y operaciones industriales.",
     imageAlt: "Infraestructura",
   },
 } as const satisfies Record<
   Language,
   {
     eyebrow: string;
-    title: string;
-    emphasis: string;
+    titleLead: string;
+    titleAccent: string;
+    titleTrail: string;
     body: string;
     imageAlt: string;
   }
@@ -156,17 +157,8 @@ export default function Infrastructure() {
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
           <p className="eyebrow mb-4">{copy.eyebrow}</p>
           <h2 className="mb-6 max-w-[640px] font-serif text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.12] text-cream">
-            {language === "en" ? (
-              <>
-                Infrastructure ready to support{" "}
-                <em className="italic text-gold">{copy.emphasis}</em> and industrial operations
-              </>
-            ) : (
-              <>
-                Infraestructura lista para respaldar{" "}
-                <em className="italic text-gold">{copy.emphasis}</em> y operación industrial
-              </>
-            )}
+            {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>{" "}
+            {copy.titleTrail}
           </h2>
           <p className="mb-16 max-w-[560px] text-base leading-relaxed text-gray-400">
             {copy.body}

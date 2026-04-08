@@ -30,6 +30,7 @@ export const aboutDroneFrames = [
   droneFrames.frame0316,
   droneFrames.frame0506,
   droneFrames.frame0509,
+  droneFrames.frame0671,
 ] as const;
 
 export const availableLotDroneFrames = [
@@ -45,6 +46,7 @@ export const locationPanelDroneFrames = [
   droneFrames.frame0812,
   droneFrames.frame0816,
   droneFrames.frame0822,
+  droneFrames.frame0671,
 ] as const;
 
 export const logisticsStatDroneFrames = [
@@ -75,4 +77,5 @@ export const visionCardDroneFrames = {
   "02": droneFrames.frame0671,
   "03": droneFrames.frame0676,
   "04": droneFrames.frame0680,
+  "05": droneFrames.frame0727,
 } as const;

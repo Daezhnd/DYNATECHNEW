@@ -12,7 +12,7 @@ const copyByLanguage = {
     primaryTag: "Industrial Film",
     primaryTitle: "Existing industrial footprint and operating ecosystem",
     primaryBody:
-      "Use this piece as the main overview film for prospects evaluating manufacturing, supply chain or logistics operations inside the Dynatech South environment.",
+      "Use this piece as the main overview film for prospects evaluating manufacturing, supply chain or logistics operations inside the Dynatech Sur environment.",
     secondaryTag: "District Context",
     secondaryTitle: "Master-planned surroundings beyond the industrial lots",
     secondaryBody:

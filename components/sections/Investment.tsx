@@ -3,13 +3,49 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { sectionDroneFrames } from "@/lib/droneFrames";
-import { investmentCards } from "@/lib/siteContent";
+import { getInvestmentCards } from "@/lib/siteContent";
+import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const copyByLanguage = {
+  en: {
+    eyebrow: "Investment Opportunity",
+    titleLead: "A strategic",
+    titleAccent: "industrial platform",
+    titleTrail: "for expansion in Northern Mexico",
+    body:
+      "Dynatech Sur represents a strategic opportunity for companies seeking industrial expansion in Northern Mexico through a location that combines infrastructure, connectivity, industrial ecosystem and logistics potential.",
+    outlineWord: "PLATFORM",
+  },
+  es: {
+    eyebrow: "Oportunidad de Inversión",
+    titleLead: "Una",
+    titleAccent: "plataforma integral",
+    titleTrail: "para expansión en el norte de México",
+    body:
+      "Dynatech Sur representa una oportunidad estratégica para empresas que buscan expansión industrial en el norte de México, a través de una ubicación que combina infraestructura, conectividad, ecosistema industrial y potencial logístico.",
+    outlineWord: "PLATAFORMA",
+  },
+} as const satisfies Record<
+  Language,
+  {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    titleTrail: string;
+    body: string;
+    outlineWord: string;
+  }
+>;
+
 export default function Investment() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const copy = copyByLanguage[language];
+  const investmentCards = getInvestmentCards(language);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -98,7 +134,7 @@ export default function Investment() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [language]);
 
   return (
     <section
@@ -128,7 +164,7 @@ export default function Investment() {
         style={{ WebkitTextStroke: "1px rgba(255,255,255,.03)" }}
         aria-hidden
       >
-        GROWTH
+        {copy.outlineWord}
       </span>
       <div className="invest-near-layer absolute inset-0 pointer-events-none">
         <div className="light-sweep" style={{ animationDuration: "11.8s", animationDelay: "1.4s" }} />
@@ -136,14 +172,13 @@ export default function Investment() {
 
       {/* ── Content ── */}
       <div className="relative z-10 px-6 lg:px-[7vw] py-[clamp(100px,12vw,180px)] max-w-[900px]">
-        <p className="eyebrow text-gold-light">Investment Opportunity</p>
+        <p className="eyebrow text-gold-light">{copy.eyebrow}</p>
         <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-white leading-[1.12] mb-5">
-          A strategic <em className="italic text-gold">industrial platform</em> in Northern Mexico
+          {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>{" "}
+          {copy.titleTrail}
         </h2>
         <p className="text-base text-gray-300 leading-relaxed mb-14 max-w-[580px]">
-          Dynatech Sur represents a strategic opportunity for companies seeking
-          industrial expansion in Northern Mexico through a location that combines
-          infrastructure, connectivity, industrial ecosystem and logistics potential.
+          {copy.body}
         </p>
 
         {/* ── Stacking cards ── */}

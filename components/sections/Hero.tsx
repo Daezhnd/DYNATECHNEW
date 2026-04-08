@@ -14,31 +14,42 @@ gsap.registerPlugin(ScrollTrigger);
 
 const copyByLanguage = {
   en: {
-    eyebrow: "Industrial Land & Logistics Readiness",
+    eyebrow: "Hermosillo, Sonora, Mexico",
+    title: "Dynatech Sur Industrial Park",
+    heading:
+      "Strategic Industrial, Automotive & Logistics Hub in Hermosillo, Sonora, Mexico",
     bodyPrimary:
-      "A clear, master-planned industrial platform in Hermosillo for manufacturing, warehousing and regional distribution.",
+      "A world-class industrial park designed for manufacturing, automotive, logistics, distribution and regional connectivity.",
     bodySecondary:
-      "Infrastructure is already in place, the location connects efficiently to Hermosillo's industrial corridor, and the site retains the scale needed for phased growth.",
+      "Dynatech Sur is a strategic industrial platform with strong infrastructure, multimodal connectivity and access to key domestic and international markets.",
     primaryAction: "View Available Land",
-    secondaryAction: "Schedule a Visit",
+    secondaryAction: "Download Brochure",
+    tertiaryAction: "Contact Us",
   },
   es: {
-    eyebrow: "Tierra Industrial y Preparación Logística",
+    eyebrow: "Hermosillo, Sonora, México",
+    title: "Dynatech Sur Industrial Park",
+    heading:
+      "Hub estratégico industrial, automotriz y logístico en Hermosillo, Sonora, México",
     bodyPrimary:
-      "Una plataforma industrial clara y planeada en Hermosillo para manufactura, almacenamiento y distribución regional.",
+      "Un parque industrial de clase mundial diseñado para manufactura, automotriz, logística, distribución y conectividad regional.",
     bodySecondary:
-      "La infraestructura ya está instalada, la ubicación conecta con eficiencia al corredor industrial de Hermosillo y el sitio conserva la escala necesaria para crecer por etapas.",
+      "Dynatech Sur es una plataforma industrial estratégica con infraestructura sólida, conectividad multimodal y acceso a mercados clave nacionales e internacionales.",
     primaryAction: "Ver disponibilidad",
-    secondaryAction: "Agendar visita",
+    secondaryAction: "Descargar brochure",
+    tertiaryAction: "Contáctanos",
   },
 } as const satisfies Record<
   Language,
   {
     eyebrow: string;
+    title: string;
+    heading: string;
     bodyPrimary: string;
     bodySecondary: string;
     primaryAction: string;
     secondaryAction: string;
+    tertiaryAction: string;
   }
 >;
 
@@ -261,15 +272,15 @@ export default function Hero() {
           <h1 className="mb-5">
             <span
               data-hero-split
-              className="block whitespace-nowrap font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] leading-[.95] text-cream opacity-0"
+              className="block max-w-[820px] font-serif text-[clamp(2.2rem,5.6vw,4.9rem)] leading-[.95] text-cream opacity-0"
             >
-              <SplitText text={brand.shortName} />
+              <SplitText text={copy.title} />
             </span>
             <span
               data-hero-split
-              className="block font-serif text-[clamp(1.55rem,3.5vw,3.1rem)] italic leading-[1.1] text-gold opacity-0"
+              className="block max-w-[920px] font-serif text-[clamp(1.35rem,3vw,2.5rem)] italic leading-[1.1] text-gold opacity-0"
             >
-              <SplitText text={brand.descriptor} />
+              <SplitText text={copy.heading} />
             </span>
           </h1>
 
@@ -299,6 +310,13 @@ export default function Hero() {
               className="inline-flex w-full items-center justify-center gap-2 border border-white/28 bg-white/[0.03] px-9 py-4 text-sm font-medium text-cream transition-all hover:border-gold hover:text-gold sm:w-auto"
             >
               {copy.secondaryAction}
+              <i className="fa-solid fa-download ml-1 text-xs" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex w-full items-center justify-center gap-2 border border-gold/25 bg-dark-900/45 px-9 py-4 text-sm font-medium text-cream transition-all hover:border-gold hover:bg-dark-900/65 hover:text-gold sm:w-auto"
+            >
+              {copy.tertiaryAction}
               <i className="fa-solid fa-arrow-right ml-1 text-xs" />
             </a>
           </div>

@@ -3,15 +3,59 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
   intermodalFeatureDroneFrames,
   sectionDroneFrames,
 } from "@/lib/droneFrames";
-import { intermodalFeatures } from "@/lib/siteContent";
+import { getIntermodalFeatures } from "@/lib/siteContent";
+import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const featureImages = intermodalFeatureDroneFrames;
+
+const copyByLanguage = {
+  en: {
+    eyebrow: "Intermodal Advantage",
+    titleLead: "Intermodal Railroad",
+    titleAccent: "Connectivity",
+    body:
+      "Dynatech Sur benefits from proximity to an intermodal railroad station located approximately 1 kilometer from the park, adding strategic value for companies that require multimodal freight movement and logistics efficiency.",
+    distanceLabel: "Distance to station",
+    distanceBody: "One of the closest industrial park-to-rail relationships in the Hermosillo corridor.",
+    areaLabel: "Intermodal area",
+    areaBody: "A 30-hectare intermodal platform strengthens freight transfer and future logistics operations.",
+    summary:
+      "This proximity supports import, export, regional distribution and broader supply chain efficiency for logistics-driven users.",
+  },
+  es: {
+    eyebrow: "Ventaja intermodal",
+    titleLead: "Intermodal Railroad",
+    titleAccent: "Connectivity",
+    body:
+      "Dynatech Sur se beneficia de la cercanía a una estación ferroviaria intermodal ubicada aproximadamente a 1 kilómetro del parque, agregando valor estratégico para empresas que requieren movimiento multimodal de carga y eficiencia logística.",
+    distanceLabel: "Distancia a la estación",
+    distanceBody: "Una de las relaciones parque industrial-ferrocarril más cercanas del corredor de Hermosillo.",
+    areaLabel: "Área intermodal",
+    areaBody: "Una plataforma intermodal de 30 hectáreas fortalece la transferencia de carga y las futuras operaciones logísticas.",
+    summary:
+      "Esta proximidad favorece importación, exportación, distribución regional y una mayor eficiencia de cadena de suministro para usuarios logísticos.",
+  },
+} as const satisfies Record<
+  Language,
+  {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    body: string;
+    distanceLabel: string;
+    distanceBody: string;
+    areaLabel: string;
+    areaBody: string;
+    summary: string;
+  }
+>;
 
 export default function IntermodalAdvantage() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,6 +66,9 @@ export default function IntermodalAdvantage() {
   const counterRef = useRef<HTMLSpanElement>(null);
   const kmRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
+  const { language } = useLanguage();
+  const copy = copyByLanguage[language];
+  const intermodalFeatures = getIntermodalFeatures(language);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -122,26 +169,10 @@ export default function IntermodalAdvantage() {
         },
       });
 
-      /* --- Bottom note fade --- */
-      gsap.set(".intermodal-note", { opacity: 0, y: 16 });
-      ScrollTrigger.create({
-        trigger: ".intermodal-note",
-        start: "top 92%",
-        once: true,
-        onEnter: () => {
-          gsap.to(".intermodal-note", {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            delay: 0.6,
-            ease: "power2.out",
-          });
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [language]);
 
   return (
     <section
@@ -193,12 +224,12 @@ export default function IntermodalAdvantage() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 max-w-[1400px] mx-auto w-full">
+          <div className="relative z-10 max-w-[1400px] mx-auto w-full">
           {/* Eyebrow */}
-          <p className="eyebrow mb-4">Intermodal Advantage</p>
+          <p className="eyebrow mb-4">{copy.eyebrow}</p>
           <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[640px] mb-20">
-            <em className="italic text-gold">Intermodal connectivity</em>{" "}
-            at your doorstep
+            {copy.titleLead}{" "}
+            <em className="italic text-gold">{copy.titleAccent}</em>
           </h2>
 
           {/* Two-column layout: counter left, features right */}
@@ -288,35 +319,31 @@ export default function IntermodalAdvantage() {
                 </span>
               </div>
               <div className="w-16 h-[2px] bg-gold/40 mb-6" />
+              <p className="text-base text-gray-300 leading-relaxed max-w-[460px] mb-8">
+                {copy.body}
+              </p>
               <div className="mb-8 max-w-[420px] border-t border-white/[0.08] pt-5">
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <p className="text-[0.62rem] uppercase tracking-[0.24em] text-gold/70 mb-2">
-                      Rail adjacency
+                      {copy.distanceLabel}
                     </p>
                     <p className="text-sm text-gray-300 leading-relaxed">
-                      Immediate proximity for faster handoff between truck and rail.
+                      {copy.distanceBody}
                     </p>
                   </div>
                   <div className="border-l border-white/[0.06] pl-5">
                     <p className="text-[0.62rem] uppercase tracking-[0.24em] text-gold/70 mb-2">
-                      Multimodal fit
+                      {copy.areaLabel}
                     </p>
                     <p className="text-sm text-gray-300 leading-relaxed">
-                      Useful for import, export and regional distribution programs.
+                      {copy.areaBody}
                     </p>
                   </div>
                 </div>
               </div>
               <p className="text-base text-gray-300 leading-relaxed max-w-[380px]">
-                Distance from Dynatech Sur to the intermodal station&mdash;one
-                of the closest industrial park-to-rail connections in the
-                Hermosillo industrial corridor.
-              </p>
-              <p className="text-sm text-gray-500 leading-relaxed mt-4 max-w-[360px]">
-                Strategic proximity that unlocks multimodal freight movement,
-                cross-border trade corridors, and accelerated supply chain
-                velocity.
+                {copy.summary}
               </p>
             </div>
 
@@ -388,11 +415,6 @@ export default function IntermodalAdvantage() {
             ))}
           </svg>
 
-          {/* Client note */}
-          <p className="intermodal-note text-xs text-gray-600 italic mt-14 max-w-[520px] opacity-0">
-            * Requerimos más información de la estación intermodal. Esta sección
-            puede crecer y volverse una de las más fuertes del sitio.
-          </p>
         </div>
       </div>
     </section>

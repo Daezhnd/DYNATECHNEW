@@ -3,50 +3,112 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ── Download items ── */
-const downloads = [
-  {
-    num: "01",
-    title: "Brochure",
-    description:
-      "A comprehensive overview of Dynatech Sur — vision, infrastructure, and competitive advantages in a single document.",
-    action: "download" as const,
+const copyByLanguage = {
+  en: {
+    eyebrow: "Downloads",
+    titleLead: "Documentation",
+    titleAccent: "available on request",
+    body:
+      "We can share the brochure, master plan, technical sheet, available land map and investment presentation directly according to your project profile.",
+    action: "Request Document",
+    footer:
+      "The documentation package is shared through direct contact so your team receives the latest version for its industrial or logistics requirement.",
+    outlineWord: "RESOURCES",
   },
-  {
-    num: "02",
-    title: "Master Plan",
-    description:
-      "Detailed layout of the park including lot divisions, road network, utility corridors, and future expansion phases.",
-    action: "download" as const,
+  es: {
+    eyebrow: "Documentos",
+    titleLead: "Documentación",
+    titleAccent: "disponible bajo solicitud",
+    body:
+      "Podemos compartir brochure, plan maestro, ficha técnica, mapa de tierra disponible y presentación de inversión de acuerdo con el perfil de tu proyecto.",
+    action: "Solicitar documento",
+    footer:
+      "La documentación se comparte vía contacto directo para enviar la versión vigente según el requerimiento industrial o logístico.",
+    outlineWord: "DOCUMENTOS",
   },
+} as const satisfies Record<
+  Language,
   {
-    num: "03",
-    title: "Technical Sheet",
-    description:
-      "Engineering specifications covering utilities capacity, structural standards, environmental compliance, and site conditions.",
-    action: "request" as const,
-  },
-  {
-    num: "04",
-    title: "Available Land Map",
-    description:
-      "Current lot availability with dimensions, zoning, and pricing guidance for immediate and phased acquisition.",
-    action: "request" as const,
-  },
-  {
-    num: "05",
-    title: "Investment Presentation",
-    description:
-      "Financial projections, ROI analysis, and strategic positioning data for prospective investors and corporate decision-makers.",
-    action: "request" as const,
-  },
-];
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    body: string;
+    action: string;
+    footer: string;
+    outlineWord: string;
+  }
+>;
+
+const downloadsByLanguage = {
+  en: [
+    {
+      num: "01",
+      title: "Brochure",
+      description: "General overview of Dynatech Sur, its positioning, infrastructure and competitive advantages.",
+    },
+    {
+      num: "02",
+      title: "Master Plan",
+      description: "Broader development layout with industrial, intermodal, residential and service components.",
+    },
+    {
+      num: "03",
+      title: "Technical Sheet",
+      description: "Key utility, infrastructure and operational information for industrial and logistics prospects.",
+    },
+    {
+      num: "04",
+      title: "Available Land Map",
+      description: "Current land references to evaluate lot configuration and project fit.",
+    },
+    {
+      num: "05",
+      title: "Investment Presentation",
+      description: "Strategic presentation for expansion, industrial positioning and logistics potential.",
+    },
+  ],
+  es: [
+    {
+      num: "01",
+      title: "Brochure",
+      description: "Resumen general de Dynatech Sur, su posicionamiento, infraestructura y ventajas competitivas.",
+    },
+    {
+      num: "02",
+      title: "Plan Maestro",
+      description: "Vista integral del desarrollo con componentes industriales, intermodales, residenciales y de servicios.",
+    },
+    {
+      num: "03",
+      title: "Ficha Técnica",
+      description: "Información clave de servicios, infraestructura y operación para prospectos industriales y logísticos.",
+    },
+    {
+      num: "04",
+      title: "Mapa de Tierra Disponible",
+      description: "Referencias actuales de lotes para evaluar configuración de tierra y ajuste al proyecto.",
+    },
+    {
+      num: "05",
+      title: "Presentación de Inversión",
+      description: "Presentación estratégica para expansión, posicionamiento industrial y potencial logístico.",
+    },
+  ],
+} as const satisfies Record<
+  Language,
+  { num: string; title: string; description: string }[]
+>;
 
 export default function Downloads() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const copy = copyByLanguage[language];
+  const downloads = downloadsByLanguage[language];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -147,7 +209,7 @@ export default function Downloads() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [language]);
 
   return (
     <section
@@ -173,7 +235,7 @@ export default function Downloads() {
         style={{ WebkitTextStroke: "1px rgba(255,255,255,.025)" }}
         aria-hidden="true"
       >
-        RESOURCES
+        {copy.outlineWord}
       </span>
 
       {/* ── Light sweep ── */}
@@ -189,14 +251,12 @@ export default function Downloads() {
         <div className="max-w-[1100px] mx-auto">
           {/* Header */}
           <div className="dl-header-block max-w-[640px] mb-16">
-            <p className="eyebrow text-gold-light">Downloads</p>
+            <p className="eyebrow text-gold-light">{copy.eyebrow}</p>
             <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] mb-5">
-              Access the{" "}
-              <em className="italic text-gold">complete documentation</em>
+              {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>
             </h2>
             <p className="text-base text-gray-400 leading-relaxed max-w-[520px]">
-              Download key resources to evaluate the opportunity in detail, or
-              contact our team for the full documentation package.
+              {copy.body}
             </p>
           </div>
 
@@ -234,9 +294,7 @@ export default function Downloads() {
                   href="#contact"
                   className="shrink-0 inline-flex items-center gap-2.5 text-sm tracking-wide uppercase text-gray-400 transition-colors duration-500 group-hover:text-gold"
                 >
-                  <span className="font-medium">
-                    {item.action === "download" ? "Download" : "Request"}
-                  </span>
+                  <span className="font-medium">{copy.action}</span>
                   {/* Arrow SVG */}
                   <svg
                     width="18"
@@ -245,25 +303,13 @@ export default function Downloads() {
                     fill="none"
                     className="transition-transform duration-500 group-hover:translate-x-1"
                   >
-                    {item.action === "download" ? (
-                      /* Down arrow for downloads */
-                      <path
-                        d="M9 3v9m0 0l-3.5-3.5M9 12l3.5-3.5M4 15h10"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    ) : (
-                      /* Right arrow for requests */
-                      <path
-                        d="M3.5 9h11m0 0L10 4.5M14.5 9L10 13.5"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    )}
+                    <path
+                      d="M3.5 9h11m0 0L10 4.5M14.5 9L10 13.5"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </a>
               </div>
@@ -272,8 +318,7 @@ export default function Downloads() {
 
           {/* ── Footer note ── */}
           <p className="dl-footer-note mt-14 text-sm text-gray-600 leading-relaxed max-w-[560px] border-l border-gold/20 pl-5">
-            Some documents may be available upon request. Contact us for the
-            complete documentation package tailored to your project requirements.
+            {copy.footer}
           </p>
         </div>
       </div>
