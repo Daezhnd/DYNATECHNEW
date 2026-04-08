@@ -48,7 +48,6 @@ const locationCopyByLanguage = {
         text: "Located in Hermosillo's expanding southeast industrial corridor, adjacent to Ford's stamping and assembly plant and within the city's primary manufacturing zone. The park benefits from proximity to urban services, workforce availability and established industrial infrastructure.",
         metric: "SE Corridor",
         metricLabel: "Industrial positioning",
-        chips: ["Ford adjacency", "Urban services", "Workforce access"],
       },
       {
         num: "02",
@@ -57,7 +56,6 @@ const locationCopyByLanguage = {
         text: "Direct access to Federal Highway 15 and Blvd. Periférico connects Dynatech South to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.",
         metric: "4 Routes",
         metricLabel: "Major corridor links",
-        chips: ["Nogales", "Guaymas", "Federal 15"],
       },
       {
         num: "03",
@@ -66,7 +64,6 @@ const locationCopyByLanguage = {
         text: "Hermosillo sits at the center of Mexico's northwest manufacturing belt. From here, operators can reach Monterrey, Ciudad Juárez, Tijuana and the broader northern Mexico industrial ecosystem through established freight and distribution routes.",
         metric: "NW Belt",
         metricLabel: "Industrial market reach",
-        chips: ["Tijuana", "Juarez", "Monterrey"],
       },
       {
         num: "04",
@@ -75,7 +72,6 @@ const locationCopyByLanguage = {
         text: "280 km from the Nogales border crossing, one of the most active commercial ports between Mexico and the US. Pacific port access via Guaymas enables international cargo flows and cross-border trade route integration.",
         metric: "280 km",
         metricLabel: "To Nogales crossing",
-        chips: ["US border", "Pacific port", "Trade routes"],
       },
       {
         num: "05",
@@ -84,7 +80,6 @@ const locationCopyByLanguage = {
         text: "A growing city with competitive labor costs, established automotive and manufacturing sectors, expanding logistics capacity and a business-friendly environment. Hermosillo combines the operational advantages of northern Mexico with lower costs than border cities.",
         metric: "2nd City",
         metricLabel: "NW Mexico scale",
-        chips: ["Competitive labor", "Industrial base", "Lower costs"],
       },
     ],
     hero: {
@@ -173,7 +168,6 @@ const locationCopyByLanguage = {
         text: "Ubicado en el corredor industrial en expansión al sureste de Hermosillo, junto a la planta de estampado y ensamble de Ford y dentro de la principal zona manufacturera de la ciudad. El parque se beneficia de la cercanía a servicios urbanos, disponibilidad de talento e infraestructura industrial establecida.",
         metric: "Corredor SE",
         metricLabel: "Posición industrial",
-        chips: ["Vecindad con Ford", "Servicios urbanos", "Acceso a talento"],
       },
       {
         num: "02",
@@ -182,7 +176,6 @@ const locationCopyByLanguage = {
         text: "El acceso directo a la Carretera Federal 15 y al Blvd. Periférico conecta a Dynatech Sur con Nogales, Guaymas y las principales ciudades industriales del norte de México. La región cuenta con cuatro corredores carreteros de alta relevancia.",
         metric: "4 Rutas",
         metricLabel: "Enlaces carreteros",
-        chips: ["Nogales", "Guaymas", "Federal 15"],
       },
       {
         num: "03",
@@ -191,7 +184,6 @@ const locationCopyByLanguage = {
         text: "Hermosillo se ubica en el centro del cinturón manufacturero del noroeste del país. Desde aquí es posible atender Monterrey, Ciudad Juárez, Tijuana y el ecosistema industrial del norte mediante rutas consolidadas de carga y distribución.",
         metric: "Cinturón NW",
         metricLabel: "Alcance industrial",
-        chips: ["Tijuana", "Juárez", "Monterrey"],
       },
       {
         num: "04",
@@ -200,7 +192,6 @@ const locationCopyByLanguage = {
         text: "A 280 km del cruce fronterizo de Nogales, uno de los puntos comerciales más activos entre México y Estados Unidos. El acceso al Pacífico vía Guaymas habilita flujos internacionales de carga e integración con rutas de comercio exterior.",
         metric: "280 km",
         metricLabel: "A Nogales",
-        chips: ["Frontera EUA", "Puerto Pacífico", "Rutas comerciales"],
       },
       {
         num: "05",
@@ -209,7 +200,6 @@ const locationCopyByLanguage = {
         text: "Una ciudad en crecimiento con costos laborales competitivos, sectores automotriz y manufacturero consolidados, capacidad logística en expansión y un entorno favorable para hacer negocios. Hermosillo combina las ventajas operativas del norte con costos menores a los de ciudades fronterizas.",
         metric: "2a Ciudad",
         metricLabel: "Escala del noroeste",
-        chips: ["Talento competitivo", "Base industrial", "Menores costos"],
       },
     ],
     hero: {
@@ -283,7 +273,6 @@ const locationCopyByLanguage = {
       text: string;
       metric: string;
       metricLabel: string;
-      chips: string[];
     }[];
     hero: {
       eyebrow: string;
@@ -335,13 +324,9 @@ function CornerBrackets() {
   const borderColor = "rgba(201,168,76,0.12)";
   return (
     <>
-      {/* Top-left */}
       <span style={{ ...style, top: 0, left: 0, borderTop: `1px solid ${borderColor}`, borderLeft: `1px solid ${borderColor}` }} />
-      {/* Top-right */}
       <span style={{ ...style, top: 0, right: 0, borderTop: `1px solid ${borderColor}`, borderRight: `1px solid ${borderColor}` }} />
-      {/* Bottom-left */}
       <span style={{ ...style, bottom: 0, left: 0, borderBottom: `1px solid ${borderColor}`, borderLeft: `1px solid ${borderColor}` }} />
-      {/* Bottom-right */}
       <span style={{ ...style, bottom: 0, right: 0, borderBottom: `1px solid ${borderColor}`, borderRight: `1px solid ${borderColor}` }} />
     </>
   );
@@ -1103,7 +1088,6 @@ export default function Location() {
                   sizes="80vw"
                   priority={i === 0}
                 />
-                {/* Dark gradient overlay */}
                 <div
                   className="absolute inset-0"
                   style={{
@@ -1124,7 +1108,6 @@ export default function Location() {
               )}
 
               <div className={`hscroll-panel-inner relative w-full px-10 lg:px-16 max-w-[1120px] ${i === 0 ? "" : "opacity-0"}`}>
-                {/* Corner bracket marks */}
                 <CornerBrackets />
 
                 <div className="relative grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -1152,19 +1135,9 @@ export default function Location() {
                       <h4 className="font-serif text-[clamp(1.4rem,2.6vw,2.2rem)] text-cream leading-snug mb-5">
                         {item.heading}
                       </h4>
-                      <p className="text-sm lg:text-base text-gray-400 leading-relaxed mb-6">
+                      <p className="text-sm lg:text-base text-gray-400 leading-relaxed">
                         {item.text}
                       </p>
-                      <div className="flex flex-wrap gap-2">
-                        {item.chips.map((chip) => (
-                          <span
-                            key={chip}
-                            className="rounded-full border border-gold/15 bg-white/[0.02] px-3 py-1 text-[0.68rem] uppercase tracking-[0.18em] text-gray-300"
-                          >
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
 
