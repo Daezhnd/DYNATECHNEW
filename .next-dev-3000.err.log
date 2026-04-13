@@ -1,0 +1,64 @@
+⨯ ./components/sections/ProjectFilms.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from C:\Users\saeta\Documents\GitHub\dynatech-sur\components\sections\ProjectFilms.tsx
+    1: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+Import trace for requested module:
+./components/sections/ProjectFilms.tsx
+./app/page.tsx
+⨯ ./components/sections/ProjectFilms.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from C:\Users\saeta\Documents\GitHub\dynatech-sur\components\sections\ProjectFilms.tsx
+    1: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+Import trace for requested module:
+./components/sections/ProjectFilms.tsx
+./app/page.tsx
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ ./components/sections/Vision.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from C:\Users\saeta\Documents\GitHub\dynatech-sur\components\sections\Vision.tsx
+    1: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+Import trace for requested module:
+./components/sections/Vision.tsx
+./app/page.tsx
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⨯ ./components/sections/LogisticsConnectivity.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from C:\Users\saeta\Documents\GitHub\dynatech-sur\components\sections\LogisticsConnectivity.tsx
+    1: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+Import trace for requested module:
+./components/sections/LogisticsConnectivity.tsx
+./app/page.tsx
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⨯ ./components/sections/Contact.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from C:\Users\saeta\Documents\GitHub\dynatech-sur\components\sections\Contact.tsx
+    1: El sistema no puede encontrar el archivo especificado. (os error 2)
+
+Import trace for requested module:
+./components/sections/Contact.tsx
+./app/page.tsx
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+^C^C
