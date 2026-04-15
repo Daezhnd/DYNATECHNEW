@@ -1,0 +1,18 @@
+
+> dynatech-sur@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000 --webpack
+
+▲ Next.js 16.1.7 (webpack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+
+✓ Starting...
+✓ Ready in 2.2s
+ GET / 200 in 1711ms (compile: 1437ms, render: 274ms)
+ GET / 200 in 196ms (compile: 11ms, render: 185ms)
+ GET / 200 in 419ms (compile: 129ms, render: 291ms)
+ GET / 200 in 45ms (compile: 9ms, render: 36ms)
+ GET / 200 in 98ms (compile: 47ms, render: 51ms)
+ GET / 200 in 406ms (compile: 5ms, render: 401ms)
+ GET / 200 in 254ms (compile: 157ms, render: 97ms)
+ GET / 200 in 149ms (compile: 98ms, render: 51ms)

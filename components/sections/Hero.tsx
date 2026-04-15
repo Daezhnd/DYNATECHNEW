@@ -1,12 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import MuxPlayer from "@/components/ui/MuxPlayer";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getBrand } from "@/lib/brand";
-import { sectionDroneFrames } from "@/lib/droneFrames";
 import { getHeroStats } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -239,13 +238,14 @@ export default function Hero() {
       >
         <div ref={parallaxRef} className="hero-parallax absolute inset-0">
           <div ref={mediaRef} className="relative h-[120%] scale-[1.08]">
-            <Image
-              src={sectionDroneFrames.hero}
-              alt={`${brand.fullName} aerial view`}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
+            <MuxPlayer
+              playbackId="OPebmlm6gw7OYuoI7ui4Dn7pY7fBvCvoRPAJ02MBdQWM"
+              title={`${brand.fullName} Hero Video`}
+              videoId="dynatech-sur-hero"
+              autoplayMuted
+              loop
+              chromeless
+              className="pointer-events-none h-full w-full"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-dark-900/78 via-dark-900/24 to-dark-900/28" />
