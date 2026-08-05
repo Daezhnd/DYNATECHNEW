@@ -11,16 +11,20 @@ export default function ScrollProgress() {
 
   useEffect(() => {
     if (!barRef.current) return;
-    gsap.to(barRef.current, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.body,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.3,
-      },
+    const ctx = gsap.context(() => {
+      gsap.to(barRef.current, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.3,
+        },
+      });
     });
+
+    return () => ctx.revert();
   }, []);
 
   return (

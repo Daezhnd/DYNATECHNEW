@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ecosystemBrands } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
@@ -39,11 +40,15 @@ function BrandMark({
   return (
     <div className="flex h-16 items-center justify-center px-8 shrink-0">
       {"src" in brand ? (
-        <img
-          src={brand.src}
-          alt={brand.alt}
-          className="max-h-9 max-w-[180px] object-contain opacity-78 [filter:grayscale(1)_brightness(0)_invert(1)]"
-        />
+        <div className="relative h-9 w-[180px]">
+          <Image
+            src={brand.src}
+            alt={brand.alt}
+            fill
+            sizes="180px"
+            className="object-contain opacity-78 [filter:grayscale(1)_brightness(0)_invert(1)]"
+          />
+        </div>
       ) : (
         <span className="font-serif text-[clamp(1rem,1.5vw,1.35rem)] tracking-[.18em] text-cream/85 whitespace-nowrap">
           {brand.label}

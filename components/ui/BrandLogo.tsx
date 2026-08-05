@@ -19,6 +19,11 @@ export default function BrandLogo({
 }: BrandLogoProps) {
   const { language } = useLanguage();
   const brand = getBrand(language);
+  const defaultSizeClass = iconClassName
+    ? ""
+    : compact
+      ? "w-[6rem]"
+      : "w-[7.5rem]";
 
   return (
     <span className={`inline-flex ${className}`}>
@@ -29,7 +34,7 @@ export default function BrandLogo({
         height={535}
         priority={compact}
         sizes={compact ? "144px" : "176px"}
-        className={`h-auto ${compact ? "w-[6rem]" : "w-[7.5rem]"} ${iconClassName} ${wordmarkClassName}`}
+        className={`h-auto ${defaultSizeClass} ${iconClassName} ${wordmarkClassName}`}
       />
     </span>
   );

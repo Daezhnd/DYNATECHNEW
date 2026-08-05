@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -18,6 +19,7 @@ const featureImages = intermodalFeatureDroneFrames;
 const copyByLanguage = {
   en: {
     eyebrow: "Intermodal Advantage",
+    imageAlt: "Intermodal logistics",
     titleLead: "Intermodal Railroad",
     titleAccent: "Connectivity",
     body:
@@ -31,8 +33,9 @@ const copyByLanguage = {
   },
   es: {
     eyebrow: "Ventaja intermodal",
-    titleLead: "Intermodal Railroad",
-    titleAccent: "Connectivity",
+    imageAlt: "Logística intermodal",
+    titleLead: "Conectividad ferroviaria",
+    titleAccent: "intermodal",
     body:
       "Dynatech Sur se beneficia de la cercanía a una estación ferroviaria intermodal ubicada aproximadamente a 1 kilómetro del parque, agregando valor estratégico para empresas que requieren movimiento multimodal de carga y eficiencia logística.",
     distanceLabel: "Distancia a la estación",
@@ -46,6 +49,7 @@ const copyByLanguage = {
   Language,
   {
     eyebrow: string;
+    imageAlt: string;
     titleLead: string;
     titleAccent: string;
     body: string;
@@ -72,22 +76,12 @@ export default function IntermodalAdvantage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      /* --- Pin the section --- */
-      ScrollTrigger.create({
-        trigger: pinRef.current,
-        start: "top top",
-        end: "+=120%",
-        pin: true,
-        pinSpacing: true,
-        invalidateOnRefresh: true,
-      });
-
       /* --- Parallax background --- */
       gsap.to(bgRef.current, {
         y: -90,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -99,7 +93,7 @@ export default function IntermodalAdvantage() {
         y: -60,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -111,7 +105,7 @@ export default function IntermodalAdvantage() {
         y: -30,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -122,7 +116,7 @@ export default function IntermodalAdvantage() {
       if (kmRef.current) {
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: pinRef.current,
+            trigger: sectionRef.current,
             start: "top 60%",
             once: true,
           },
@@ -178,7 +172,7 @@ export default function IntermodalAdvantage() {
     <section
       id="intermodal"
       ref={sectionRef}
-      className="relative section-shell section-fade-top section-fade-bottom vignette"
+      className="relative isolate overflow-hidden bg-dark-900 section-shell section-fade-top section-fade-bottom vignette"
       style={
         { "--fade-from": "#080b10", "--fade-to": "#080b10" } as React.CSSProperties
       }
@@ -202,16 +196,20 @@ export default function IntermodalAdvantage() {
       {/* Pinned viewport */}
       <div
         ref={pinRef}
-        className="min-h-screen flex flex-col justify-center px-6 lg:px-[7vw] relative overflow-hidden"
+        className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-dark-900 px-6 py-[clamp(110px,12vw,170px)] lg:px-[7vw]"
       >
         {/* Parallax background image + overlay */}
         <div className="absolute inset-0 overflow-hidden">
-          <img
-            ref={bgRef}
-            src={sectionDroneFrames.intermodal}
-            alt="Intermodal logistics"
-            className="w-full h-[120%] object-cover opacity-20 will-change-transform"
-          />
+          <div className="relative h-[120%] w-full">
+            <Image
+              ref={bgRef}
+              src={sectionDroneFrames.intermodal}
+              alt={copy.imageAlt}
+              fill
+              sizes="100vw"
+              className="object-cover opacity-20 will-change-transform"
+            />
+          </div>
           <div className="absolute inset-0 bg-dark-900/85" />
         </div>
 
@@ -253,7 +251,7 @@ export default function IntermodalAdvantage() {
               ))}
             </svg>
             {/* LEFT — Distance counter */}
-            <div ref={kmRef} className="opacity-0">
+            <div ref={kmRef}>
               {/* Decorative gauge arc behind counter */}
               <div className="relative">
                 <svg
@@ -288,10 +286,10 @@ export default function IntermodalAdvantage() {
                   {/* Tick marks around the arc */}
                   {[...Array(12)].map((_, i) => {
                     const angle = (i * 30 - 90) * (Math.PI / 180);
-                    const x1 = 150 + 140 * Math.cos(angle);
-                    const y1 = 150 + 140 * Math.sin(angle);
-                    const x2 = 150 + 146 * Math.cos(angle);
-                    const y2 = 150 + 146 * Math.sin(angle);
+                    const x1 = (150 + 140 * Math.cos(angle)).toFixed(4);
+                    const y1 = (150 + 140 * Math.sin(angle)).toFixed(4);
+                    const x2 = (150 + 146 * Math.cos(angle)).toFixed(4);
+                    const y2 = (150 + 146 * Math.sin(angle)).toFixed(4);
                     return (
                       <line
                         key={i}
@@ -312,7 +310,7 @@ export default function IntermodalAdvantage() {
                   ref={counterRef}
                   className="font-serif text-[clamp(4.5rem,10vw,8rem)] text-gold leading-none tracking-tight"
                 >
-                  ~0.0
+                  ~1.0
                 </span>
                 <span className="text-[clamp(1.5rem,3vw,2.5rem)] font-serif text-cream/60 uppercase tracking-[.15em]">
                   km
@@ -323,7 +321,7 @@ export default function IntermodalAdvantage() {
                 {copy.body}
               </p>
               <div className="mb-8 max-w-[420px] border-t border-white/[0.08] pt-5">
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <p className="text-[0.62rem] uppercase tracking-[0.24em] text-gold/70 mb-2">
                       {copy.distanceLabel}
@@ -332,7 +330,7 @@ export default function IntermodalAdvantage() {
                       {copy.distanceBody}
                     </p>
                   </div>
-                  <div className="border-l border-white/[0.06] pl-5">
+                  <div className="border-t border-white/[0.06] pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
                     <p className="text-[0.62rem] uppercase tracking-[0.24em] text-gold/70 mb-2">
                       {copy.areaLabel}
                     </p>
@@ -356,10 +354,12 @@ export default function IntermodalAdvantage() {
                 >
                   <div className="absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent" />
                   <div className="absolute inset-y-2 right-0 w-[32%] overflow-hidden pointer-events-none">
-                    <img
+                    <Image
                       src={featureImages[i]}
                       alt=""
-                      className="h-full w-full object-cover opacity-[0.14] transition-transform duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 640px) 16vw, 32vw"
+                      className="object-cover opacity-[0.14] transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-l from-dark-900/15 via-dark-900/50 to-dark-900" />
                   </div>

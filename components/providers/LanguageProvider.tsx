@@ -5,6 +5,7 @@ import {
   startTransition,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -21,16 +22,38 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window === "undefined") return defaultLanguage;
-
-    const storedLanguage = window.localStorage.getItem(STORAGE_KEY);
-    return isLanguage(storedLanguage) ? storedLanguage : defaultLanguage;
-  });
+  const [language, setLanguageState] = useState<Language>(defaultLanguage);
+  const hasMountedRef = useRef(false);
+  const pendingHashAnchorRef = useRef<string | null>(null);
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      let storedLanguage: string | null = null;
+      try {
+        storedLanguage = window.localStorage.getItem(STORAGE_KEY);
+      } catch {
+        // Continue with the default language when storage is blocked.
+      }
+      const resolvedLanguage = isLanguage(storedLanguage)
+        ? storedLanguage
+        : defaultLanguage;
+
+      document.documentElement.lang = resolvedLanguage;
+      if (resolvedLanguage !== defaultLanguage) {
+        startTransition(() => {
+          setLanguageState(resolvedLanguage);
+        });
+      }
+      return;
+    }
+
     document.documentElement.lang = language;
-    window.localStorage.setItem(STORAGE_KEY, language);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Language switching remains functional for the current page session.
+    }
 
     let refreshFrame = 0;
     let settleFrame = 0;
@@ -38,6 +61,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     refreshFrame = window.requestAnimationFrame(() => {
       settleFrame = window.requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+
+        const anchorId = pendingHashAnchorRef.current;
+        pendingHashAnchorRef.current = null;
+
+        if (!anchorId) return;
+
+        const target = document.getElementById(anchorId);
+        if (!target) return;
+
+        const scrollMargin = Number.parseFloat(
+          window.getComputedStyle(target).scrollMarginTop
+        );
+        const desiredTop = Number.isFinite(scrollMargin) ? scrollMargin : 0;
+        const drift = target.getBoundingClientRect().top - desiredTop;
+
+        if (Math.abs(drift) > 1) {
+          window.scrollBy({ top: drift, behavior: "auto" });
+        }
       });
     });
 
@@ -50,6 +91,25 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value: LanguageContextValue = {
     language,
     setLanguage(nextLanguage) {
+      const hash = window.location.hash.slice(1);
+      const anchorId = hash ? decodeURIComponent(hash) : "";
+      const target = anchorId ? document.getElementById(anchorId) : null;
+
+      if (target) {
+        const scrollMargin = Number.parseFloat(
+          window.getComputedStyle(target).scrollMarginTop
+        );
+        const desiredTop = Number.isFinite(scrollMargin) ? scrollMargin : 0;
+        const distanceFromAnchor = Math.abs(
+          target.getBoundingClientRect().top - desiredTop
+        );
+
+        pendingHashAnchorRef.current =
+          distanceFromAnchor <= 160 ? anchorId : null;
+      } else {
+        pendingHashAnchorRef.current = null;
+      }
+
       startTransition(() => {
         setLanguageState(nextLanguage);
       });

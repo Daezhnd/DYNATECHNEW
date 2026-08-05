@@ -14,10 +14,10 @@ const copyByLanguage = {
     titleLead: "Documentation",
     titleAccent: "available on request",
     body:
-      "We can share the brochure, master plan, technical sheet, available land map and investment presentation directly according to your project profile.",
+      "A concise documentation package is available according to your project profile: master plan, available land map and a technical and infrastructure summary.",
     action: "Request Document",
     footer:
-      "The documentation package is shared through direct contact so your team receives the latest version for its industrial or logistics requirement.",
+      "Documents are shared through direct contact so your team receives the latest confirmed version for its industrial or logistics requirement.",
     outlineWord: "RESOURCES",
   },
   es: {
@@ -25,10 +25,10 @@ const copyByLanguage = {
     titleLead: "Documentación",
     titleAccent: "disponible bajo solicitud",
     body:
-      "Podemos compartir brochure, plan maestro, ficha técnica, mapa de tierra disponible y presentación de inversión de acuerdo con el perfil de tu proyecto.",
+      "Ofrecemos un paquete documental sencillo según el perfil del proyecto: plan maestro, mapa de tierra disponible y resumen técnico y de infraestructura.",
     action: "Solicitar documento",
     footer:
-      "La documentación se comparte vía contacto directo para enviar la versión vigente según el requerimiento industrial o logístico.",
+      "Los documentos se comparten vía contacto directo para enviar la versión vigente y confirmada según el requerimiento industrial o logístico.",
     outlineWord: "DOCUMENTOS",
   },
 } as const satisfies Record<
@@ -48,55 +48,35 @@ const downloadsByLanguage = {
   en: [
     {
       num: "01",
-      title: "Brochure",
-      description: "General overview of Dynatech Sur, its positioning, infrastructure and competitive advantages.",
+      title: "Master Plan",
+      description: "Clear overview of the development, including its industrial, intermodal, residential and service components.",
     },
     {
       num: "02",
-      title: "Master Plan",
-      description: "Broader development layout with industrial, intermodal, residential and service components.",
+      title: "Available Land Map",
+      description: "Current lot references to evaluate land configuration, availability and project fit.",
     },
     {
       num: "03",
-      title: "Technical Sheet",
-      description: "Key utility, infrastructure and operational information for industrial and logistics prospects.",
-    },
-    {
-      num: "04",
-      title: "Available Land Map",
-      description: "Current land references to evaluate lot configuration and project fit.",
-    },
-    {
-      num: "05",
-      title: "Investment Presentation",
-      description: "Strategic presentation for expansion, industrial positioning and logistics potential.",
+      title: "Technical & Infrastructure Summary",
+      description: "Confirmed site data covering utilities, power capacity, water and sewer, natural gas, dual-redundant fiber, roads and operational connectivity.",
     },
   ],
   es: [
     {
       num: "01",
-      title: "Brochure",
-      description: "Resumen general de Dynatech Sur, su posicionamiento, infraestructura y ventajas competitivas.",
+      title: "Plan Maestro",
+      description: "Vista clara del desarrollo y sus componentes industriales, intermodales, residenciales y de servicios.",
     },
     {
       num: "02",
-      title: "Plan Maestro",
-      description: "Vista integral del desarrollo con componentes industriales, intermodales, residenciales y de servicios.",
+      title: "Mapa de Tierra Disponible",
+      description: "Referencias vigentes para evaluar configuración de lotes, disponibilidad y ajuste al proyecto.",
     },
     {
       num: "03",
-      title: "Ficha Técnica",
-      description: "Información clave de servicios, infraestructura y operación para prospectos industriales y logísticos.",
-    },
-    {
-      num: "04",
-      title: "Mapa de Tierra Disponible",
-      description: "Referencias actuales de lotes para evaluar configuración de tierra y ajuste al proyecto.",
-    },
-    {
-      num: "05",
-      title: "Presentación de Inversión",
-      description: "Presentación estratégica para expansión, posicionamiento industrial y potencial logístico.",
+      title: "Resumen Técnico y de Infraestructura",
+      description: "Datos confirmados del sitio: servicios, capacidad eléctrica, agua y drenaje, gas natural, fibra con doble redundancia, vialidades y conectividad operativa.",
     },
   ],
 } as const satisfies Record<
@@ -117,7 +97,7 @@ export default function Downloads() {
         y: -80,
         ease: "none",
         scrollTrigger: {
-          trigger: "#downloads",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -128,7 +108,7 @@ export default function Downloads() {
         y: -44,
         ease: "none",
         scrollTrigger: {
-          trigger: "#downloads",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -139,7 +119,7 @@ export default function Downloads() {
         y: -24,
         ease: "none",
         scrollTrigger: {
-          trigger: "#downloads",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -284,7 +264,7 @@ export default function Downloads() {
                   <h3 className="font-serif text-lg md:text-[1.3rem] text-cream leading-snug mb-1.5 transition-colors duration-500 group-hover:text-gold">
                     {item.title}
                   </h3>
-                  <p className="text-sm md:text-[0.9rem] leading-relaxed text-gray-500 max-w-[540px]">
+                  <p className="text-sm md:text-[0.9rem] leading-relaxed text-gray-300 max-w-[620px]">
                     {item.description}
                   </p>
                 </div>
@@ -292,7 +272,8 @@ export default function Downloads() {
                 {/* Action link */}
                 <a
                   href="#contact"
-                  className="shrink-0 inline-flex items-center gap-2.5 text-sm tracking-wide uppercase text-gray-400 transition-colors duration-500 group-hover:text-gold"
+                  aria-label={`${copy.action}: ${item.title}`}
+                  className="inline-flex min-h-11 shrink-0 items-center gap-2.5 text-sm uppercase tracking-wide text-gray-400 transition-colors duration-500 group-hover:text-gold"
                 >
                   <span className="font-medium">{copy.action}</span>
                   {/* Arrow SVG */}
@@ -317,7 +298,7 @@ export default function Downloads() {
           </div>
 
           {/* ── Footer note ── */}
-          <p className="dl-footer-note mt-14 text-sm text-gray-600 leading-relaxed max-w-[560px] border-l border-gold/20 pl-5">
+          <p className="dl-footer-note mt-14 text-sm text-gray-400 leading-relaxed max-w-[620px] border-l border-gold/20 pl-5">
             {copy.footer}
           </p>
         </div>

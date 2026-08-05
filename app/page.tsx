@@ -1,5 +1,4 @@
 import ScrollProgress          from "@/components/ui/ScrollProgress";
-import Preloader               from "@/components/ui/Preloader";
 import Header                  from "@/components/ui/Header";
 import Footer                  from "@/components/ui/Footer";
 import CustomCursor            from "@/components/ui/CustomCursor";
@@ -23,7 +22,6 @@ import Contact                 from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
-      <Preloader />
       <ScrollProgress />
       <Header />
       <CustomCursor />

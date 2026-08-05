@@ -32,7 +32,6 @@ const copyByLanguage = {
     contactLines: [
       "Hermosillo, Sonora, MX",
       "Industrial inquiries by appointment",
-      "General contact details pending approval",
     ],
   },
   es: {
@@ -56,7 +55,6 @@ const copyByLanguage = {
     contactLines: [
       "Hermosillo, Sonora, MX",
       "Atención a proyectos industriales con cita previa",
-      "Datos generales de contacto pendientes de aprobación",
     ],
   },
 } as const satisfies Record<
@@ -127,7 +125,7 @@ export default function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs text-gray-400 transition-colors hover:text-gold"
+                className="inline-flex min-h-11 items-center text-xs text-gray-400 transition-colors hover:text-gold lg:min-h-0"
               >
                 {link.label}
               </a>
@@ -142,7 +140,7 @@ export default function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs text-gray-400 transition-colors hover:text-gold"
+                className="inline-flex min-h-11 items-center text-xs text-gray-400 transition-colors hover:text-gold lg:min-h-0"
               >
                 {link.label}
               </a>
@@ -161,24 +159,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/[.06] py-6">
+        <div className="flex items-center border-t border-white/[.06] py-6">
           <small className="text-[.7rem] text-gray-500">&copy; 2026 {brand.fullName}</small>
-          <div className="flex gap-4">
-            <a
-              href="#"
-              className="text-sm text-gray-400 transition-colors hover:text-gold"
-              aria-label="LinkedIn"
-            >
-              <i className="fa-brands fa-linkedin-in" />
-            </a>
-            <a
-              href="#"
-              className="text-sm text-gray-400 transition-colors hover:text-gold"
-              aria-label="Facebook"
-            >
-              <i className="fa-brands fa-facebook-f" />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

@@ -10,8 +10,8 @@
   --color-gold-light: #dfc06e;
   --color-gold-dark:  #a6872e;
   --color-cream:    #f4f0ea;
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans:  "DM Sans", system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans:  var(--font-dm-sans), system-ui, sans-serif;
 }
 
 /* ── BASE ── */
@@ -26,8 +26,12 @@ body {
   color: #aeb6c2;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
+
+/* Keep secondary copy legible over the site's near-black surfaces. */
+.site-canvas .text-gray-500 { color: #a1aab7; }
+.site-canvas .text-gray-600 { color: #929dab; }
 
 ::selection {
   background: rgba(201,168,76,.22);
@@ -77,6 +81,7 @@ body {
   position: relative;
   z-index: 1;
 }
+.site-canvas section[id] { scroll-margin-top: 5rem; }
 
 /* ── SECTION TRANSITIONS ── */
 .section-fade-top::before {
@@ -304,15 +309,18 @@ body {
   border-radius: 3px !important;
   padding: 14px 18px !important;
   color: #f4f0ea !important;
-  font-family: "DM Sans", sans-serif !important;
+  font-family: var(--font-dm-sans), sans-serif !important;
   font-size: .8rem !important;
   box-shadow: 0 12px 40px rgba(0,0,0,.7) !important;
   min-width: 190px;
 }
 .maplibregl-popup-tip { border-top-color: #0e1219 !important; }
 .maplibregl-popup-close-button { color: #c9a84c !important; font-size: 1.1rem !important; right: 6px !important; top: 4px !important; }
-.maplibregl-ctrl-attrib,
-.maplibregl-ctrl-logo { display: none !important; }
+.maplibregl-ctrl-attrib {
+  background: rgba(12,17,24,.82) !important;
+  color: #aeb6c2 !important;
+}
+.maplibregl-ctrl-attrib a { color: #dfc06e !important; }
 .maplibregl-ctrl-group {
   background: #0e1219 !important;
   border: 1px solid rgba(255,255,255,.08) !important;
@@ -324,6 +332,154 @@ body {
   border: none !important;
 }
 .maplibregl-ctrl-group button:hover { background: rgba(201,168,76,.1) !important; }
+.map-marker-button:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid #f4f0ea;
+  outline-offset: 5px;
+}
+
+@media (max-width: 767px) {
+  .maplibregl-ctrl-group button {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .site-canvas [style*="opacity: 0"],
+  .site-canvas [style*="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .site-canvas .will-change-transform,
+  .hero-parallax,
+  .vision-bg,
+  .invest-growth-text,
+  .invest-orb-layer,
+  .invest-near-layer,
+  .dl-outline-text,
+  .dl-orb-layer,
+  .dl-near-layer {
+    transform: none !important;
+  }
+
+  /* The static hero poster remains visible without autoplaying background video. */
+  .hero-mux {
+    display: none !important;
+  }
+}
+
+/* ── ISOLATED HORIZONTAL STORY RAILS ── */
+.horizontal-rail {
+  position: relative;
+}
+
+.horizontal-rail-track {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.5rem;
+  margin-inline: auto;
+  max-width: 1400px;
+  padding: clamp(100px, 12vw, 170px) 1.5rem;
+}
+
+.horizontal-rail-progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .horizontal-rail-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-viewport {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    align-items: center;
+    gap: clamp(1.5rem, 2.5vw, 2.75rem);
+    margin: 0;
+    padding: clamp(88px, 10vh, 120px) 7vw clamp(100px, 12vh, 140px);
+    will-change: transform;
+  }
+
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-panel {
+    width: clamp(360px, 34vw, 510px);
+    flex: 0 0 auto;
+  }
+
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-intro {
+    width: clamp(390px, 38vw, 590px);
+    padding-right: clamp(1rem, 2vw, 2.5rem);
+  }
+
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-progress {
+    position: absolute;
+    right: 7vw;
+    bottom: clamp(24px, 4vh, 42px);
+    left: 7vw;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    pointer-events: none;
+  }
+
+  .horizontal-rail-hint {
+    flex: 0 0 auto;
+    color: rgba(201, 168, 76, .8);
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+
+  .horizontal-rail-line {
+    position: relative;
+    height: 1px;
+    flex: 1;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .12);
+  }
+
+  .horizontal-rail-line-fill {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, rgba(201,168,76,.35), #c9a84c);
+    will-change: transform;
+  }
+}
+
+@media (min-width: 1280px) {
+  .horizontal-rail[data-horizontal-enabled="false"] .horizontal-rail-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: 7vw;
+  }
+}
 
 /* ── MUX PLAYER ── */
 .hero-mux,
@@ -339,6 +495,8 @@ body {
   --controls-backdrop-color: transparent;
 }
 .mux-shell {
+  --media-object-fit: cover;
+  --poster-object-fit: cover;
   --controls-backdrop-color: linear-gradient(to top, rgba(8,11,16,.88), rgba(8,11,16,0));
   --seek-live-button: none;
   --live-button: none;

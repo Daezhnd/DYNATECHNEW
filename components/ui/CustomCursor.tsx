@@ -9,7 +9,11 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.innerWidth <= 768 || "ontouchstart" in window) return;
+    if (
+      window.innerWidth <= 768 ||
+      "ontouchstart" in window ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
 
     const dot  = dotRef.current!;
     const ring = ringRef.current!;
@@ -25,11 +29,12 @@ export default function CustomCursor() {
     };
     window.addEventListener("mousemove", onMove);
 
-    const tickerId = gsap.ticker.add(() => {
+    const updateRing = () => {
       dx += (mx - dx) * 0.12;
       dy += (my - dy) * 0.12;
       gsap.set(ring, { x: dx - 20, y: dy - 20 });
-    });
+    };
+    gsap.ticker.add(updateRing);
 
     const hoverEls = "a, button, input, textarea, select, .lot-card, .magnetic";
     const enterCb = () => ring.classList.add("hovering");
@@ -41,7 +46,7 @@ export default function CustomCursor() {
 
     return () => {
       window.removeEventListener("mousemove", onMove);
-      gsap.ticker.remove(tickerId as unknown as gsap.TickerCallback);
+      gsap.ticker.remove(updateRing);
       document.querySelectorAll(hoverEls).forEach((el) => {
         el.removeEventListener("mouseenter", enterCb);
         el.removeEventListener("mouseleave", leaveCb);

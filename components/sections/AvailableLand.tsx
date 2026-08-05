@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import HorizontalRail from "@/components/ui/HorizontalRail";
 import { getAvailableLots } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -45,7 +47,6 @@ const copyByLanguage = {
 
 export default function AvailableLand() {
   const sectionRef = useRef<HTMLElement>(null);
-  const horizontalRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const { language } = useLanguage();
   const availableLots = getAvailableLots(language);
@@ -57,53 +58,33 @@ export default function AvailableLand() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const media = gsap.matchMedia();
-
-      media.add("(min-width: 1025px)", () => {
-        const landSection = sectionRef.current;
-        const landHorizontal = horizontalRef.current;
-        if (!landSection || !landHorizontal) return;
-
-        gsap.to(landHorizontal, {
-          x: () => -(landHorizontal.scrollWidth - window.innerWidth),
-          ease: "none",
+      gsap.fromTo(
+        ".lot-card",
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.12,
+          duration: 0.9,
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: landSection,
-            start: "top top",
-            end: () => `+=${landHorizontal.scrollWidth - window.innerWidth}`,
-            scrub: 1,
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
+            trigger: sectionRef.current,
+            start: "top 72%",
+            once: true,
           },
-        });
-      });
-
-      media.add("(max-width: 1024px)", () => {
-        gsap.fromTo(
-          ".lot-card",
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.15,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 70%",
-            },
-          }
-        );
-      });
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
   }, [language]);
 
   useEffect(() => {
-    if (typeof window === "undefined" || window.innerWidth <= 1024) return;
+    if (
+      typeof window === "undefined" ||
+      window.innerWidth <= 1024 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
 
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
     const handlers: { card: HTMLDivElement; move: (event: MouseEvent) => void; leave: () => void }[] = [];
@@ -152,119 +133,62 @@ export default function AvailableLand() {
     <section
       id="land"
       ref={sectionRef}
-      className="section-shell section-fade-top section-fade-bottom relative overflow-hidden bg-dark-800"
+      className="section-shell section-fade-top section-fade-bottom relative overflow-clip bg-dark-800"
       style={{ "--fade-from": "#0e1219", "--fade-to": "#0e1219" } as React.CSSProperties}
     >
       <div className="orb orb-gold left-[-8%] top-[30%] h-[500px] w-[500px] opacity-30" />
       <div className="orb orb-blue right-[-5%] top-[20%] h-[400px] w-[400px] opacity-25" />
 
-      <div ref={horizontalRef} className="land-horizontal hidden flex-row flex-nowrap lg:flex">
-        <div className="flex h-screen w-screen flex-shrink-0 items-center px-6 lg:px-[7vw]">
-          <div className="max-w-[560px]">
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="mb-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] text-cream">
-              {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>
-            </h2>
-            <p className="mb-10 text-base leading-relaxed text-gray-300">{copy.body}</p>
-            <div className="flex items-center gap-3 text-sm tracking-wide text-gray-400">
-              <span>{copy.scrollHint}</span>
-              <svg
-                className="h-5 w-5 animate-pulse"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        {availableLots.map((lot, index) => (
-          <div
-            key={`${lot.area}-${index}`}
-            className="flex h-screen w-[85vw] flex-shrink-0 items-center px-4 lg:w-[40vw]"
-          >
-            <div
-              ref={(element) => setCardRef(element, index)}
-              className="lot-card group relative w-full overflow-hidden bg-dark-900"
-              style={{ willChange: "transform" }}
-            >
-              {lot.featured && (
-                <div className="absolute top-4 right-[-32px] z-10 rotate-45 bg-gold px-10 py-1 text-[.65rem] font-bold uppercase tracking-wider text-dark-900">
-                  {copy.featuredRibbon}
-                </div>
-              )}
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={lot.img}
-                  alt={lot.area}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">
-                  {lot.tag}
-                </span>
-                <h3 className="my-2 font-serif text-3xl text-cream">{lot.area}</h3>
-                <p className="mb-5 text-sm leading-relaxed text-gray-500">{lot.sub}</p>
-                <a
-                  href="#contact"
-                  className="text-sm font-semibold tracking-wide text-gold transition-colors hover:text-gold-light"
-                >
-                  {copy.requestInfo} &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="px-6 py-[clamp(100px,14vw,180px)] lg:hidden">
-        <div className="mb-16 max-w-[560px]">
+      <HorizontalRail
+        label={`${copy.titleLead} ${copy.titleAccent}`}
+        hint={copy.scrollHint}
+        trackClassName="land-horizontal-track"
+      >
+        <div className="horizontal-rail-panel horizontal-rail-intro relative z-10 self-center md:col-span-2 xl:col-span-1">
           <p className="eyebrow">{copy.eyebrow}</p>
-          <h2 className="mb-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] text-cream">
+          <h2 className="mb-6 font-serif text-[clamp(2.5rem,5vw,4.8rem)] leading-[1.03] text-cream">
             {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>
           </h2>
           <p className="text-base leading-relaxed text-gray-300">{copy.body}</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {availableLots.map((lot, index) => (
-            <div
-              key={`${lot.area}-mobile-${index}`}
-              className="lot-card group relative overflow-hidden bg-dark-900 opacity-0"
-            >
-              {lot.featured && (
-                <div className="absolute top-4 right-[-32px] z-10 rotate-45 bg-gold px-10 py-1 text-[.65rem] font-bold uppercase tracking-wider text-dark-900">
-                  {copy.featuredRibbon}
-                </div>
-              )}
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={lot.img}
-                  alt={lot.area}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+        {availableLots.map((lot, index) => (
+          <div
+            key={`${lot.area}-mobile-${index}`}
+            ref={(element) => setCardRef(element, index)}
+            className="lot-card horizontal-rail-panel group relative z-10 self-center"
+          >
+            {lot.featured && (
+              <div className="absolute left-4 top-4 z-10 bg-gold px-3 py-2 text-[.62rem] font-bold uppercase tracking-[.16em] text-dark-900">
+                {copy.featuredRibbon}
               </div>
-              <div className="p-6">
-                <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">
-                  {lot.tag}
-                </span>
-                <h3 className="my-2 font-serif text-3xl text-cream">{lot.area}</h3>
-                <p className="mb-5 text-sm leading-relaxed text-gray-500">{lot.sub}</p>
-                <a
-                  href="#contact"
-                  className="text-sm font-semibold tracking-wide text-gold transition-colors hover:text-gold-light"
-                >
-                  {copy.requestInfo} &rarr;
-                </a>
-              </div>
+            )}
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image
+                src={lot.img}
+                alt={lot.area}
+                fill
+                sizes="(min-width: 1280px) 34vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
             </div>
-          ))}
-        </div>
-      </div>
+            <div className="mt-6 border-t border-white/[.12] pt-5">
+              <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">
+                {lot.tag}
+              </span>
+              <h3 className="my-2 font-serif text-3xl text-cream">{lot.area}</h3>
+              <p className="mb-5 text-sm leading-relaxed text-gray-500">{lot.sub}</p>
+              <a
+                href="#contact"
+                aria-label={`${copy.requestInfo}: ${lot.area}`}
+                className="inline-flex min-h-11 items-center text-sm font-semibold tracking-wide text-gold transition-colors hover:text-gold-light"
+              >
+                {copy.requestInfo} &rarr;
+              </a>
+            </div>
+          </div>
+        ))}
+      </HorizontalRail>
     </section>
   );
 }

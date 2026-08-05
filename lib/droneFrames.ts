@@ -78,4 +78,5 @@ export const visionCardDroneFrames = {
   "03": droneFrames.frame0676,
   "04": droneFrames.frame0680,
   "05": droneFrames.frame0727,
+  "06": droneFrames.frame0812,
 } as const;

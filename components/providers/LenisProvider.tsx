@@ -1,73 +1,118 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
-import Lenis from "lenis";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* All pinned ScrollTriggers should recalculate on refresh */
+/* Scroll-driven reveals should recalculate after responsive layout changes. */
 ScrollTrigger.defaults({ invalidateOnRefresh: true });
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
-  /* Smooth anchor click handler — delegated so it works for dynamically rendered links */
-  const handleAnchorClick = useCallback((e: MouseEvent) => {
-    const anchor = (e.target as HTMLElement).closest('a[href^="#"]');
-    if (!anchor) return;
-    const href = anchor.getAttribute("href");
-    if (!href || href === "#") return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
-    lenisRef.current?.scrollTo(target as HTMLElement, { offset: -80 });
-  }, []);
-
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
+    let anchorCorrectionTimer = 0;
+    let anchorCancelController: AbortController | null = null;
+    let disposed = false;
 
-    // Critical: Sync Lenis with GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
+    const cancelAnchorCorrection = () => {
+      window.clearTimeout(anchorCorrectionTimer);
+      anchorCancelController?.abort();
+      anchorCancelController = null;
+    };
 
-    // Delegated anchor click handler
+    /* Delegated so dynamically rendered links share one stable anchor behavior. */
+    const handleAnchorClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+        'a[href^="#"]'
+      );
+      const hash = anchor?.hash;
+      if (!anchor || !hash || hash === "#") return;
+
+      let targetId: string;
+      try {
+        targetId = decodeURIComponent(hash.slice(1));
+      } catch {
+        return;
+      }
+
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      event.preventDefault();
+      cancelAnchorCorrection();
+
+      if (window.location.hash !== hash) {
+        window.history.pushState(null, "", hash);
+      }
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+
+      /*
+       * Fonts and responsive media can settle while a long smooth scroll is in
+       * flight. Correct only the resulting drift, and cancel if the user takes
+       * over scrolling so the page never pulls them back unexpectedly.
+       */
+      anchorCancelController = new AbortController();
+      const cancelOptions = {
+        once: true,
+        passive: true,
+        signal: anchorCancelController.signal,
+      } as const;
+      window.addEventListener("wheel", cancelAnchorCorrection, cancelOptions);
+      window.addEventListener("touchstart", cancelAnchorCorrection, cancelOptions);
+      window.addEventListener("pointerdown", cancelAnchorCorrection, cancelOptions);
+
+      anchorCorrectionTimer = window.setTimeout(() => {
+        anchorCancelController?.abort();
+        anchorCancelController = null;
+        if (window.location.hash !== hash) return;
+
+        const scrollMargin = Number.parseFloat(
+          window.getComputedStyle(target).scrollMarginTop
+        ) || 0;
+        const drift = target.getBoundingClientRect().top - scrollMargin;
+        if (Math.abs(drift) > 2) {
+          window.scrollBy({ top: drift, behavior: "auto" });
+        }
+      }, reduceMotion ? 0 : 1000);
+    };
+
     document.addEventListener("click", handleAnchorClick);
 
-    /*
-     * CRITICAL: After all child component effects have created their ScrollTriggers,
-     * sort them by DOM position and recalculate pin spacers.
-     *
-     * We use a 200ms timeout to ensure all React effects + layout is settled,
-     * then a second refresh after the preloader finishes (~3s) since
-     * the preloader can affect when images load and layout stabilizes.
-     */
-    const t1 = setTimeout(() => {
+    const refreshScrollTriggers = () => {
+      if (disposed) return;
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
-    }, 200);
+    };
 
-    // Second refresh after preloader animation completes (~2.7s total)
-    const t2 = setTimeout(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }, 3200);
+    let innerFrame = 0;
+    const outerFrame = window.requestAnimationFrame(() => {
+      innerFrame = window.requestAnimationFrame(refreshScrollTriggers);
+    });
+
+    if (document.readyState === "complete") {
+      refreshScrollTriggers();
+    } else {
+      window.addEventListener("load", refreshScrollTriggers, { once: true });
+    }
+    void document.fonts.ready.then(refreshScrollTriggers);
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      disposed = true;
+      cancelAnchorCorrection();
+      window.cancelAnimationFrame(outerFrame);
+      window.cancelAnimationFrame(innerFrame);
+      window.removeEventListener("load", refreshScrollTriggers);
       document.removeEventListener("click", handleAnchorClick);
-      lenis.destroy();
-      lenisRef.current = null;
     };
-  }, [handleAnchorClick]);
+  }, []);
 
   return <>{children}</>;
 }

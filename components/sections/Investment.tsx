@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -54,7 +55,7 @@ export default function Investment() {
         y: -100,
         ease: "none",
         scrollTrigger: {
-          trigger: "#invest",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -66,7 +67,7 @@ export default function Investment() {
         y: -80,
         ease: "none",
         scrollTrigger: {
-          trigger: "#invest",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -76,7 +77,7 @@ export default function Investment() {
         y: -48,
         ease: "none",
         scrollTrigger: {
-          trigger: "#invest",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -86,7 +87,7 @@ export default function Investment() {
         y: -26,
         ease: "none",
         scrollTrigger: {
-          trigger: "#invest",
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -112,25 +113,6 @@ export default function Investment() {
         });
       });
 
-      // Stacking / scale-down on scroll
-      stackCards.forEach((card, i) => {
-        if (i === stackCards.length - 1) return;
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 20%",
-          end: `+=${window.innerHeight * 0.5}`,
-          scrub: true,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            gsap.set(card, {
-              scale: 1 - progress * 0.06,
-              y: -(progress * 20),
-              opacity: 1 - progress * 0.4,
-              filter: `brightness(${1 - progress * 0.3})`,
-            });
-          },
-        });
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -150,11 +132,15 @@ export default function Investment() {
 
       {/* ── Background image + gradient overlay ── */}
       <div className="absolute inset-0">
-        <img
-          src={sectionDroneFrames.investment}
-          alt="Industrial"
-          className="invest-parallax-img w-full h-[120%] object-cover opacity-40 will-change-transform"
-        />
+        <div className="relative h-[120%] w-full">
+          <Image
+            src={sectionDroneFrames.investment}
+            alt="Industrial"
+            fill
+            sizes="100vw"
+            className="invest-parallax-img object-cover opacity-40 will-change-transform"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-br from-dark-900/[.93] via-dark-900/75 to-dark-900/88" />
       </div>
 
@@ -186,7 +172,7 @@ export default function Investment() {
           {investmentCards.map((card) => (
             <div
               key={card.num}
-              className="stack-card sticky top-[20%] bg-dark-800/80 backdrop-blur-sm border border-white/[.06] rounded-md p-8 flex gap-6 items-start will-change-transform"
+              className="stack-card bg-dark-800/80 backdrop-blur-sm border border-white/[.06] rounded-md p-8 flex gap-6 items-start will-change-transform"
               style={{ transformOrigin: "center top" }}
             >
               <span className="font-serif text-4xl text-gold/20 shrink-0 leading-none">

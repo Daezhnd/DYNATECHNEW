@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -21,7 +22,7 @@ const copyByLanguage = {
   },
   es: {
     eyebrow: "Plataforma logística y acceso a mercados",
-    title: "Logistics Platform with Regional and Cross-Border Reach",
+    title: "Plataforma logística con alcance regional y transfronterizo",
     keyStrengths: "Puntos clave",
     imageLabel: "Señal operativa",
     imageText:
@@ -125,16 +126,20 @@ export default function LogisticsConnectivity() {
       style={{ "--fade-from": "#080b10", "--fade-to": "#0e1219" } as React.CSSProperties}
     >
       <div ref={bgLayerRef} className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src={sectionDroneFrames.logisticsAmbient}
-          alt=""
-          className="h-[112%] w-full object-cover opacity-[0.05]"
-        />
+        <div className="relative h-[112%] w-full">
+          <Image
+            src={sectionDroneFrames.logisticsAmbient}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.05]"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-dark-900/96 via-dark-900/84 to-dark-900/96" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1340px] gap-14 px-6 py-[clamp(100px,14vw,180px)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20 lg:px-[7vw]">
-        <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="relative z-10 mx-auto grid max-w-[1340px] gap-14 px-6 py-[clamp(100px,14vw,180px)] lg:px-[7vw] xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:gap-20">
+        <div className="xl:self-start">
           <p className="eyebrow mb-5">{copy.eyebrow}</p>
           <h2 className="max-w-[560px] font-serif text-[clamp(2.2rem,4.2vw,4rem)] leading-[1.06] text-cream">
             {copy.title}
@@ -145,10 +150,12 @@ export default function LogisticsConnectivity() {
 
           <figure ref={mediaRef} className="mt-10 overflow-hidden border border-white/[.08] bg-dark-900">
             <div className="relative aspect-[4/5] overflow-hidden">
-              <img
+              <Image
                 src={logisticsHighlightDroneFrames[1]}
                 alt=""
-                className="h-full w-full object-cover"
+                fill
+                sizes="(min-width: 1280px) 45vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent" />
             </div>
@@ -173,20 +180,20 @@ export default function LogisticsConnectivity() {
                 key={item.title}
                 className="logistics-row border-t border-white/[.08] py-8 lg:py-10"
               >
-                <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-8">
+                <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(180px,0.5fr)] md:gap-8">
                   <div>
                     <p className="mb-3 text-[0.68rem] uppercase tracking-[0.24em] text-gold/70">
                       {visuals[index].metric}
                     </p>
-                    <h3 className="font-serif text-[clamp(1.55rem,2.1vw,2.05rem)] leading-[1.08] text-cream">
+                    <h3 className="break-words font-serif text-[clamp(1.55rem,2.1vw,2.05rem)] leading-[1.08] text-cream">
                       {item.title}
                     </h3>
                     <p className="mt-3 max-w-[560px] text-sm leading-relaxed text-gray-300 md:text-base">
                       {item.sub}
                     </p>
                   </div>
-                  <div className="lg:border-l lg:border-white/[.08] lg:pl-6">
-                    <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gray-500">
+                  <div aria-hidden="true" className="md:border-l md:border-white/[.08] md:pl-6">
+                    <p className="break-words text-[0.7rem] uppercase tracking-[0.22em] text-gray-400">
                       {visuals[index].detail}
                     </p>
                   </div>

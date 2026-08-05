@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -18,10 +19,13 @@ const copyByLanguage = {
     titleAccent: "Industrial & Logistics Inquiry",
     body:
       "Share your project scope, operation type and land requirement. Our team can follow up with available land, documentation and next steps for industrial or logistics users.",
-    responseTime: "24h response",
+    responseTime: "Commercial follow-up",
     formTitle: "Request Information",
     sentTitle: "Request Sent",
     sentBody: "Our team will be in touch shortly.",
+    sending: "Sending…",
+    errorTitle: "Request not sent",
+    errorBody: "The contact channel is temporarily unavailable. Please try again later.",
     labels: {
       name: "Name",
       company: "Company",
@@ -42,10 +46,13 @@ const copyByLanguage = {
     titleAccent: "Consulta Industrial y Logística",
     body:
       "Comparte el alcance de tu proyecto, el tipo de operación y la superficie requerida. Nuestro equipo puede dar seguimiento con tierra disponible, documentación y siguientes pasos para usuarios industriales o logísticos.",
-    responseTime: "Respuesta en 24h",
+    responseTime: "Seguimiento comercial",
     formTitle: "Solicitar información",
     sentTitle: "Solicitud enviada",
     sentBody: "Nuestro equipo se pondrá en contacto contigo pronto.",
+    sending: "Enviando…",
+    errorTitle: "No se envió la solicitud",
+    errorBody: "El canal de contacto no está disponible temporalmente. Intenta nuevamente más tarde.",
     labels: {
       name: "Nombre",
       company: "Empresa",
@@ -71,6 +78,9 @@ const copyByLanguage = {
     formTitle: string;
     sentTitle: string;
     sentBody: string;
+    sending: string;
+    errorTitle: string;
+    errorBody: string;
     labels: {
       name: string;
       company: string;
@@ -90,16 +100,32 @@ const inputClass =
   "mt-3 w-full border-0 bg-transparent px-0 py-0 text-sm text-cream placeholder:text-gray-500 focus:outline-none";
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const sectionRef = useRef<HTMLElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
   const copy = copyByLanguage[language];
   const contactHighlights = getContactHighlights(language);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSent(true);
+    const form = event.currentTarget;
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+
+      if (!response.ok) throw new Error("Contact request failed");
+
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   useEffect(() => {
@@ -143,12 +169,15 @@ export default function Contact() {
       style={{ "--fade-from": "#121b27", "--fade-to": "#0c1118" } as CSSProperties}
     >
       <div ref={bgLayerRef} className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src={sectionDroneFrames.contact}
-          alt=""
-          className="h-[112%] w-full object-cover opacity-[0.08]"
-          loading="lazy"
-        />
+        <div className="relative h-[112%] w-full">
+          <Image
+            src={sectionDroneFrames.contact}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.08]"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-dark-800/94 via-dark-800/84 to-dark-900/96" />
       </div>
 
@@ -206,13 +235,27 @@ export default function Contact() {
               </span>
             </div>
 
-            {sent ? (
+            {status === "sent" ? (
               <div className="border-t border-gold/35 py-10">
                 <p className="font-serif text-2xl text-cream">{copy.sentTitle}</p>
                 <p className="mt-3 text-sm text-gray-400">{copy.sentBody}</p>
               </div>
             ) : (
               <form id="contactForm" onSubmit={handleSubmit} className="grid gap-6">
+                {status === "error" && (
+                  <div role="alert" className="border-l-2 border-gold bg-dark-900/70 px-4 py-3">
+                    <strong className="block text-sm text-cream">{copy.errorTitle}</strong>
+                    <span className="mt-1 block text-xs leading-relaxed text-gray-300">{copy.errorBody}</span>
+                  </div>
+                )}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="grid gap-6 md:grid-cols-2">
                   <label className="border-b border-white/[.12] pb-3 text-[0.68rem] uppercase tracking-[0.22em] text-gray-500">
                     {copy.labels.name}
@@ -220,6 +263,7 @@ export default function Contact() {
                       name="name"
                       type="text"
                       required
+                      autoComplete="name"
                       aria-label={copy.labels.name}
                       placeholder={copy.labels.name}
                       className={inputClass}
@@ -231,6 +275,7 @@ export default function Contact() {
                       name="company"
                       type="text"
                       required
+                      autoComplete="organization"
                       aria-label={copy.labels.company}
                       placeholder={copy.labels.company}
                       className={inputClass}
@@ -278,6 +323,7 @@ export default function Contact() {
                       name="email"
                       type="email"
                       required
+                      autoComplete="email"
                       aria-label={copy.labels.email}
                       placeholder={copy.labels.email}
                       className={inputClass}
@@ -290,6 +336,7 @@ export default function Contact() {
                   <input
                     name="phone"
                     type="tel"
+                    autoComplete="tel"
                     aria-label={copy.labels.phone}
                     placeholder={copy.labels.phone}
                     className={inputClass}
@@ -310,9 +357,10 @@ export default function Contact() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-3 bg-gold px-8 py-3 text-sm font-semibold tracking-[0.14em] text-dark-900 transition-colors hover:bg-gold-light"
+                    disabled={status === "sending"}
+                    className="inline-flex cursor-pointer items-center gap-3 bg-gold px-8 py-3 text-sm font-semibold tracking-[0.14em] text-dark-900 transition-colors hover:bg-gold-light disabled:cursor-wait disabled:opacity-60"
                   >
-                    {copy.submit}
+                    {status === "sending" ? copy.sending : copy.submit}
                     <span>&rarr;</span>
                   </button>
                 </div>

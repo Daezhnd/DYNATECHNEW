@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import HorizontalRail from "@/components/ui/HorizontalRail";
 import { sectionDroneFrames } from "@/lib/droneFrames";
 import type { Language } from "@/lib/i18n";
 
@@ -110,47 +112,13 @@ const copyByLanguage = {
 
 export default function MasterPlan() {
   const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLImageElement>(null);
-  const dotsRef = useRef<(HTMLDivElement | null)[]>([]);
   const { language } = useLanguage();
   const copy = copyByLanguage[language];
   const phases = copy.phases;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const media = gsap.matchMedia();
-
-      gsap.set(".tl-node", { y: 40, opacity: 0 });
-
-      media.add("(min-width: 1025px)", () => {
-        ScrollTrigger.create({
-          trigger: pinRef.current,
-          start: "top top",
-          end: "+=150%",
-          pin: true,
-          pinSpacing: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            gsap.set(fillRef.current, { scaleX: progress });
-
-            dotsRef.current.forEach((dot, index) => {
-              if (!dot) return;
-              const threshold = (index + 0.5) / phases.length;
-              if (progress > threshold) {
-                dot.classList.remove("border-white/20");
-                dot.classList.add("border-gold");
-              } else {
-                dot.classList.remove("border-gold");
-                dot.classList.add("border-white/20");
-              }
-            });
-          },
-        });
-      });
-
       gsap.fromTo(
         bgRef.current,
         { scale: 1 },
@@ -158,7 +126,7 @@ export default function MasterPlan() {
           scale: 1.25,
           ease: "none",
           scrollTrigger: {
-            trigger: pinRef.current,
+            trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
             scrub: true,
@@ -166,101 +134,94 @@ export default function MasterPlan() {
         }
       );
 
-      ScrollTrigger.create({
-        trigger: pinRef.current,
-        start: "top 60%",
-        once: true,
-        onEnter: () => {
-          gsap.to(".tl-node", {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: "power3.out",
-          });
-        },
-      });
+      gsap.fromTo(
+        ".master-phase",
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [language, phases.length]);
+  }, [language]);
 
   return (
-    <section id="masterplan" ref={sectionRef} className="section-shell vignette relative bg-dark-800">
-      <div
-        ref={pinRef}
-        className="timeline-pin relative flex min-h-screen flex-col justify-center overflow-hidden px-6 py-[clamp(80px,10vw,140px)] lg:px-[7vw]"
-      >
-        <div className="orb orb-blue left-[-5%] top-[15%] h-[500px] w-[500px] opacity-35" />
-        <div className="orb orb-gold bottom-[10%] right-[5%] h-[400px] w-[400px] opacity-25" />
-
-        <div className="absolute inset-0 overflow-hidden">
-          <img
+    <section
+      id="masterplan"
+      ref={sectionRef}
+      className="section-shell vignette relative overflow-clip bg-dark-800"
+    >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <Image
             ref={bgRef}
             src={sectionDroneFrames.masterPlan}
             alt={copy.eyebrow}
-            className="h-full w-full object-cover opacity-15 will-change-transform"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-15 will-change-transform"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark-800 via-dark-800/90 to-dark-800" />
         </div>
+      </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-          <div className="mb-16 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="eyebrow">{copy.eyebrow}</p>
+      <HorizontalRail
+        label={`${copy.titleLead} ${copy.titleAccent} ${copy.titleTrail}`}
+        hint={copy.eyebrow}
+        trackClassName="masterplan-horizontal-track"
+      >
+        <div className="horizontal-rail-panel horizontal-rail-intro relative z-10 self-center md:col-span-2 xl:col-span-1">
+          <p className="eyebrow">{copy.eyebrow}</p>
             <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.12] text-cream">
               {copy.titleLead} <em className="italic text-gold">{copy.titleAccent}</em>{" "}
               {copy.titleTrail}
             </h2>
-            </div>
-            <p className="max-w-[400px] text-sm text-gray-400">{copy.body}</p>
-          </div>
-
-          <div className="relative">
-            <div className="absolute left-0 right-0 top-[30px] hidden h-[2px] bg-white/[.08] xl:block">
-              <div
-                ref={fillRef}
-                className="absolute inset-y-0 left-0 w-full origin-left bg-gold"
-                style={{ transform: "scaleX(0)" }}
-              />
-            </div>
-
-            <div className="relative grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-5 xl:gap-0">
-              {phases.map((phase, index) => (
-                <div
-                  key={`${phase.label}-${index}`}
-                  className="tl-node rounded-[22px] border border-white/[.08] bg-white/[.02] p-6 text-center xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0"
-                >
-                  <div
-                    ref={(element) => {
-                      dotsRef.current[index] = element;
-                    }}
-                    className={`mx-auto mb-6 h-[14px] w-[14px] rounded-full border-2 ${
-                      index === 0 ? "border-gold" : "border-white/20"
-                    } relative z-10 bg-dark-800 transition-colors duration-300`}
-                  />
-                  <span className={`text-[.6rem] font-medium uppercase tracking-[.25em] ${phase.statusColor}`}>
-                    {phase.status}
-                  </span>
-                  <span className="mt-4 block text-xs font-medium uppercase tracking-wider text-gray-500">
-                    {phase.label}
-                  </span>
-                  <p className="mx-auto mt-4 max-w-[220px] text-sm leading-relaxed text-gray-400">
-                    {phase.summary}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-16 flex items-center justify-center gap-4">
-            <div className="h-[1px] w-20 bg-gold/40" />
-            <span className="font-serif text-xl text-gold">{copy.totalValue}</span>
-            <span className="text-sm text-gray-500">{copy.totalDevelopment}</span>
-            <div className="h-[1px] w-20 bg-gold/40" />
-          </div>
+          <p className="mt-6 max-w-[520px] text-base leading-relaxed text-gray-300">{copy.body}</p>
         </div>
-      </div>
+
+        {phases.map((phase, index) => (
+          <article
+            key={`${phase.label}-${index}`}
+            className="master-phase horizontal-rail-panel relative z-10 flex min-h-[390px] self-center flex-col justify-between border-l border-white/[.16] py-4 pl-7"
+          >
+            <div>
+              <span className="font-serif text-[clamp(4.5rem,9vw,8rem)] leading-none text-white/[.07]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={`mt-8 block text-[.62rem] font-medium uppercase tracking-[.25em] ${phase.statusColor}`}>
+                {phase.status}
+              </span>
+            </div>
+            <div>
+              <h3 className="font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.02] text-cream">
+                {phase.label}
+              </h3>
+              <p className="mt-5 max-w-[340px] text-sm leading-relaxed text-gray-300">
+                {phase.summary}
+              </p>
+            </div>
+          </article>
+        ))}
+
+        <div className="master-phase horizontal-rail-panel relative z-10 flex min-h-[390px] self-center flex-col justify-center border-y border-gold/25 py-8">
+          <span className="font-serif text-[clamp(4rem,8vw,7rem)] leading-none text-gold">
+            {copy.totalValue}
+          </span>
+          <p className="mt-6 max-w-[360px] text-lg leading-relaxed text-cream">
+            {copy.totalDevelopment}
+          </p>
+        </div>
+      </HorizontalRail>
     </section>
   );
 }

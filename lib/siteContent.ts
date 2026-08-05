@@ -6,7 +6,7 @@ export const heroStats = [
   { value: 467, label: "ha Master Planned" },
   { value: 168, label: "ha Operating Today" },
   { value: 30, label: "MVA Power Capacity" },
-  { value: 1, label: "km to Intermodal" },
+  { value: 1, label: "km to intermodal rail terminal" },
 ] as const;
 
 export const aboutItems = [
@@ -22,7 +22,7 @@ export const aboutItems = [
     num: "02",
     title: "Development Group",
     text:
-      "The FAMFE MAKY trust, backed by the Felix Escalante family, Grupo Mazon and Kyrco, assembled major land reserves in southeast Hermosillo to shape an integrated plan with industrial, residential and service components.",
+      "The FAMFE MAKY trust, backed by the families Félix Escalante, Mazón and Kyriakis, assembled major land reserves in southeast Hermosillo to shape an integrated plan with industrial, residential and service components.",
     img: aboutDroneFrames[1],
     alt: "Hermosillo urban context",
   },
@@ -46,7 +46,7 @@ export const aboutItems = [
     num: "05",
     title: "Specific Connection Advantages for Ford Suppliers",
     text:
-      "Its proximity to the Ford Hermosillo plant facilitates short transfer times, supplier coordination and daily operating efficiency for Tier 1 and Tier 2 companies serving the plant.",
+      "Its proximity to the Ford Hermosillo plant is reinforced by direct road tunnels connecting the park to the plant. Tier 1 suppliers use this connection for direct deliveries to Ford, while Tier 2 companies supply Tier 1 operators within the automotive chain.",
     img: aboutDroneFrames[4],
     alt: `${parkShortName} supplier connectivity`,
   },
@@ -64,7 +64,7 @@ export const whyDynatechCards = [
     num: "02",
     title: "Automotive Strength",
     text:
-      "As the designated park for Ford's key suppliers, Dynatech Sur includes direct connection tunnels to the Ford plant, enabling sequenced just-in-time deliveries while optimizing transit times and space planning.",
+      "As the designated park for Ford's key suppliers, Dynatech Sur includes direct road tunnels to the Ford plant, supporting Just-in-Sequence (JIS) deliveries by Tier 1 suppliers while optimizing transit times and space planning.",
     icon: "fa-gears",
   },
   {
@@ -87,6 +87,13 @@ export const whyDynatechCards = [
     text:
       "Large land reserves allow scalable development for future industrial and logistics projects.",
     icon: "fa-expand",
+  },
+  {
+    num: "06",
+    title: "Industrial-Grade Infrastructure",
+    text:
+      "Dedicated power, medium- and high-voltage service, water and sewer networks, natural gas, dual-redundant fiber connectivity and heavy-duty roads support demanding industrial operations.",
+    icon: "fa-bolt",
   },
 ] as const;
 
@@ -116,7 +123,7 @@ export function getWhyDynatechCards(language: Language) {
       num: "02",
       title: "Fortaleza automotriz",
       text:
-        "Siendo el parque designado para los proveedores más importantes de Ford, Dynatech Sur cuenta con túneles de conexión directos a la planta Ford, permitiendo entregas secuenciales en tiempo y forma y optimizando tiempos y diseños de espacios.",
+        "Como parque designado para proveedores clave de Ford, Dynatech Sur cuenta con túneles viales directos a la planta, facilitando entregas Justo en Secuencia (JIS) por parte de proveedores Tier 1 y optimizando tiempos y espacios operativos.",
       icon: "fa-gears",
     },
     {
@@ -139,6 +146,13 @@ export function getWhyDynatechCards(language: Language) {
       text:
         "Las amplias reservas territoriales permiten un desarrollo escalable para futuros proyectos industriales y logísticos.",
       icon: "fa-expand",
+    },
+    {
+      num: "06",
+      title: "Infraestructura de grado industrial",
+      text:
+        "Energía dedicada, media y alta tensión, redes de agua y drenaje, gas natural, fibra óptica con doble redundancia y vialidades para carga pesada respaldan operaciones industriales exigentes.",
+      icon: "fa-bolt",
     },
   ];
 }
@@ -252,7 +266,7 @@ export const infrastructureItems = [
   { title: "Medium & High Voltage Power", sub: "Electrical readiness for industrial users with demanding operating loads" },
   { title: "Water & Sewer", sub: "Utility networks available to support industrial and logistics occupiers" },
   { title: "Natural Gas", sub: "Industrial-grade gas service for process and operational needs" },
-  { title: "Fiber Optics", sub: "Connectivity for manufacturing, logistics and fulfillment" },
+  { title: "Fiber Optics", sub: "Dual-redundant connectivity for manufacturing, logistics and fulfillment" },
   { title: "Heavy-Duty Roads", sub: "Internal circulation designed for freight, truck traffic and distribution flows" },
   { title: "Rail-Related Infrastructure", sub: "Industrial support aligned with rail and multimodal freight movement" },
   { title: "Underground Utilities", sub: "Ordered industrial infrastructure deployment" },
@@ -341,7 +355,7 @@ export function getHeroStats(language: Language) {
         { value: 467, label: "ha plan maestro" },
         { value: 168, label: "ha en operación" },
         { value: 30, label: "MVA de capacidad" },
-        { value: 1, label: "km al intermodal" },
+        { value: 1, label: "km a la terminal ferroviaria intermodal" },
       ]
     : [...heroStats];
 }
@@ -364,7 +378,7 @@ export function getAboutItems(language: Language) {
       num: "02",
       title: "Grupo desarrollador",
       text:
-        "El fideicomiso FAMFE MAKY, respaldado por la familia Félix Escalante, Grupo Mazón y Kyrco, integró grandes reservas territoriales al sureste de Hermosillo para estructurar un plan integral con componentes industriales, residenciales y de servicios.",
+        "El fideicomiso FAMFE MAKY, respaldado por las familias Félix Escalante, Mazón y Kyriakis, integró grandes reservas territoriales al sureste de Hermosillo para estructurar un plan integral con componentes industriales, residenciales y de servicios.",
       img: aboutDroneFrames[1],
       alt: "Contexto urbano de Hermosillo",
     },
@@ -388,7 +402,7 @@ export function getAboutItems(language: Language) {
       num: "05",
       title: "Facilidades de conexión para proveedores Ford",
       text:
-        "Su cercanía con la Planta Ford Hermosillo facilita traslados cortos, coordinación de proveedores y eficiencia operativa para empresas Tier 1 y Tier 2 que atienden a la armadora.",
+        "Su cercanía con la Planta Ford Hermosillo se complementa con túneles viales que conectan directamente el parque con la planta. Los proveedores Tier 1 utilizan esta conexión para entregar directamente a Ford, mientras que los Tier 2 abastecen a las empresas Tier 1 de la cadena automotriz.",
       img: aboutDroneFrames[4],
       alt: `Conectividad de proveedores de ${brand.shortName}`,
     },
@@ -402,7 +416,7 @@ export function getInfrastructureItems(language: Language) {
         { title: "Media y Alta Tensión", sub: "Preparación eléctrica para usuarios industriales con cargas exigentes" },
         { title: "Agua y Drenaje", sub: "Redes disponibles para respaldar ocupantes industriales y logísticos" },
         { title: "Gas Natural", sub: "Servicio industrial para procesos y necesidades operativas" },
-        { title: "Fibra Óptica", sub: "Conectividad para manufactura, logística y fulfillment" },
+        { title: "Fibra Óptica", sub: "Conectividad con doble redundancia para manufactura, logística y fulfillment" },
         { title: "Vialidades Pesadas", sub: "Circulación interna diseñada para tráfico de carga, camiones y distribución" },
         { title: "Infraestructura Ferroviaria", sub: "Soporte industrial alineado con operación ferroviaria y multimodal" },
         { title: "Instalaciones Subterráneas", sub: "Despliegue ordenado de servicios industriales" },

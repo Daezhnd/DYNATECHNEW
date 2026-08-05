@@ -11,34 +11,28 @@ import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ─── Real coordinates (verified) ─── */
-const DYNATECH   = [-110.915, 29.000] as [number, number];
-const FORD_PLANT = [-110.917, 29.008] as [number, number];
+/* Public-map centers: Dynatech tenant cluster and Ford industrial site. */
+const DYNATECH = [-110.9085, 28.9955] as [number, number];
+const FORD_PLANT = [-110.91662, 29.01351] as [number, number];
 
-/* ─── Camera keyframes for scroll-driven animation ─── */
-const CAM_START = { center: [-110.955, 29.060] as [number, number], zoom: 10.2,  pitch: 0,  bearing: 0 };
-const CAM_END   = { center: [-110.914, 29.003] as [number, number], zoom: 13.8, pitch: 50, bearing: -15 };
+const CAM_END = {
+  center: [-110.91256, 29.0045] as [number, number],
+  zoom: 13.15,
+  pitch: 20,
+  bearing: 0,
+};
 
 const locationCopyByLanguage = {
   en: {
-    referencePoints: [
-      { coords: [-110.955, 29.070] as [number, number], label: "Blvd. Periférico", icon: "road" },
-      { coords: [-110.975, 29.095] as [number, number], label: "Federal Highway 15", icon: "highway" },
-      { coords: [-110.990, 29.130] as [number, number], label: "→ Nogales / US Border", icon: "arrow" },
-      { coords: [-110.940, 28.960] as [number, number], label: "→ Guaymas / Port", icon: "arrow" },
-      { coords: [-110.950, 29.100] as [number, number], label: "Downtown Hermosillo", icon: "city" },
-    ],
     legend: [
-      { color: "#c9a84c", label: "Dynatech Sur", shape: "pin" },
-      { color: "#ffffff", label: "Ford Hermosillo Plant", shape: "pin" },
-      { color: "rgba(201,168,76,0.25)", label: "Industrial Zone", shape: "area" },
-      { color: "#64748b", label: "Reference Points", shape: "dot" },
+      { color: "#c9a84c", label: "Dynatech Sur" },
+      { color: "#ffffff", label: "Ford Hermosillo Plant" },
     ],
     stats: [
       { value: 280, suffix: "+", unit: "km", label: "to the US Border" },
       { value: 4, suffix: "", unit: "", label: "Major Highway Corridors" },
       { value: 2, suffix: "nd", unit: "", label: "Largest City in NW Mexico" },
-      { value: 1, suffix: "", unit: "km", label: "to Intermodal Rail Access" },
+      { value: 1, suffix: "", unit: "km", label: "to intermodal rail terminal" },
     ],
     callouts: [
       {
@@ -61,7 +55,7 @@ const locationCopyByLanguage = {
         num: "03",
         title: "Highway corridors",
         heading: "Highway Corridor Connectivity",
-        text: "Direct access to Federal Highway 15 and Blvd. Periférico connects Dynatech Sur to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities. Four major highway corridors serve the region.",
+        text: "Direct access to Federal Highway 15, Blvd. Periférico and the nearby Hermosillo North–South Bypass connects Dynatech Sur to Nogales (US border), Guaymas (Pacific port) and key northern Mexico industrial cities.",
         metric: "4 Routes",
         metricLabel: "Major corridor links",
       },
@@ -106,6 +100,10 @@ const locationCopyByLanguage = {
       body:
         "Dynatech Sur is strategically located in Hermosillo, Sonora, a growing industrial city with strong manufacturing capabilities, logistics potential and connectivity to major trade corridors.",
       legendTitle: "Map Legend",
+      loading: "Loading interactive map",
+      unavailable: "Interactive map temporarily unavailable",
+      fallback:
+        "Dynatech Sur is located beside the Ford Hermosillo plant in the southeast industrial corridor, approximately 1 km from the Ferromex intermodal terminal.",
       quote:
         "Not just where Dynatech Sur is located, but why Hermosillo is a competitive point for industrial and logistics development.",
     },
@@ -135,6 +133,11 @@ const locationCopyByLanguage = {
         title: "International Projection",
         sub: "Access to US markets, Pacific ports and cross-border trade routes",
       },
+      {
+        icon: "fa-arrows-up-down",
+        title: "North–South Bypass",
+        sub: "Close to Hermosillo's bypass for efficient freight movement across the city",
+      },
     ],
     advantages: {
       eyebrow: "Location & Connectivity",
@@ -154,24 +157,15 @@ const locationCopyByLanguage = {
     },
   },
   es: {
-    referencePoints: [
-      { coords: [-110.955, 29.070] as [number, number], label: "Blvd. Periférico", icon: "road" },
-      { coords: [-110.975, 29.095] as [number, number], label: "Carretera Federal 15", icon: "highway" },
-      { coords: [-110.990, 29.130] as [number, number], label: "→ Nogales / Frontera EUA", icon: "arrow" },
-      { coords: [-110.940, 28.960] as [number, number], label: "→ Guaymas / Puerto", icon: "arrow" },
-      { coords: [-110.950, 29.100] as [number, number], label: "Centro de Hermosillo", icon: "city" },
-    ],
     legend: [
-      { color: "#c9a84c", label: "Dynatech Sur", shape: "pin" },
-      { color: "#ffffff", label: "Planta Ford Hermosillo", shape: "pin" },
-      { color: "rgba(201,168,76,0.25)", label: "Zona industrial", shape: "area" },
-      { color: "#64748b", label: "Puntos de referencia", shape: "dot" },
+      { color: "#c9a84c", label: "Dynatech Sur" },
+      { color: "#ffffff", label: "Planta Ford Hermosillo" },
     ],
     stats: [
       { value: 280, suffix: "+", unit: "km", label: "a la frontera con EUA" },
       { value: 4, suffix: "", unit: "", label: "Corredores carreteros principales" },
       { value: 2, suffix: "a", unit: "", label: "Ciudad más grande del noroeste" },
-      { value: 1, suffix: "", unit: "km", label: "al acceso ferroviario intermodal" },
+      { value: 1, suffix: "", unit: "km", label: "a la terminal ferroviaria intermodal" },
     ],
     callouts: [
       {
@@ -194,7 +188,7 @@ const locationCopyByLanguage = {
         num: "03",
         title: "Corredores carreteros",
         heading: "Conectividad por corredores carreteros",
-        text: "El acceso directo a la Carretera Federal 15 y al Blvd. Periférico conecta a Dynatech Sur con Nogales, Guaymas y las principales ciudades industriales del norte de México. La región cuenta con cuatro corredores carreteros de alta relevancia.",
+        text: "El acceso directo a la Carretera Federal 15, al Blvd. Periférico y la cercanía con el Libramiento Norte–Sur de Hermosillo conectan a Dynatech Sur con Nogales, Guaymas y las principales ciudades industriales del norte de México.",
         metric: "4 Rutas",
         metricLabel: "Enlaces carreteros",
       },
@@ -239,6 +233,10 @@ const locationCopyByLanguage = {
       body:
         "Dynatech Sur se ubica estratégicamente en Hermosillo, Sonora, una ciudad industrial en crecimiento con fuerte capacidad manufacturera, potencial logístico y conexión a corredores comerciales clave.",
       legendTitle: "Leyenda del mapa",
+      loading: "Cargando mapa interactivo",
+      unavailable: "Mapa interactivo temporalmente no disponible",
+      fallback:
+        "Dynatech Sur se ubica junto a la planta Ford Hermosillo, en el corredor industrial del sureste y aproximadamente a 1 km de la terminal intermodal de Ferromex.",
       quote:
         "No solo dónde se ubica Dynatech Sur, sino por qué Hermosillo es un punto competitivo para el desarrollo industrial y logístico.",
     },
@@ -268,6 +266,11 @@ const locationCopyByLanguage = {
         title: "Proyección internacional",
         sub: "Acceso a mercados de EUA, puertos del Pacífico y rutas de comercio exterior",
       },
+      {
+        icon: "fa-arrows-up-down",
+        title: "Libramiento Norte–Sur",
+        sub: "Cercanía al libramiento de Hermosillo para agilizar el movimiento de carga a través de la ciudad",
+      },
     ],
     advantages: {
       eyebrow: "Ubicación y conectividad",
@@ -289,8 +292,7 @@ const locationCopyByLanguage = {
 } as const satisfies Record<
   Language,
   {
-    referencePoints: { coords: [number, number]; label: string; icon: string }[];
-    legend: { color: string; label: string; shape: string }[];
+    legend: { color: string; label: string }[];
     stats: { value: number; suffix: string; unit: string; label: string }[];
     callouts: {
       num: string;
@@ -314,6 +316,9 @@ const locationCopyByLanguage = {
       headingTrail: string;
       body: string;
       legendTitle: string;
+      loading: string;
+      unavailable: string;
+      fallback: string;
       quote: string;
     };
     summaryCards: { icon: string; title: string; sub: string }[];
@@ -339,30 +344,7 @@ const locationCopyByLanguage = {
 /* ─── Per-panel background images ─── */
 const PANEL_BG_IMAGES = locationPanelDroneFrames;
 
-/* ─── Corner bracket marks component ─── */
-function CornerBrackets() {
-  const style = {
-    position: "absolute" as const,
-    width: "20px",
-    height: "20px",
-    pointerEvents: "none" as const,
-  };
-  const borderColor = "rgba(201,168,76,0.12)";
-  return (
-    <>
-      <span style={{ ...style, top: 0, left: 0, borderTop: `1px solid ${borderColor}`, borderLeft: `1px solid ${borderColor}` }} />
-      <span style={{ ...style, top: 0, right: 0, borderTop: `1px solid ${borderColor}`, borderRight: `1px solid ${borderColor}` }} />
-      <span style={{ ...style, bottom: 0, left: 0, borderBottom: `1px solid ${borderColor}`, borderLeft: `1px solid ${borderColor}` }} />
-      <span style={{ ...style, bottom: 0, right: 0, borderBottom: `1px solid ${borderColor}`, borderRight: `1px solid ${borderColor}` }} />
-    </>
-  );
-}
-
-/* Linear interpolation helper */
-function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
-
 export default function Location() {
-  const [activePanel, setActivePanel] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const heroHeadRef = useRef<HTMLDivElement>(null);
@@ -374,13 +356,11 @@ export default function Location() {
   const headRef = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
   const calloutsRef = useRef<HTMLDivElement>(null);
-  const hScrollPinRef = useRef<HTMLDivElement>(null);
-  const hScrollTrackRef = useRef<HTMLDivElement>(null);
-  const hProgressRef = useRef<HTMLDivElement>(null);
   const mapInst = useRef<unknown>(null);
   const { language } = useLanguage();
   const brand = getBrand(language);
   const copy = locationCopyByLanguage[language];
+  const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -441,22 +421,6 @@ export default function Location() {
           }
         );
 
-        /* Animate counter numbers */
-        statCards.forEach((card, i) => {
-          const numEl = card.querySelector(".loc-stat-num");
-          if (!numEl) return;
-          const target = copy.stats[i].value;
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 2,
-            ease: "power2.out",
-            scrollTrigger: { trigger: card, start: "top 85%", once: true },
-            onUpdate: () => {
-              numEl.textContent = Math.round(obj.val).toString();
-            },
-          });
-        });
       }
 
       /* ══════════════════════════════════════════
@@ -477,75 +441,47 @@ export default function Location() {
           scrollTrigger: { trigger: mapWrapRef.current, start: "top 50%" } }
       );
 
-      /* Location callouts — initial hidden state */
-      gsap.set(".loc-callout", { y: 25, opacity: 0 });
-
-      /* ══════════════════════════════════════════
-         EXPANDED CALLOUTS — Horizontal scroll pinned
-         ══════════════════════════════════════════ */
-      if (hScrollPinRef.current && hScrollTrackRef.current) {
-        const track = hScrollTrackRef.current;
-        const panels = track.querySelectorAll<HTMLElement>(".hscroll-panel");
-        const totalWidth = track.scrollWidth;
-        const viewportWidth = window.innerWidth;
-
-        // Horizontal scroll animation
-        const hScrollTween = gsap.to(track, {
-          x: -(totalWidth - viewportWidth),
-          ease: "none",
+      gsap.fromTo(
+        ".loc-callout",
+        { y: 25, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          duration: 0.7,
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: hScrollPinRef.current,
-            start: "top top",
-            end: "+=" + (totalWidth - viewportWidth),
-            pin: true,
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              // Update progress bar
-              if (hProgressRef.current) {
-                hProgressRef.current.style.width = `${self.progress * 100}%`;
-              }
-              // Determine active panel index from progress
-              const panelCount = panels.length;
-              const idx = Math.min(
-                Math.floor(self.progress * panelCount),
-                panelCount - 1
-              );
-              setActivePanel(idx);
-            },
+            trigger: calloutsRef.current,
+            start: "top 88%",
+            once: true,
           },
-        });
+        }
+      );
 
-        // Panel content fade-in as each enters viewport (skip first — already visible)
-        panels.forEach((panel, idx) => {
-          if (idx === 0) return;
-          const inner = panel.querySelector(".hscroll-panel-inner");
-          if (!inner) return;
-          gsap.fromTo(
-            inner,
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: panel,
-                containerAnimation: hScrollTween,
-                start: "left 80%",
-                end: "left 40%",
-                scrub: true,
-              },
-            }
-          );
-        });
-      }
+      gsap.fromTo(
+        ".location-detail-card",
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".location-detail-grid",
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
     });
 
     // Dynamic import MapLibre (avoid SSR)
     let destroyed = false;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let scrollTriggerInstance: any = null;
+    const mapLoadTimeout = window.setTimeout(() => {
+      if (!destroyed) setMapStatus("error");
+    }, 10000);
+    setMapStatus("loading");
 
     import("maplibre-gl").then((ml) => {
       if (destroyed || !mapRef.current || mapInst.current) return;
@@ -553,66 +489,42 @@ export default function Location() {
       const map = new ml.default.Map({
         container: mapRef.current,
         style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
-        center: CAM_START.center,
-        zoom: CAM_START.zoom,
-        pitch: CAM_START.pitch,
-        bearing: CAM_START.bearing,
-        attributionControl: false,
+        center: CAM_END.center,
+        zoom: CAM_END.zoom,
+        pitch: CAM_END.pitch,
+        bearing: CAM_END.bearing,
+        attributionControl: { compact: true },
         interactive: true,
       });
 
       mapInst.current = map;
+      map.scrollZoom.disable();
+      const touchOrNarrowViewport = window.matchMedia(
+        "(pointer: coarse), (max-width: 767px)"
+      ).matches;
+      if (touchOrNarrowViewport) {
+        // Keep the page scroll usable when a touch gesture starts over the map.
+        // Zoom controls and accessible marker buttons remain available.
+        map.dragPan.disable();
+        map.touchZoomRotate.disable();
+        map.doubleClickZoom.disable();
+      }
       map.addControl(new ml.default.NavigationControl({ showCompass: false }), "top-right");
 
       // Store marker elements for animation
       let dtEl: HTMLDivElement | null = null;
       let fordEl: HTMLDivElement | null = null;
-      const refEls: HTMLDivElement[] = [];
-      let markersRevealed = false;
-      let calloutsRevealed = false;
-      let maxCamP = 0; // Camera only moves forward, never zooms back out
 
       map.on("load", () => {
-        /* ── Industrial Zone polygon (starts invisible, fades in) ── */
-        map.addSource("industrial-zone", {
-          type: "geojson",
-          data: {
-            type: "Feature",
-            properties: { name: brand.fullName },
-            geometry: {
-              type: "Polygon",
-              coordinates: [[
-                [-110.925, 29.012],
-                [-110.905, 29.012],
-                [-110.903, 28.993],
-                [-110.923, 28.993],
-                [-110.925, 29.012],
-              ]],
-            },
-          },
-        });
-
-        map.addLayer({
-          id: "industrial-zone-fill",
-          type: "fill",
-          source: "industrial-zone",
-          paint: { "fill-color": "#c9a84c", "fill-opacity": 0 },
-        });
-
-        map.addLayer({
-          id: "industrial-zone-border",
-          type: "line",
-          source: "industrial-zone",
-          paint: {
-            "line-color": "#c9a84c",
-            "line-width": 1.5,
-            "line-opacity": 0,
-            "line-dasharray": [4, 3],
-          },
-        });
+        window.clearTimeout(mapLoadTimeout);
+        if (!destroyed) setMapStatus("ready");
 
         /* ── Dynatech marker ── */
         dtEl = document.createElement("div");
+        dtEl.className = "map-marker-button";
+        dtEl.tabIndex = 0;
+        dtEl.setAttribute("role", "button");
+        dtEl.setAttribute("aria-label", brand.fullName);
         dtEl.style.cssText = "opacity:0; transform:scale(0); transition:none;";
         dtEl.innerHTML = `
           <div class="dt-marker" style="
@@ -650,21 +562,33 @@ export default function Location() {
           dtMarker.style.boxShadow = "0 0 0 6px rgba(201,168,76,.25), 0 6px 24px rgba(201,168,76,.5)";
         });
 
-        new ml.default.Marker({ element: dtEl, anchor: "bottom" })
+        const dynatechMarker = new ml.default.Marker({ element: dtEl, anchor: "bottom" })
           .setLngLat(DYNATECH)
           .setPopup(
             new ml.default.Popup({ offset: 30, closeOnClick: false }).setHTML(`
               <div>
                 <div style="font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#c9a84c; margin-bottom:4px;">${copy.popups.industrialPark}</div>
-                <div style="font-size:1rem; font-family:'DM Serif Display',serif; color:#f4f0ea; margin-bottom:8px;">${brand.shortName}</div>
+                <div style="font-size:1rem; font-family:var(--font-dm-serif),serif; color:#f4f0ea; margin-bottom:8px;">${brand.shortName}</div>
                 <div style="font-size:.75rem; color:#9ca3af; line-height:1.5;">${copy.popups.adjacentToFord}</div>
               </div>
             `)
           )
           .addTo(map);
+        dtEl.addEventListener("focus", () => dtMarker?.dispatchEvent(new MouseEvent("mouseover")));
+        dtEl.addEventListener("blur", () => dtMarker?.dispatchEvent(new MouseEvent("mouseout")));
+        dtEl.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            dynatechMarker.togglePopup();
+          }
+        });
 
         /* ── Ford marker ── */
         fordEl = document.createElement("div");
+        fordEl.className = "map-marker-button";
+        fordEl.tabIndex = 0;
+        fordEl.setAttribute("role", "button");
+        fordEl.setAttribute("aria-label", copy.legend[1].label);
         fordEl.style.cssText = "opacity:0; transform:scale(0); transition:none;";
         fordEl.innerHTML = `
           <div class="ford-marker" style="
@@ -693,150 +617,55 @@ export default function Location() {
           fordMarker.style.transform = "rotate(-45deg)";
         });
 
-        new ml.default.Marker({ element: fordEl, anchor: "bottom" })
+        const fordMapMarker = new ml.default.Marker({ element: fordEl, anchor: "bottom" })
           .setLngLat(FORD_PLANT)
           .setPopup(
             new ml.default.Popup({ offset: 28 }).setHTML(`
               <div>
                 <div style="font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#c9a84c; margin-bottom:4px;">${copy.popups.fordEyebrow}</div>
-                <div style="font-size:1rem; font-family:'DM Serif Display',serif; color:#f4f0ea; margin-bottom:8px;">${copy.legend[1].label}</div>
+                <div style="font-size:1rem; font-family:var(--font-dm-serif),serif; color:#f4f0ea; margin-bottom:8px;">${copy.legend[1].label}</div>
                 <div style="font-size:.75rem; color:#9ca3af; line-height:1.5;">${copy.popups.fordBody}</div>
               </div>
             `)
           )
           .addTo(map);
-
-        /* ── Reference markers (start hidden) ── */
-        copy.referencePoints.forEach((pt) => {
-          const el = document.createElement("div");
-          el.style.cssText = "cursor:default; text-align:center; opacity:0; transform:translateY(10px); transition:none;";
-
-          if (pt.icon === "arrow") {
-            el.innerHTML = `
-              <div style="
-                display:inline-flex; align-items:center; gap:4px;
-                background: rgba(8,11,16,0.85);
-                backdrop-filter: blur(6px);
-                border: 1px solid rgba(255,255,255,0.08);
-                padding: 4px 10px; border-radius: 3px;
-              ">
-                <span style="font-size:.65rem; color:#94a3b8; font-weight:500; letter-spacing:.05em; white-space:nowrap;">${pt.label}</span>
-              </div>`;
-          } else {
-            el.innerHTML = `
-              <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
-                <div style="
-                  width:8px; height:8px; border-radius:50%;
-                  background: ${pt.icon === "city" ? "#64748b" : "#94a3b8"};
-                  border: 1.5px solid rgba(255,255,255,0.2);
-                  box-shadow: 0 0 6px rgba(148,163,184,0.3);
-                "></div>
-                <span style="
-                  font-size:.6rem; color:#64748b; font-weight:500;
-                  letter-spacing:.06em; white-space:nowrap;
-                  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-                ">${pt.label}</span>
-              </div>`;
+        fordEl.addEventListener("focus", () => fordMarker?.dispatchEvent(new MouseEvent("mouseover")));
+        fordEl.addEventListener("blur", () => fordMarker?.dispatchEvent(new MouseEvent("mouseout")));
+        fordEl.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            fordMapMarker.togglePopup();
           }
-
-          refEls.push(el);
-          new ml.default.Marker({ element: el, anchor: "center" })
-            .setLngLat(pt.coords)
-            .addTo(map);
         });
 
-        /* ─────────────────────────────────────────
-           SCROLL-DRIVEN MAP CAMERA ANIMATION
-           Only the map wrapper gets pinned — the
-           header scrolls away, map stays, then
-           callouts come after the pin releases.
-           ───────────────────────────────────────── */
-        scrollTriggerInstance = ScrollTrigger.create({
-          trigger: mapWrapRef.current,
-          start: "top 80px",
-          end: "+=200%",
-          pin: true,
-          pinSpacing: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-
-            // Camera reaches final position at 75%, then holds steady
-            // maxCamP ensures camera NEVER zooms back out
-            const rawCamP = Math.min(p / 0.75, 1);
-            maxCamP = Math.max(maxCamP, rawCamP);
-
-            // Scrub camera position (only forward)
-            map.jumpTo({
-              center: [
-                lerp(CAM_START.center[0], CAM_END.center[0], maxCamP),
-                lerp(CAM_START.center[1], CAM_END.center[1], maxCamP),
-              ],
-              zoom:    lerp(CAM_START.zoom,    CAM_END.zoom,    maxCamP),
-              pitch:   lerp(CAM_START.pitch,   CAM_END.pitch,   maxCamP),
-              bearing: lerp(CAM_START.bearing, CAM_END.bearing, maxCamP),
-            });
-
-            // Fade in industrial zone polygon (starts at 35% scroll)
-            const zoneProgress = Math.max(0, (p - 0.35) / 0.25);
-            if (map.getLayer("industrial-zone-fill")) {
-              map.setPaintProperty("industrial-zone-fill", "fill-opacity", Math.min(zoneProgress * 0.12, 0.12));
-              map.setPaintProperty("industrial-zone-border", "line-opacity", Math.min(zoneProgress * 0.5, 0.5));
-            }
-
-            // Reveal markers at 50% scroll progress
-            if (p > 0.50 && !markersRevealed) {
-              markersRevealed = true;
-
-              if (dtEl) {
-                gsap.to(dtEl, {
-                  opacity: 1, scale: 1,
-                  duration: 0.6, ease: "back.out(1.7)",
-                });
-              }
-              if (fordEl) {
-                gsap.to(fordEl, {
-                  opacity: 1, scale: 1,
-                  duration: 0.6, ease: "back.out(1.7)",
-                  delay: 0.2,
-                });
-              }
-              refEls.forEach((el, i) => {
-                gsap.to(el, {
-                  opacity: 1, y: 0,
-                  duration: 0.5, ease: "power3.out",
-                  delay: 0.4 + i * 0.08,
-                });
-              });
-            }
-
-            // Reveal callouts at 35% scroll progress
-            if (p > 0.35 && !calloutsRevealed) {
-              calloutsRevealed = true;
-              gsap.to(".loc-callout", {
-                y: 0, opacity: 1,
-                stagger: 0.1, duration: 0.7, ease: "power3.out",
-              });
-            }
-
-            // Hide markers + callouts if scrolling back up
-            if (p <= 0.40 && markersRevealed) {
-              markersRevealed = false;
-              calloutsRevealed = false;
-              [dtEl, fordEl, ...refEls].forEach((el) => {
-                if (el) gsap.set(el, { opacity: 0, scale: el === dtEl || el === fordEl ? 0 : 1, y: el === dtEl || el === fordEl ? 0 : 10 });
-              });
-              gsap.set(".loc-callout", { y: 25, opacity: 0 });
-            }
-          },
-        });
+        if (dtEl) {
+          gsap.to(dtEl, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            ease: "back.out(1.7)",
+          });
+        }
+        if (fordEl) {
+          gsap.to(fordEl, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            delay: 0.15,
+            ease: "back.out(1.7)",
+          });
+        }
+        map.resize();
       });
+    }).catch(() => {
+      window.clearTimeout(mapLoadTimeout);
+      if (!destroyed) setMapStatus("error");
     });
 
     return () => {
       destroyed = true;
+      window.clearTimeout(mapLoadTimeout);
       ctx.revert();
-      if (scrollTriggerInstance) scrollTriggerInstance.kill();
       if (mapInst.current) {
         (mapInst.current as { remove: () => void }).remove();
         mapInst.current = null;
@@ -892,7 +721,7 @@ export default function Location() {
         </span>
 
         {/* Content */}
-        <div ref={heroHeadRef} className="relative z-10 px-6 lg:px-[7vw] py-24 lg:py-32 opacity-0">
+        <div ref={heroHeadRef} className="relative z-10 px-6 lg:px-[7vw] py-24 lg:py-32">
 
           {/* Eyebrow */}
           <p className="eyebrow mb-6">{copy.hero.eyebrow}</p>
@@ -914,7 +743,7 @@ export default function Location() {
             {copy.stats.map((stat, i) => (
               <div
                 key={i}
-                className="loc-stat-card relative p-6 lg:p-8 border border-white/[.06] bg-white/[.02] backdrop-blur-sm opacity-0"
+                className="loc-stat-card relative p-6 lg:p-8 border border-white/[.06] bg-white/[.02] backdrop-blur-sm"
                 style={{ animation: "statGlow 6s ease-in-out infinite", animationDelay: `${i * 1.5}s` }}
               >
                 {/* Gold top accent bar */}
@@ -922,7 +751,7 @@ export default function Location() {
 
                 <div className="flex items-baseline gap-1 mb-3">
                   <span className="loc-stat-num font-serif text-[clamp(2.2rem,4vw,3.6rem)] text-cream leading-none">
-                    0
+                    {stat.value}
                   </span>
                   {stat.suffix && (
                     <span className="font-serif text-[clamp(1.2rem,2vw,1.8rem)] text-gold leading-none">
@@ -949,11 +778,11 @@ export default function Location() {
 
 
       {/* ╔══════════════════════════════════════════════════════════════╗
-          ║  2. MAP SECTION — existing pinned map with all logic       ║
+          ║  2. MAP SECTION — interactive map in normal page flow      ║
           ╚══════════════════════════════════════════════════════════════╝ */}
-      <div ref={mapWrapRef} className="relative bg-dark-900">
+      <div id="strategic-map" ref={mapWrapRef} className="relative bg-dark-900 scroll-mt-20">
         {/* Section Header — inside pinned wrapper */}
-        <div ref={headRef} className="px-6 lg:px-[7vw] pt-6 pb-8 opacity-0">
+        <div ref={headRef} className="px-6 lg:px-[7vw] pt-6 pb-8">
           <p className="eyebrow">{copy.map.eyebrow}</p>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <h2 className="font-serif text-[clamp(2rem,4.5vw,3.8rem)] text-cream leading-[1.12] max-w-[680px]">
@@ -970,34 +799,57 @@ export default function Location() {
           <div
             ref={mapRef}
             className="w-full"
-            style={{ height: "clamp(360px, 60vh, 640px)" }}
+            style={{ height: "clamp(360px, calc(100svh - 360px), 620px)" }}
+            role="region"
+            aria-label={copy.map.eyebrow}
+            aria-busy={mapStatus === "loading"}
           />
+
+          {mapStatus !== "ready" && (
+            <div
+              className="map-live-status absolute inset-0 z-10 flex items-center justify-center bg-dark-900/92 px-8 text-center"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="max-w-[560px]">
+                {mapStatus === "loading" ? (
+                  <>
+                    <span className="mx-auto mb-5 block h-10 w-10 animate-spin rounded-full border border-gold/25 border-t-gold" />
+                    <p className="text-sm font-medium text-cream">{copy.map.loading}</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-serif text-2xl text-cream">{copy.map.unavailable}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-gray-300">{copy.map.fallback}</p>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
+          <noscript>
+            <style>{`.map-live-status { display: none !important; }`}</style>
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-dark-900 px-8 text-center">
+              <div className="max-w-[560px]">
+                <p className="font-serif text-2xl text-cream">{copy.map.unavailable}</p>
+                <p className="mt-4 text-sm leading-relaxed text-gray-300">{copy.map.fallback}</p>
+              </div>
+            </div>
+          </noscript>
 
           {/* Legend */}
           <div
             ref={legendRef}
-            className="absolute bottom-6 left-6 bg-dark-900/90 backdrop-blur-md border border-white/[.08] p-4 min-w-[200px] opacity-0"
+            className="relative w-full border border-white/[.08] bg-dark-900/95 p-4 sm:absolute sm:bottom-6 sm:left-6 sm:w-auto sm:min-w-[200px] sm:bg-dark-900/90 sm:backdrop-blur-md"
           >
             <p className="text-[.6rem] tracking-[.2em] uppercase text-gold mb-3 font-medium">{copy.map.legendTitle}</p>
             <ul className="space-y-2.5">
               {copy.legend.map((item) => (
                 <li key={item.label} className="flex items-center gap-3">
-                  {item.shape === "pin" ? (
-                    <span
-                      className="w-3 h-3 rounded-full shrink-0 border border-white/30"
-                      style={{ background: item.color }}
-                    />
-                  ) : item.shape === "area" ? (
-                    <span
-                      className="w-5 h-3.5 shrink-0 border border-gold/40"
-                      style={{ background: item.color }}
-                    />
-                  ) : (
-                    <span
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{ background: item.color }}
-                    />
-                  )}
+                  <span
+                    className="h-3 w-3 shrink-0 rounded-full border border-white/30"
+                    style={{ background: item.color }}
+                  />
                   <span className="text-[.72rem] text-gray-300">{item.label}</span>
                 </li>
               ))}
@@ -1012,8 +864,8 @@ export default function Location() {
           </div>
         </div>
 
-        {/* Location callouts — INSIDE the pinned wrapper so they're visible during pin */}
-        <div ref={calloutsRef} className="px-6 lg:px-[7vw] pt-4 pb-2 grid sm:grid-cols-2 lg:grid-cols-5 gap-0 border-t border-white/[.04]">
+        {/* Location callouts */}
+        <div ref={calloutsRef} className="grid gap-0 border-t border-white/[.04] px-6 pb-2 pt-4 sm:grid-cols-2 lg:grid-cols-3 lg:px-[7vw] 2xl:grid-cols-6">
           {copy.summaryCards.map((item) => (
             <div key={item.title} className="loc-callout flex items-start gap-4 p-4 border-r border-b border-white/[.04] last:border-r-0">
               <i className={`fa-solid ${item.icon} text-gold text-lg mt-0.5`} />
@@ -1027,199 +879,53 @@ export default function Location() {
       </div>
 
 
-      {/* ╔══════════════════════════════════════════════════════════════╗
-          ║  3. EXPANDED CALLOUTS — Horizontal scroll pinned section    ║
-          ╚══════════════════════════════════════════════════════════════╝ */}
-      <div
-        ref={hScrollPinRef}
-        className="relative bg-dark-900 overflow-hidden"
-        style={{ minHeight: "100vh" }}
-      >
-        {/* Background orbs */}
-        <div className="pointer-events-none" aria-hidden>
-          <div className="orb orb-gold" style={{ width: "35vw", height: "35vw", top: "10%", right: "-10%" }} />
-          <div className="orb orb-warm" style={{ width: "28vw", height: "28vw", bottom: "15%", left: "-5%" }} />
-        </div>
-
-        {/* Sticky eyebrow + heading (visible during horizontal scroll) */}
-        <div className="absolute top-0 left-0 right-0 z-20 px-6 lg:px-[7vw] pt-10 pb-6 pointer-events-none">
+      <div className="relative bg-dark-900 px-6 py-[clamp(100px,12vw,160px)] lg:px-[7vw]">
+        <div className="mx-auto mb-12 max-w-[1400px]">
           <p className="eyebrow mb-3">{copy.advantages.eyebrow}</p>
-          <h3 className="font-serif text-[clamp(1.4rem,2.8vw,2.2rem)] text-cream leading-[1.12] max-w-[600px]">
+          <h3 className="max-w-[560px] font-serif text-[clamp(1.9rem,9vw,3rem)] leading-[1.08] text-cream">
             {copy.advantages.headingLead}{" "}
             <em className="italic text-gold">{copy.advantages.headingAccent}</em>{" "}
             {copy.advantages.headingTrail}
           </h3>
         </div>
 
-        {/* ── Vertical progress indicator (left edge) ── */}
-        <div
-          className="absolute left-6 lg:left-10 top-1/2 z-30 flex flex-col items-center -translate-y-1/2 pointer-events-none"
-          style={{ gap: 0 }}
-        >
-          {copy.callouts.map((_, i) => {
-            const isActive = i === activePanel;
-            return (
-              <div key={i} className="flex flex-col items-center">
-                {/* Connecting line above (not on first dot) */}
-                {i > 0 && (
-                  <div
-                    className="w-px"
-                    style={{
-                      height: "24px",
-                      background: i <= activePanel
-                        ? "rgba(201,168,76,0.5)"
-                        : "rgba(201,168,76,0.12)",
-                      transition: "background 0.4s ease",
-                    }}
-                  />
-                )}
-                {/* Dot */}
-                <div
-                  style={{
-                    width: isActive ? "10px" : "5px",
-                    height: isActive ? "10px" : "5px",
-                    borderRadius: "50%",
-                    background: isActive ? "#c9a84c" : "rgba(201,168,76,0.25)",
-                    boxShadow: isActive ? "0 0 10px rgba(201,168,76,0.5)" : "none",
-                    transition: "all 0.4s ease",
-                  }}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Horizontal scroll track */}
-        <div
-          ref={hScrollTrackRef}
-          className="flex items-center"
-          style={{
-            willChange: "transform",
-            height: "100vh",
-          }}
-        >
+        <div className="location-detail-grid mx-auto grid max-w-[1400px] gap-6 md:grid-cols-2 xl:grid-cols-3">
           {copy.callouts.map((item, i) => (
-            <div
+            <article
               key={item.num}
-              className="hscroll-panel relative shrink-0 flex items-center justify-center"
-              style={{ width: "80vw", height: "100vh", paddingTop: "6rem" }}
+              className="location-detail-card overflow-hidden border border-white/[.08] bg-dark-800/55"
             >
-              {/* Per-panel background image */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+              <div className="relative aspect-[16/9] overflow-hidden">
                 <Image
                   src={PANEL_BG_IMAGES[i]}
                   alt=""
                   fill
-                  className="object-cover opacity-[0.1]"
-                  sizes="80vw"
-                  priority={i === 0}
+                  className="object-cover opacity-70"
+                  sizes="(min-width: 1280px) 28vw, (min-width: 768px) 45vw, 100vw"
                 />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background: "linear-gradient(120deg, rgba(8,11,16,0.92) 0%, rgba(8,11,16,0.78) 45%, rgba(8,11,16,0.9) 100%)",
-                  }}
-                />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,168,76,0.14),transparent_36%)]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent" />
+                <span className="absolute bottom-4 left-5 font-serif text-5xl leading-none text-gold/80">
+                  {item.num}
+                </span>
               </div>
 
-              {/* Panel separator line (not on first panel) */}
-              {i > 0 && (
-                <div
-                  className="absolute left-0 top-[15%] bottom-[15%] w-px"
-                  style={{
-                    background: "linear-gradient(to bottom, transparent, rgba(201,168,76,0.15) 30%, rgba(201,168,76,0.15) 70%, transparent)",
-                  }}
-                />
-              )}
-
-              <div className={`hscroll-panel-inner relative w-full px-10 lg:px-16 max-w-[1120px] ${i === 0 ? "" : "opacity-0"}`}>
-                <CornerBrackets />
-
-                <div className="relative grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-                  <div className="flex items-start gap-8 lg:gap-14">
-                    <div className="shrink-0 flex items-start gap-6">
-                      <span
-                        className="font-serif leading-none text-gold/30 select-none"
-                        style={{ fontSize: "clamp(5rem, 10vw, 10rem)" }}
-                      >
-                        {item.num}
-                      </span>
-                      <div
-                        className="hidden lg:block w-[2px] mt-4"
-                        style={{
-                          height: "6rem",
-                          background: "linear-gradient(to bottom, rgba(201,168,76,0.7), rgba(201,168,76,0.15), transparent)",
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex-1 max-w-[560px] pt-4 lg:pt-6">
-                      <p className="text-[.65rem] tracking-[.2em] uppercase text-gold/60 mb-3">
-                        {item.title}
-                      </p>
-                      <h4 className="font-serif text-[clamp(1.4rem,2.6vw,2.2rem)] text-cream leading-snug mb-5">
-                        {item.heading}
-                      </h4>
-                      <p className="text-sm lg:text-base text-gray-400 leading-relaxed">
-                        {item.text}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="relative">
-                    <div className="absolute -inset-6 rounded-full bg-gold/[0.05] blur-3xl" />
-                    <div className="relative overflow-hidden rounded-sm border border-gold/15 bg-dark-800/75 backdrop-blur-sm">
-                      <div className="relative h-[220px] overflow-hidden">
-                        <Image
-                          src={PANEL_BG_IMAGES[i]}
-                          alt=""
-                          fill
-                          className="object-cover opacity-65"
-                          sizes="340px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/25 to-transparent" />
-                        <svg
-                          className="absolute right-4 top-4 h-20 w-20 text-gold/25"
-                          viewBox="0 0 80 80"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <rect x="10" y="10" width="60" height="60" stroke="currentColor" strokeWidth="1" opacity="0.6" />
-                          <path d="M10 26H70M10 42H70M10 58H70M26 10V70M42 10V70M58 10V70" stroke="currentColor" strokeWidth="0.8" opacity="0.45" />
-                        </svg>
-                        <div className="absolute left-4 top-4 rounded-full border border-gold/20 bg-dark-900/80 px-3 py-1 text-[0.62rem] uppercase tracking-[0.24em] text-gold/80">
-                          {item.metricLabel}
-                        </div>
-                      </div>
-                      <div className="border-t border-white/[0.06] px-5 py-4">
-                        <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold/55 mb-2">
-                          {copy.quickRead.label}
-                        </p>
-                        <div className="flex items-end justify-between gap-4">
-                          <strong className="font-serif text-[1.6rem] leading-none text-cream">
-                            {item.metric}
-                          </strong>
-                          <span className="text-xs text-gray-400 leading-relaxed max-w-[150px] text-right">
-                            {copy.quickRead.valueNote}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <div className="p-6">
+                <p className="mb-3 text-[.65rem] uppercase tracking-[.2em] text-gold/75">
+                  {item.title}
+                </p>
+                <h4 className="mb-4 font-serif text-[1.65rem] leading-snug text-cream">
+                  {item.heading}
+                </h4>
+                <p className="text-sm leading-relaxed text-gray-300">{item.text}</p>
+                <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/[.08] pt-4">
+                  <strong className="font-serif text-xl text-cream">{item.metric}</strong>
+                  <span className="max-w-[150px] text-right text-xs leading-relaxed text-gray-400">
+                    {item.metricLabel}
+                  </span>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-
-        {/* Progress bar at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 h-[2px] bg-white/[.06]">
-          <div
-            ref={hProgressRef}
-            className="h-full bg-gold/70"
-            style={{ width: "0%", transition: "none" }}
-          />
         </div>
       </div>
 

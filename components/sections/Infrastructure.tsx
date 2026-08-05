@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -53,20 +54,11 @@ export default function Infrastructure() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: pinRef.current,
-        start: "top top",
-        end: "+=100%",
-        pin: true,
-        pinSpacing: true,
-        invalidateOnRefresh: true,
-      });
-
       gsap.to(bgRef.current, {
         y: -82,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -77,7 +69,7 @@ export default function Infrastructure() {
         y: -50,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -88,7 +80,7 @@ export default function Infrastructure() {
         y: -26,
         ease: "none",
         scrollTrigger: {
-          trigger: pinRef.current,
+          trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
@@ -120,7 +112,7 @@ export default function Infrastructure() {
     <section
       id="infra"
       ref={sectionRef}
-      className="section-shell section-fade-top section-fade-bottom vignette relative"
+      className="section-shell section-fade-top section-fade-bottom vignette relative isolate overflow-hidden bg-dark-900"
       style={{ "--fade-from": "#0e1219", "--fade-to": "#0e1219" } as React.CSSProperties}
     >
       <div ref={orbLayerRef} className="absolute inset-0 pointer-events-none">
@@ -138,14 +130,16 @@ export default function Infrastructure() {
 
       <div
         ref={pinRef}
-        className="infra-pin relative flex min-h-screen flex-col justify-center overflow-hidden px-6 lg:px-[7vw]"
+        className="infra-pin relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-dark-900 px-6 py-[clamp(110px,12vw,170px)] lg:px-[7vw]"
       >
         <div className="absolute inset-0 overflow-hidden">
-          <img
+          <Image
             ref={bgRef}
             src={sectionDroneFrames.infrastructure}
             alt={copy.imageAlt}
-            className="h-full w-full object-cover opacity-30 will-change-transform"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-30 will-change-transform"
           />
           <div className="absolute inset-0 bg-dark-900/80" />
         </div>
@@ -164,13 +158,11 @@ export default function Infrastructure() {
             {copy.body}
           </p>
 
-          <div className="grid grid-cols-2 gap-0 lg:grid-cols-4">
-            {infrastructureItems.map((item, index) => (
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4">
+            {infrastructureItems.map((item) => (
               <div
-                key={`${item.title}-${index}`}
-                className={`infra-item p-8 border-b border-white/[.06] ${
-                  index % 4 !== 0 ? "border-l border-white/[.06]" : ""
-                } ${index >= 4 ? "border-b-0" : ""}`}
+                key={item.title}
+                className="infra-item border-b border-white/[.06] p-6 sm:p-8"
               >
                 <strong className="mb-1 block font-serif text-xl text-cream">{item.title}</strong>
                 <span className="text-sm text-gray-400">{item.sub}</span>
