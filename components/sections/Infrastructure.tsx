@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { sectionDroneFrames } from "@/lib/droneFrames";
+import { referenceMaterial } from "@/lib/referenceMaterial";
 import { getInfrastructureItems } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -18,8 +18,14 @@ const copyByLanguage = {
     titleAccent: "manufacturing, warehousing, logistics",
     titleTrail: "and industrial operations",
     body:
-      "Dynatech Sur provides infrastructure ready to support manufacturing, warehousing, logistics and industrial operations.",
+      "Dynatech Sur provides installed infrastructure and confirmed utility allocations to support manufacturing, warehousing, logistics and industrial operations.",
     imageAlt: "Infrastructure",
+    galleryLabels: [
+      "115 kV high-voltage service",
+      "Potable-water and sanitary networks",
+      "Fiber-optic infrastructure",
+      "Freight-ready internal roads",
+    ],
   },
   es: {
     eyebrow: "Infraestructura",
@@ -27,8 +33,14 @@ const copyByLanguage = {
     titleAccent: "manufactura, almacenamiento, logística",
     titleTrail: "y operación industrial",
     body:
-      "Dynatech Sur cuenta con infraestructura lista para respaldar manufactura, almacenamiento, logística y operaciones industriales.",
+      "Dynatech Sur cuenta con infraestructura instalada y dotaciones confirmadas para respaldar manufactura, almacenamiento, logística y operaciones industriales.",
     imageAlt: "Infraestructura",
+    galleryLabels: [
+      "Servicio de alta tensión de 115 kV",
+      "Redes de agua potable y drenaje",
+      "Infraestructura de fibra óptica",
+      "Vialidades interiores para carga",
+    ],
   },
 } as const satisfies Record<
   Language,
@@ -39,8 +51,16 @@ const copyByLanguage = {
     titleTrail: string;
     body: string;
     imageAlt: string;
+    galleryLabels: readonly string[];
   }
 >;
+
+const galleryImages = [
+  referenceMaterial.infrastructure.electricalHighVoltage,
+  referenceMaterial.infrastructure.waterSewer,
+  referenceMaterial.infrastructure.fiberOptic,
+  referenceMaterial.infrastructure.heavyDutyRoads,
+] as const;
 
 export default function Infrastructure() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -135,7 +155,7 @@ export default function Infrastructure() {
         <div className="absolute inset-0 overflow-hidden">
           <Image
             ref={bgRef}
-            src={sectionDroneFrames.infrastructure}
+            src={referenceMaterial.infrastructure.heavyDutyRoads}
             alt={copy.imageAlt}
             fill
             sizes="100vw"
@@ -157,6 +177,27 @@ export default function Infrastructure() {
           <p className="mb-16 max-w-[560px] text-base leading-relaxed text-gray-400">
             {copy.body}
           </p>
+
+          <div id="infra-gallery" className="mb-14 grid scroll-mt-24 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {galleryImages.map((image, index) => (
+              <figure
+                key={image}
+                className="infra-item group relative aspect-[4/3] overflow-hidden border border-white/[.08] bg-dark-800"
+              >
+                <Image
+                  src={image}
+                  alt={`${copy.imageAlt}: ${copy.galleryLabels[index]}`}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-900/95 via-dark-900/10 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-4 text-sm font-medium text-cream">
+                  {copy.galleryLabels[index]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
 
           <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4">
             {infrastructureItems.map((item) => (

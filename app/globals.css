@@ -401,6 +401,10 @@ body {
   .horizontal-rail-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .horizontal-rail-panel-wide {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -432,6 +436,10 @@ body {
   .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-intro {
     width: clamp(390px, 38vw, 590px);
     padding-right: clamp(1rem, 2vw, 2.5rem);
+  }
+
+  .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-panel-wide {
+    width: clamp(620px, 58vw, 860px);
   }
 
   .horizontal-rail[data-horizontal-enabled="true"] .horizontal-rail-progress {

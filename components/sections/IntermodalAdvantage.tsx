@@ -9,6 +9,7 @@ import {
   intermodalFeatureDroneFrames,
   sectionDroneFrames,
 } from "@/lib/droneFrames";
+import { referenceMaterial } from "@/lib/referenceMaterial";
 import { getIntermodalFeatures } from "@/lib/siteContent";
 import type { Language } from "@/lib/i18n";
 
@@ -30,6 +31,10 @@ const copyByLanguage = {
     areaBody: "A 30-hectare intermodal platform strengthens freight transfer and future logistics operations.",
     summary:
       "This proximity supports import, export, regional distribution and broader supply chain efficiency for logistics-driven users.",
+    mapEyebrow: "Intermodal footprint",
+    mapTitle: "Rail-adjacent expansion area",
+    mapBody:
+      "The master plan identifies the Intermodal FFCC platform and the surrounding Phase 3 industrial parcels.",
   },
   es: {
     eyebrow: "Ventaja intermodal",
@@ -44,6 +49,10 @@ const copyByLanguage = {
     areaBody: "Una plataforma intermodal de 30 hectáreas fortalece la transferencia de carga y las futuras operaciones logísticas.",
     summary:
       "Esta proximidad favorece importación, exportación, distribución regional y una mayor eficiencia de cadena de suministro para usuarios logísticos.",
+    mapEyebrow: "Huella intermodal",
+    mapTitle: "Área de expansión junto al ferrocarril",
+    mapBody:
+      "El plan maestro identifica la plataforma Intermodal FFCC y los terrenos industriales de la Fase 3 a su alrededor.",
   },
 } as const satisfies Record<
   Language,
@@ -58,6 +67,9 @@ const copyByLanguage = {
     areaLabel: string;
     areaBody: string;
     summary: string;
+    mapEyebrow: string;
+    mapTitle: string;
+    mapBody: string;
   }
 >;
 
@@ -347,6 +359,32 @@ export default function IntermodalAdvantage() {
 
             {/* RIGHT — Feature grid */}
             <div ref={featuresRef} className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
+              <figure
+                id="intermodal-map"
+                className="intermodal-feat group scroll-mt-24 overflow-hidden border border-white/[.1] bg-dark-800 sm:col-span-2"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Image
+                    src={referenceMaterial.intermodal}
+                    alt={copy.mapTitle}
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <figcaption className="border-t border-white/[.08] p-5 sm:p-6">
+                  <p className="mb-2 text-[0.62rem] uppercase tracking-[0.24em] text-gold">
+                    {copy.mapEyebrow}
+                  </p>
+                  <strong className="block font-serif text-xl text-cream sm:text-2xl">
+                    {copy.mapTitle}
+                  </strong>
+                  <span className="mt-2 block max-w-[640px] text-sm leading-relaxed text-gray-300">
+                    {copy.mapBody}
+                  </span>
+                </figcaption>
+              </figure>
+
               {intermodalFeatures.map((item, i) => (
                 <div
                   key={i}

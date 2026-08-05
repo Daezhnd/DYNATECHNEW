@@ -1,5 +1,6 @@
 import { getBrand, parkShortName } from "@/lib/brand";
-import { aboutDroneFrames, availableLotDroneFrames } from "@/lib/droneFrames";
+import { aboutDroneFrames } from "@/lib/droneFrames";
+import { referenceMaterial } from "@/lib/referenceMaterial";
 import type { Language } from "@/lib/i18n";
 
 export const heroStats = [
@@ -263,13 +264,13 @@ export function getIntermodalFeatures(language: Language) {
 
 export const infrastructureItems = [
   { title: "Electric Substation | 30 MVA", sub: "Dedicated power capacity for manufacturing, warehousing and logistics operations" },
-  { title: "Medium & High Voltage Power", sub: "Electrical readiness for industrial users with demanding operating loads" },
-  { title: "Water & Sewer", sub: "Utility networks available to support industrial and logistics occupiers" },
-  { title: "Natural Gas", sub: "Industrial-grade gas service for process and operational needs" },
+  { title: "Medium & High Voltage Power", sub: "250 kVA/ha allocation, with medium-voltage service and 115 kV high-voltage infrastructure" },
+  { title: "Water & Sewer", sub: "0.6 L/s/ha potable-water allocation and 8-inch sanitary drainage" },
+  { title: "Natural Gas", sub: "Available in Phase 1, with feasibility to extend service to Phases 2 and 3" },
   { title: "Fiber Optics", sub: "Dual-redundant connectivity for manufacturing, logistics and fulfillment" },
   { title: "Heavy-Duty Roads", sub: "Internal circulation designed for freight, truck traffic and distribution flows" },
   { title: "Rail-Related Infrastructure", sub: "Industrial support aligned with rail and multimodal freight movement" },
-  { title: "Underground Utilities", sub: "Ordered industrial infrastructure deployment" },
+  { title: "Underground Utilities", sub: "Underground service deployment, including fiber-optic infrastructure" },
 ] as const;
 
 export const availableLots = [
@@ -277,28 +278,28 @@ export const availableLots = [
     tag: "Available",
     area: "8,440 m\u00B2",
     sub: "Ideal for specialized suppliers or compact industrial users.",
-    img: availableLotDroneFrames[0],
+    img: referenceMaterial.land.lot8440,
     featured: false,
   },
   {
     tag: "Featured",
     area: "25,000 m\u00B2",
     sub: "Fit for warehousing, assembly or regional distribution operations.",
-    img: availableLotDroneFrames[1],
+    img: referenceMaterial.land.lot25000,
     featured: true,
   },
   {
     tag: "Available",
     area: "34,850 m\u00B2",
     sub: "Suitable for logistics hubs, fulfillment and light manufacturing.",
-    img: availableLotDroneFrames[2],
+    img: referenceMaterial.land.lot34850,
     featured: false,
   },
   {
     tag: "Strategic",
     area: "100,000 m\u00B2",
     sub: "Large-format land for campus operations and phased expansion.",
-    img: availableLotDroneFrames[3],
+    img: referenceMaterial.land.lot100000,
     featured: false,
   },
 ] as const;
@@ -413,13 +414,13 @@ export function getInfrastructureItems(language: Language) {
   return language === "es"
     ? [
         { title: "Subestación eléctrica | 30 MVA", sub: "Capacidad eléctrica dedicada para manufactura, almacenamiento y logística" },
-        { title: "Media y Alta Tensión", sub: "Preparación eléctrica para usuarios industriales con cargas exigentes" },
-        { title: "Agua y Drenaje", sub: "Redes disponibles para respaldar ocupantes industriales y logísticos" },
-        { title: "Gas Natural", sub: "Servicio industrial para procesos y necesidades operativas" },
+        { title: "Media y Alta Tensión", sub: "Dotación de 250 kVA/ha, servicio de media tensión e infraestructura de alta tensión de 115 kV" },
+        { title: "Agua y Drenaje", sub: "Dotación de agua potable de 0.6 L/s/ha y drenaje sanitario de 8 pulgadas" },
+        { title: "Gas Natural", sub: "Disponible en Fase 1, con factibilidad de extender el servicio a Fases 2 y 3" },
         { title: "Fibra Óptica", sub: "Conectividad con doble redundancia para manufactura, logística y fulfillment" },
         { title: "Vialidades Pesadas", sub: "Circulación interna diseñada para tráfico de carga, camiones y distribución" },
         { title: "Infraestructura Ferroviaria", sub: "Soporte industrial alineado con operación ferroviaria y multimodal" },
-        { title: "Instalaciones Subterráneas", sub: "Despliegue ordenado de servicios industriales" },
+        { title: "Instalaciones Subterráneas", sub: "Despliegue subterráneo de servicios, incluyendo infraestructura de fibra óptica" },
       ]
     : [...infrastructureItems];
 }
@@ -431,28 +432,28 @@ export function getAvailableLots(language: Language) {
           tag: "Disponible",
           area: "8,440 m\u00B2",
           sub: "Ideal para proveedores especializados o usuarios industriales compactos.",
-          img: availableLotDroneFrames[0],
+          img: referenceMaterial.land.lot8440,
           featured: false,
         },
         {
           tag: "Destacado",
           area: "25,000 m\u00B2",
           sub: "Adecuado para almacenamiento, ensamble u operaciones de distribución regional.",
-          img: availableLotDroneFrames[1],
+          img: referenceMaterial.land.lot25000,
           featured: true,
         },
         {
           tag: "Disponible",
           area: "34,850 m\u00B2",
           sub: "Conveniente para hubs logísticos, fulfillment y manufactura ligera.",
-          img: availableLotDroneFrames[2],
+          img: referenceMaterial.land.lot34850,
           featured: false,
         },
         {
           tag: "Estratégico",
           area: "100,000 m\u00B2",
           sub: "Superficie de gran formato para operaciones campus y expansión por etapas.",
-          img: availableLotDroneFrames[3],
+          img: referenceMaterial.land.lot100000,
           featured: false,
         },
       ]

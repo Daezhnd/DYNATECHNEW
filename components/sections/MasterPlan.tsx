@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import HorizontalRail from "@/components/ui/HorizontalRail";
 import { sectionDroneFrames } from "@/lib/droneFrames";
+import { referenceMaterial } from "@/lib/referenceMaterial";
 import type { Language } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -53,6 +54,10 @@ const copyByLanguage = {
     ],
     totalValue: "467+ ha",
     totalDevelopment: "broader master-planned development",
+    planLabel: "Master plan reference",
+    planTitle: "Development footprint",
+    planBody:
+      "Industrial phases, housing reserves and the rail-connected intermodal area within the broader plan.",
   },
   es: {
     eyebrow: "Plan Maestro",
@@ -95,6 +100,10 @@ const copyByLanguage = {
     ],
     totalValue: "467+ ha",
     totalDevelopment: "desarrollo integral planeado",
+    planLabel: "Referencia del plan maestro",
+    planTitle: "Huella general del desarrollo",
+    planBody:
+      "Fases industriales, reservas de vivienda y el área intermodal conectada al ferrocarril dentro del plan integral.",
   },
 } as const satisfies Record<
   Language,
@@ -107,6 +116,9 @@ const copyByLanguage = {
     phases: { label: string; status: string; statusColor: string; summary: string }[];
     totalValue: string;
     totalDevelopment: string;
+    planLabel: string;
+    planTitle: string;
+    planBody: string;
   }
 >;
 
@@ -162,7 +174,7 @@ export default function MasterPlan() {
       className="section-shell vignette relative overflow-clip bg-dark-800"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <div className="relative sticky top-0 h-[100svh] overflow-hidden">
           <Image
             ref={bgRef}
             src={sectionDroneFrames.masterPlan}
@@ -188,6 +200,27 @@ export default function MasterPlan() {
             </h2>
           <p className="mt-6 max-w-[520px] text-base leading-relaxed text-gray-300">{copy.body}</p>
         </div>
+
+        <figure className="master-phase horizontal-rail-panel horizontal-rail-panel-wide relative z-10 self-center">
+          <div className="relative aspect-[16/9] overflow-hidden border border-white/[.1] bg-dark-900">
+            <Image
+              src={referenceMaterial.masterPlan}
+              alt={copy.planTitle}
+              fill
+              sizes="(min-width: 1280px) 52vw, (min-width: 768px) 75vw, 100vw"
+              className="object-contain"
+            />
+          </div>
+          <figcaption className="mt-5 border-l border-gold/45 pl-5">
+            <p className="mb-2 text-[.62rem] uppercase tracking-[.22em] text-gold/75">
+              {copy.planLabel}
+            </p>
+            <h3 className="font-serif text-2xl text-cream">{copy.planTitle}</h3>
+            <p className="mt-2 max-w-[620px] text-sm leading-relaxed text-gray-300">
+              {copy.planBody}
+            </p>
+          </figcaption>
+        </figure>
 
         {phases.map((phase, index) => (
           <article

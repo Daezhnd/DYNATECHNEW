@@ -21,6 +21,7 @@ const copyByLanguage = {
     scrollHint: "Scroll to explore",
     featuredRibbon: "Featured",
     requestInfo: "Request Info",
+    mapLabel: "Site plan",
   },
   es: {
     eyebrow: "Tierra Disponible",
@@ -31,6 +32,7 @@ const copyByLanguage = {
     scrollHint: "Desplaza para explorar",
     featuredRibbon: "Destacado",
     requestInfo: "Solicitar información",
+    mapLabel: "Plano del lote",
   },
 } as const satisfies Record<
   Language,
@@ -42,6 +44,7 @@ const copyByLanguage = {
     scrollHint: string;
     featuredRibbon: string;
     requestInfo: string;
+    mapLabel: string;
   }
 >;
 
@@ -166,11 +169,14 @@ export default function AvailableLand() {
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src={lot.img}
-                alt={lot.area}
+                alt={`${copy.mapLabel}: ${lot.area}`}
                 fill
                 sizes="(min-width: 1280px) 34vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
               />
+              <span className="absolute bottom-3 left-3 bg-dark-900/85 px-3 py-2 text-[.58rem] font-semibold uppercase tracking-[.16em] text-cream backdrop-blur-sm">
+                {copy.mapLabel}
+              </span>
             </div>
             <div className="mt-6 border-t border-white/[.12] pt-5">
               <span className="text-[.68rem] font-semibold uppercase tracking-[.14em] text-gold">

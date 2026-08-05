@@ -481,7 +481,9 @@ export default function Location() {
     const mapLoadTimeout = window.setTimeout(() => {
       if (!destroyed) setMapStatus("error");
     }, 10000);
-    setMapStatus("loading");
+    const loadingFrame = window.requestAnimationFrame(() => {
+      if (!destroyed) setMapStatus("loading");
+    });
 
     import("maplibre-gl").then((ml) => {
       if (destroyed || !mapRef.current || mapInst.current) return;
@@ -664,6 +666,7 @@ export default function Location() {
 
     return () => {
       destroyed = true;
+      window.cancelAnimationFrame(loadingFrame);
       window.clearTimeout(mapLoadTimeout);
       ctx.revert();
       if (mapInst.current) {
